@@ -5,15 +5,11 @@ Canonical conventions for the composition lessons hub. This file is authoritativ
 Canonical files:
 
 - `meta/house-style.md` (this file)
-- `meta/references.md` (the uploaded reference set and how to use it)
+- `meta/references.md` (the reference set, where each book is, and how to use it)
 
-## scope: two layers
+## style
 
-Everything produced here belongs to one of two layers, set by audience.
-
-Student-facing and public-facing output is the airtight layer: student handouts, score-study guides, analytical prompts, worked examples, feedback a student reads, and anything published or shared beyond us (the repo README, the live site, Canvas announcements). The style rules below hold here without exception, and process stays off the page: no verification, reasoning, or judgment calls in anything a student or the public reads.
-
-The between-us layer is our working exchanges and the instructor-facing side of any work: planning notes, this file and the other `meta/` files, commit messages, and the colleague-level breakdown on a graded item. Process belongs here. Report reasoning, verification, and judgment calls in this layer, and strip them from anything that goes out.
+The "how I want you to communicate" section of the profile preferences governs style, including the split between student- and public-facing output and the between-us layer. This file doesn't restate it.
 
 ## register
 
@@ -28,20 +24,6 @@ Graduate: emerging professional composers. Rigorous and precise, written to them
 Internal and planning material (for us): practical and concrete. Where students get stuck, at each level, and what to do about it.
 
 Connect technical work to creative outcomes: orchestration, notation, and analysis are in service of what the student is trying to write, so tie the craft back to the music wherever it is relevant.
-
-## style
-
-These are the profile's communication rules. They govern the mechanical style layer in all student-facing and public-facing output. They are register-neutral and hold at every level. Apply the right register and these rules together: the right register, written clean.
-
-1. Always write in prose. Use bullet points only for genuine lists (parameters, steps, discrete items), never for content that reads naturally as sentences.
-2. Never use em dashes. Use a colon to introduce or define, a period to split contrasting ideas, parentheses for an aside, a comma when the clause attaches smoothly. En dashes are fine in number ranges and typographic compounds.
-3. Do not stack negatives into a "no X, no Y, only Z" beat. Restate positively, naming what a thing is or does. A single negative is fine when the negation is the point.
-4. Cut hedging filler ("it's worth noting that," "essentially," "basically," "in some sense"). Commit or cut.
-5. Do not write announcement or justification sentences that describe what the next sentence will deliver, or what the previous sentence just delivered. Name the point directly, then stop. After naming a strength or a result, do not add a sentence restating why it matters.
-6. State the point about a thing directly and leave your process out. Say what a source is or does ("the Kooijman article is your sharpest source"), not that you verified it, that it "is real," "checks out," or "is confirmed." The exception is a result the reader must act on: a source that cannot be verified or looks fabricated, or a specific error to fix (wrong pages, date, attribution).
-7. Keep headings minimal and never in title case.
-
-Register holds everywhere: clear, direct, and grounded in specific examples, favoring constructive and actionable guidance over purely evaluative comment, with goals and expectations transparent while leaving room for exploration.
 
 ## visual language
 
@@ -78,10 +60,6 @@ Domain-specific diagram color families (instrument families for orchestration an
 ## feedback
 
 This is a lessons hub with no formal rubric. Feedback ties to the goal of the lesson and to the student's developing craft: what the piece is trying to do, what is working, and the next concrete move. Keep it constructive and actionable rather than purely evaluative, and pitch it to the student's level.
-
-## references
-
-Uploaded texts are authoritative. Search them first before answering a conceptual or pedagogical question, and prefer them over general knowledge. Where the set has no source for a topic, flag the gap and offer to draft a handout or find suitable material rather than filling it in. The set and its topic map are in `meta/references.md`.
 
 ## git workflow
 
