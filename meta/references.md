@@ -1,21 +1,13 @@
 # references
 
-Uploaded texts are authoritative for this project. Search them first before answering a conceptual or pedagogical question, and prefer them over general knowledge. Where the set has no source for a topic, flag the gap and offer to draft a handout or find suitable material rather than filling it in.
-
-Each item carries one or more availability tags:
-
-- "in project": uploaded to the Claude project and searchable directly.
-- "Dropbox": in the textbook folder named in the project instructions. Read on demand in a chat once folder access is granted; not searchable from the project.
-- "Canvas": in the students' Canvas set. When a topic needs one that isn't also in Dropbox, pull the relevant passage while building.
-
-Two in-project titles are split across two PDFs each (Auner, and the Tymoczko handouts). Search both parts.
+The catalog. What each availability label means, and how sources are used, is in `meta/conventions.md`.
 
 ## textbooks
 
 ### notation
-- Stone, *Music Notation in the Twentieth Century*: contemporary notational practice, the reference for notating extended and twentieth-century techniques. (Dropbox)
+- Stone, *Music Notation in the Twentieth Century*: notational practice for twentieth-century and extended techniques. (Dropbox)
 - Berklee Press, *Music Notation: Preparing Scores and Parts*: practical score and part preparation, layout, and engraving conventions. (Dropbox)
-- Gould, *Behind Bars*: the comprehensive modern engraving and notation manual. (Dropbox, Canvas)
+- Gould, *Behind Bars*: modern engraving and notation practice, in detail. (Dropbox, Canvas)
 
 ### orchestration
 - Adler, *The Study of Orchestration*: comprehensive orchestration text. (Dropbox, Canvas)
@@ -93,13 +85,3 @@ The teaching repertoire, all on Canvas, grouped by composer.
 - Stravinsky: The Rite of Spring; Symphony of Psalms.
 - Varèse: Intégrales; Octandre.
 - Webern: Five Movements for String Quartet, Op. 5; Symphony, Op. 21.
-
-## open
-
-Listed in this catalog before but found in neither the project nor the Dropbox textbook folder; location to confirm:
-
-- Beach, *Advanced Schenkerian Analysis*.
-- Pankhurst, *SchenkerGUIDE*.
-- Burnett, *Composition, Chromaticism and the Developmental Process*.
-- Griffiths, *A Concise History of Western Music*.
-- Human Voice: Ranges; All Instruments: Ranges; Winds: Transposition Chart; Strings: Finger Chart, and Ranges & Tone.
