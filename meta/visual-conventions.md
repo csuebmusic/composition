@@ -26,7 +26,7 @@ Diagram color families (instrument families, form sections, voices) are added to
 
 ## type
 
-Courier Prime throughout, at 400 and 700 with italics, loaded from Google Fonts by an `@import` in `assets/style.css`. `--serif` and `--mono` both resolve to it.
+Courier Prime throughout, at 400 and 700 with italics, self-hosted as woff2 in `assets/fonts/` in latin and latin-ext subsets, under the SIL Open Font License, with the license file beside them. `--serif` and `--mono` both resolve to it.
 
 Hierarchy is set by weight, size, and color. A widget ported from a repo with a sans body, or with capitals for contrast, is restyled the same way.
 
@@ -46,7 +46,7 @@ A supplied score image sits in `figure.score`, on `--bg` rather than the panel g
 
 ## structure
 
-Student-facing pages are hand-authored HTML, one file each, linking `assets/style.css` and `assets/favicon.svg`, with no build step. Page-specific CSS sits in a `<style>` block in the page and uses the variables above.
+Student-facing pages are hand-authored HTML, one file each, linking `assets/style.css` and `assets/favicon.svg`. Pages are self-contained: no build step, no runtime dependency, no external request. Page-specific CSS sits in a `<style>` block in the page and uses the variables above.
 
 ## interaction
 
