@@ -506,7 +506,8 @@ function staff(clef, measures, change) {
       const nc = CLEFS[mclef[i].c[1]];
       s += `<g transform="translate(${mx + mw * 0.43} ${staffY(0) + (nc.top - nc.at) * SP / 2}) scale(0.75)">${glyph(nc.glyph, 0, 0)}</g>`;
     }
-    // No more than three ledger lines: each note takes an octave mark only when it needs one.
+    // No more than three ledger lines: an octave shift per note, then shared by both notes of a measure
+    // when separate shifts would draw the rising pair as falling and the shared shift keeps both readable.
     const place = m.notes.map((p, j) => {
       const k = grand ? (p.step >= 28 ? 0 : 1) : 0, st = stOf(k, j);
       let shift = 0;
@@ -514,6 +515,12 @@ function staff(clef, measures, change) {
       if (!grand || k === 1) while (p.step - shift < st.bottom - 7) shift -= 7;
       return { k, shift };
     });
+    if (!mclef[i].change && place[0].k === place[1].k && place[0].shift !== place[1].shift && m.notes[1].step - place[1].shift < m.notes[0].step - place[0].shift) {
+      const st = stOf(place[0].k, 0);
+      for (const sh of [place[0].shift, place[1].shift]) {
+        if (m.notes.every(p => p.step - sh <= st.top + 7 && p.step - sh >= st.bottom - 7)) { place[0].shift = place[1].shift = sh; break; }
+      }
+    }
     const pts = [];
     m.notes.forEach((p, j) => {
       const nx = mx + mw * xs[j];
