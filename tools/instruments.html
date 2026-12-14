@@ -126,6 +126,7 @@ const GLYPH = {
 
 // Ranges are written pitches. tr = transposition from written to sounding: [diatonic steps, semitones].
 // peer: student players; pro: professional players.
+// change: a clef the staff switches to for registers that climb past three ledger lines.
 // regs: [low, high, words] in written pitch. src: sources for this entry.
 const FAMILIES = [
   ['strings', 'strings'],
@@ -147,7 +148,7 @@ const INSTRUMENTS = [
            ['E5', 'B7', 'E string: brilliant and powerful; transparent and luminous when soft']],
     notes: [],
     src: ['adler', 'sevsay'] },
-  { id: 'viola', name: 'viola', fam: 'strings', tr: [0, 0], clef: 'alto',
+  { id: 'viola', name: 'viola', fam: 'strings', tr: [0, 0], clef: 'alto', change: 'treble',
     peer: ['C3', 'A5'], pro: ['C3', 'A6'],
     regs: [['C3', 'G3', 'C string: powerful, dark, raw and hard'],
            ['G3', 'D4', 'G string: fairly weak, mostly for accompaniment'],
@@ -155,7 +156,7 @@ const INSTRUMENTS = [
            ['A4', 'A6', 'A string: penetrating with a nasal edge; the solo string']],
     notes: ['Written in alto clef, with treble clef for high passages.'],
     src: ['adler', 'sevsay'] },
-  { id: 'cello', name: 'cello', fam: 'strings', tr: [0, 0], clef: 'grand',
+  { id: 'cello', name: 'cello', fam: 'strings', tr: [0, 0], clef: 'bass', change: 'treble',
     peer: ['C2', 'G5'], pro: ['C2', 'E6'],
     regs: [['C2', 'G2', 'C string: a true bass, rich and sonorous'],
            ['G2', 'D3', 'G string: the weakest of the four, still strong'],
@@ -163,7 +164,7 @@ const INSTRUMENTS = [
            ['A3', 'E6', 'A string: the most brilliant and penetrating; the solo string']],
     notes: ['Written in bass clef, with tenor and treble clef for higher passages.'],
     src: ['adler', 'sevsay'] },
-  { id: 'bass', name: 'double bass', fam: 'strings', tr: [-7, -12], clef: 'bass',
+  { id: 'bass', name: 'double bass', fam: 'strings', tr: [-7, -12], clef: 'bass', change: 'treble',
     peer: ['E2', 'G4'], pro: ['E2', 'G5'],
     regs: [['E2', 'A2', 'E string: thick, heavy and dark; unclear in fast passages'],
            ['A2', 'D3', 'A string: strong, a good orchestral sound'],
@@ -448,14 +449,20 @@ function wrap(text, width) {
   return out;
 }
 
-// measures: [{ notes: [lo, hi], span, words }], one per register.
-function staff(clef, measures) {
+// measures: [{ notes: [lo, hi], span, words }], one per register. change: a clef a single staff
+// switches to, from the first register whose top note lies more than three ledger lines above the staff.
+function staff(clef, measures, change) {
   const grand = clef === 'grand';
   const staves = grand ? [CLEFS.treble, CLEFS.bass] : [CLEFS[clef]];
+  let cur = clef;
+  const mclef = measures.map(m => {
+    if (!grand && change && cur !== change && m.notes[1].step > CLEFS[cur].top + 6) { cur = change; return { c: cur, change: true }; }
+    return { c: cur, change: false };
+  });
   const gap = grand ? 10 * SP : 0;
   const topPad = 9 * SP, stHeight = 4 * SP;
   const wraps = measures.map(m => wrap(m.words, 24));
-  const widths = measures.map((m, i) => Math.max(160, 24 + CH * Math.max(m.span.length, ...wraps[i].map(l => l.length))));
+  const widths = measures.map((m, i) => Math.max(160, 24 + CH * Math.max(m.span.length, ...wraps[i].map(l => l.length))) + (mclef[i].change ? 30 : 0));
   const lines = Math.max(1, ...wraps.map(w => w.length));
   const staffBottom = topPad + staves.length * stHeight + gap;
   const textTop = staffBottom + 8 * SP;
@@ -475,26 +482,31 @@ function staff(clef, measures) {
     const mw = widths[i], bx = mx + mw;
     staves.forEach((st, k) => s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(k)}" y2="${staffY(k) + 4 * SP}"/>`);
     if (grand) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0) + 4 * SP}" y2="${staffY(1)}"/>`;
+    const own = grand ? null : CLEFS[mclef[i].c];
+    const stOf = k => own || staves[k];
+    const nx0 = mclef[i].change ? 30 : 0;
+    if (mclef[i].change) s += `<g transform="translate(${mx + 8} ${staffY(0) + (own.top - own.at) * SP / 2}) scale(0.75)">${glyph(own.glyph, 0, 0)}</g>`;
     // Octave shift per note, then shared by both notes of a measure when they sit on the same staff
     // and the shared shift keeps both readable, so a rising pair never looks like a falling one.
     const place = m.notes.map(p => {
-      const k = grand ? (p.step >= 28 ? 0 : 1) : 0, st = staves[k];
+      const k = grand ? (p.step >= 28 ? 0 : 1) : 0, st = stOf(k);
       let shift = 0;
       if (!grand || k === 0) while (p.step - shift > st.top + 11) shift += 7;
       if (!grand || k === 1) while (p.step - shift < st.bottom - 9) shift -= 7;
       return { k, shift };
     });
-    if (place[0].k === place[1].k && place[0].shift !== place[1].shift) {
-      const st = staves[place[0].k];
+    // share only when separate shifts would draw the rising pair as falling
+    if (place[0].k === place[1].k && place[0].shift !== place[1].shift && m.notes[1].step - place[1].shift < m.notes[0].step - place[0].shift) {
+      const st = stOf(place[0].k);
       for (const sh of [place[0].shift, place[1].shift]) {
         if (m.notes.every(p => p.step - sh <= st.top + 11 && p.step - sh >= st.bottom - 9)) { place[0].shift = place[1].shift = sh; break; }
       }
     }
     const pts = [];
     m.notes.forEach((p, j) => {
-      const nx = mx + (j === 0 ? mw * 0.28 : mw * 0.66);
+      const nx = mx + nx0 + (j === 0 ? (mw - nx0) * 0.28 : (mw - nx0) * 0.66);
       const { k, shift } = place[j];
-      const st = staves[k];
+      const st = stOf(k);
       const step = p.step - shift;
       const ott = { 7: '8va', 14: '15ma', '-7': '8vb', '-14': '15mb' }[shift] || '';
       const ny = staffY(k) + (st.top - step) * SP / 2;
@@ -523,8 +535,8 @@ function staff(clef, measures) {
         s += `<text class="st-ott" x="${nx + 6}" y="${shift > 0 ? ny - 2.2 * SP : ny + 3.2 * SP}" text-anchor="middle">${ott}</text>`;
     }
     s += `<line class="st-join" x1="${pts[0][0] + 14}" y1="${pts[0][1]}" x2="${pts[1][0] - 3}" y2="${pts[1][1]}"/>`;
-    s += `<text class="st-span" x="${mx + 8}" y="${textTop}">${m.span}</text>`;
-    wraps[i].forEach((l, j) => s += `<text class="st-word" x="${mx + 8}" y="${textTop + 15 + j * 13}">${l}</text>`);
+    s += `<text class="st-span" x="${mx + 8 + nx0}" y="${textTop}">${m.span}</text>`;
+    wraps[i].forEach((l, j) => s += `<text class="st-word" x="${mx + 8 + nx0}" y="${textTop + 15 + j * 13}">${l}</text>`);
     mx = bx;
   });
   return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="range by register on the staff">${s}</svg>`;
@@ -572,7 +584,8 @@ function panel() {
   const inst = byId[state.sel];
   const r = pair(inst, inst.pro || inst.peer);
   let h = `<h3>${inst.name}</h3><div class="meta">${span(r)} · ${trText(inst)} · ${state.pitch} pitch</div>`;
-  h += `<div class="staffwrap">${staff(staffClef(inst), measuresFor(inst))}</div>`;
+  const clef = staffClef(inst);
+  h += `<div class="staffwrap">${staff(clef, measuresFor(inst), clef === inst.clef ? inst.change : null)}</div>`;
   const notes = [studentNote(inst)].concat(inst.notes).filter(Boolean);
   h += '<ul>' + notes.map(n => `<li>${n}</li>`).join('') + '</ul>';
   document.getElementById('panel').innerHTML = h;
