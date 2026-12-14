@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>instrument ranges · composition</title>
+  <meta name="description" content="Ranges and register colors for orchestral, band, and keyboard instruments and voices, for student players, professionals, and new-music specialists.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=2">
+  <style>
+    .wide { width: min(64rem, 94vw); position: relative; left: 50%; transform: translateX(-50%); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; margin: 1.5rem 0 1rem; font-size: 0.82rem; }
+    .group { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+    .group-label { color: var(--ink-faint); margin-right: 0.3rem; letter-spacing: 0.03em; }
+    .controls button {
+      font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft);
+      background: var(--bg); border: 1px solid var(--rule); border-radius: 2px;
+      padding: 0.25rem 0.6rem; cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--accent); color: var(--accent); }
+    .controls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.78rem; color: var(--ink-soft); margin: 0.5rem 0 1rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .swatch { display: inline-block; width: 1.6rem; height: 0.7rem; border-radius: 1px; }
+    .swatch.thin { height: 0.3rem; }
+
+    #detail { background: var(--bg-alt); border: 1px solid var(--rule); border-left: 3px solid var(--accent); padding: 1.1rem 1.3rem; margin: 1rem 0 2rem; }
+    #detail h3 { margin: 0 0 0.2rem; font-size: 1.1rem; color: var(--ink); letter-spacing: 0; }
+    #detail .meta { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.8rem; }
+    #detail .staffwrap { overflow-x: auto; background: var(--bg); border: 1px solid var(--rule); margin: 0.6rem 0 1rem; }
+    #detail table { font-size: 0.85rem; margin: 0.6rem 0; }
+    #detail td, #detail th { padding: 0.35rem 0.6rem; }
+    #detail ul { margin: 0.5rem 0; font-size: 0.88rem; }
+    #detail .reglist { list-style: none; padding-left: 0; }
+    #detail .reglist li { display: flex; gap: 0.6rem; align-items: baseline; margin: 0.3rem 0; }
+    #detail .reglist .swatch { flex: none; position: relative; top: 0.1rem; }
+    #detail .reglist .span { flex: none; width: 8.5rem; color: var(--ink-soft); }
+    #detail .none { color: var(--ink-faint); font-size: 0.85rem; }
+
+    #chart svg { display: block; width: 100%; height: auto; }
+    #cards svg { display: block; width: auto; max-width: 100%; height: auto; }
+    #chart { border: 1px solid var(--rule); background: var(--bg); }
+    .row { cursor: pointer; }
+    .row:hover .rowbg { fill: var(--bg-alt); }
+    .row.sel .rowbg { fill: var(--bg-alt); }
+    .row.sel .rowname { fill: var(--accent); font-weight: 700; }
+    .rowbg { fill: transparent; }
+    .rowname { fill: var(--ink); font-size: 12px; }
+    .rowsub { fill: var(--ink-faint); font-size: 9.5px; }
+    .famname { fill: var(--accent); font-size: 11px; letter-spacing: 0.06em; }
+    .axis { fill: var(--ink-faint); font-size: 10px; }
+    .grid { stroke: var(--rule-soft); stroke-width: 1; }
+    .grid.c4 { stroke: var(--accent); stroke-dasharray: 2 3; opacity: 0.6; }
+    .t-spec { fill: var(--tier-spec); }
+    .t-pro { fill: var(--tier-pro); }
+    .t-peer { fill: var(--tier-peer); }
+    .r1 { fill: var(--reg-1); background: var(--reg-1); }
+    .r2 { fill: var(--reg-2); background: var(--reg-2); }
+    .r3 { fill: var(--reg-3); background: var(--reg-3); }
+    .r4 { fill: var(--reg-4); background: var(--reg-4); }
+    .r5 { fill: var(--reg-5); background: var(--reg-5); }
+    .s-spec { background: var(--tier-spec); }
+    .s-pro { background: var(--tier-pro); }
+    .s-peer { background: var(--tier-peer); }
+
+    #cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 0.8rem; }
+    .card { border: 1px solid var(--rule); background: var(--bg); padding: 0.6rem 0.7rem 0.4rem; cursor: pointer; }
+    .card:hover { border-color: var(--accent); }
+    .card.sel { border-color: var(--accent); border-left-width: 3px; }
+    .card .cname { font-size: 0.85rem; font-weight: 700; }
+    .card .csub { font-size: 0.72rem; color: var(--ink-faint); }
+    .card.famhead { grid-column: 1 / -1; border: none; background: none; cursor: default; padding: 0.8rem 0 0; color: var(--accent); font-size: 0.75rem; letter-spacing: 0.06em; }
+
+    .st-line { stroke: var(--ink-soft); stroke-width: 1; }
+    .st-ink { fill: var(--ink); }
+    .st-soft { fill: var(--ink-soft); }
+    .st-peer { fill: var(--tier-peer); }
+    .st-spec { fill: var(--tier-spec-ink); }
+    .st-label { fill: var(--ink-faint); font-size: 10px; }
+    .st-ott { fill: var(--ink-soft); font-size: 10px; font-style: italic; }
+    .st-join { stroke: var(--ink-faint); stroke-width: 1; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header class="handout-header">
+  <span class="course">composition</span>
+  <span class="meta">instrument ranges</span>
+</header>
+
+<div class="title-block">
+  <div class="module-tag">tool · orchestration</div>
+  <h1>instrument ranges</h1>
+  <div class="subtitle">Ranges and register colors for orchestral, band, and keyboard instruments and voices, at three levels of player.</div>
+  <div class="byline">Inés Thiebaut · CSU East Bay</div>
+</div>
+
+<p class="lede">Each instrument has up to three ranges: the notes your <strong>peers</strong> can play, the notes <strong>every professional</strong> plays, and the extra notes a <strong>new-music specialist</strong> can play. A strip under each range marks the instrument's registers, and choosing an instrument shows what each register sounds like.</p>
+
+<dl class="vocab">
+  <dt>student players</dt>
+  <dd>The range for players in nonprofessional groups, the students you'll write for in readings and in each other's pieces. Write inside it and the part gets played.</dd>
+  <dt>professional players</dt>
+  <dd>The range every professional plays. The top note varies from player to player; the one shown is the one all of them have.</dd>
+  <dt>new-music specialists</dt>
+  <dd>Notes past the professional range that depend on the player or the instrument: extensions, pedal tones (low notes below a brass instrument's normal range), the saxophone's altissimo, the flute's fourth octave. Ask the performer before you write them.</dd>
+  <dt>register</dt>
+  <dd>A stretch of an instrument's range with its own color. The same pitch can sound bright on one instrument and dull on another, depending on its place in each instrument's range.</dd>
+  <dt>written and sounding pitch</dt>
+  <dd>A transposing instrument reads one pitch and sounds another: a clarinet in B♭ reads D and sounds C. Use sounding pitch to compare instruments, written pitch to write parts. C4 is middle C.</dd>
+</dl>
+
+<div class="wide">
+  <div class="controls">
+    <div class="group" id="famgroup"><span class="group-label">show</span></div>
+    <div class="group" id="viewgroup">
+      <span class="group-label">view</span>
+      <button type="button" data-view="chart" aria-pressed="true">range chart</button>
+      <button type="button" data-view="cards" aria-pressed="false">staff</button>
+    </div>
+    <div class="group" id="pitchgroup">
+      <span class="group-label">pitch</span>
+      <button type="button" data-pitch="sounding" aria-pressed="true">sounding</button>
+      <button type="button" data-pitch="written" aria-pressed="false">written</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i class="swatch thin s-peer"></i>student players</span>
+    <span><i class="swatch s-pro"></i>professional players</span>
+    <span><i class="swatch s-spec"></i>new-music specialists</span>
+    <span><i class="swatch r1"></i><i class="swatch r2"></i><i class="swatch r3"></i><i class="swatch r4"></i><i class="swatch r5"></i>registers, low to high</span>
+  </div>
+
+  <section id="detail" aria-live="polite"></section>
+
+  <div id="chart"></div>
+  <div id="cards" hidden></div>
+</div>
+
+<div class="callout">
+  <div class="callout-label">writing at the edges</div>
+  <p>The ends of every range are the hardest notes to play softly, in tune, and fast. When you write for a particular performer, send them the passage and ask which notes they're comfortable with; a specialist may offer notes past these, and a student may want a few less.</p>
+</div>
+
+<h2>sources</h2>
+<ul id="sources"></ul>
+
+<footer class="handout-footer">
+  <span>composition</span>
+  <span>CSU East Bay</span>
+</footer>
+
+<!-- Clef, accidental, and notehead outlines from the Bravura font, © Steinberg Media Technologies GmbH, under the SIL Open Font License 1.1 (text in assets/fonts/OFL.txt), converted from the VexFlow glyph data. -->
+<script>
+const GLYPH = {
+  gClef: "M541 -598C539 -615 541 -616 550 -625C706 -770 824 -953 824 -1174C824 -1299 789 -1423 730 -1509C708 -1541 671 -1581 655 -1581C635 -1581 590 -1544 562 -1512C455 -1394 420 -1214 420 -1064C420 -981 431 -887 441 -828C444 -811 445 -808 428 -793C220 -622 0 -416 0 -125C0 125 171 363 524 363C557 363 595 360 624 354C639 351 642 350 645 367C662 464 684 589 684 657C684 870 540 896 455 896C377 896 340 873 340 854C340 844 353 840 386 829C431 816 482 778 482 694C482 615 432 547 344 547C248 547 190 624 190 713C190 806 246 948 464 948C560 948 747 904 747 660C747 577 721 441 706 351C703 334 704 336 724 327C870 269 966 147 966 -16C966 -200 831 -363 619 -363C582 -363 582 -363 577 -389ZM677 -1358C724 -1358 763 -1319 763 -1240C763 -1080 626 -950 513 -851C503 -842 497 -844 494 -863C488 -900 485 -949 485 -995C485 -1220 589 -1358 677 -1358ZM520 -377C524 -350 524 -351 498 -343C372 -300 289 -186 289 -63C289 66 357 158 455 192C467 196 484 200 494 200C505 200 511 193 511 184C511 174 500 170 490 166C429 140 386 78 386 12C386 -71 442 -132 530 -157C553 -163 556 -161 559 -145L631 284C634 300 632 300 611 304C588 308 559 311 530 311C278 311 115 171 115 -29C115 -114 130 -228 249 -363C336 -459 402 -513 469 -567C484 -579 487 -577 490 -562ZM619 -148C616 -166 618 -170 635 -168C752 -158 848 -60 848 66C848 157 793 230 713 271C696 279 693 279 690 262Z",
+  fClef: "M363 -377C112 -377 0 -194 0 -56C0 59 60 158 177 158C268 158 330 95 330 6C330 -86 262 -144 192 -144C153 -144 138 -134 120 -134C101 -134 96 -145 96 -160C96 -217 183 -323 330 -323C482 -323 549 -173 549 53C549 455 350 680 14 871C1 878 -7 886 -7 897C-7 906 -1 914 12 914C19 914 27 912 36 907C390 734 765 478 765 40C765 -210 612 -377 363 -377ZM906 -259C861 -259 827 -225 827 -180C827 -135 861 -101 906 -101C950 -101 985 -135 985 -180C985 -225 950 -259 906 -259ZM907 102C863 102 829 135 829 180C829 225 863 258 907 258C952 258 985 225 985 180C985 135 952 102 907 102Z",
+  cClef: "M331 -694C331 -714 321 -724 301 -724L300 -724C279 -724 269 -714 269 -694L269 694C269 714 279 724 300 724L301 724C321 724 331 714 331 694L331 63C331 52 338 53 344 55C382 65 442 102 472 265C477 288 485 301 500 301C516 301 523 287 530 262C549 199 582 128 684 128C778 128 804 220 804 409C804 598 770 683 651 683C631 683 528 674 528 644C528 636 552 628 567 622C596 612 625 583 625 528C625 465 583 429 527 429C465 429 416 471 416 547C416 638 495 729 667 729C903 729 1007 563 1007 413C1007 215 897 76 706 76C664 76 636 84 618 89C603 94 589 96 576 88C556 75 524 29 524 0C524 -29 556 -75 576 -88C589 -96 603 -94 618 -89C636 -84 664 -76 706 -76C897 -76 1007 -215 1007 -413C1007 -563 903 -729 667 -729C495 -729 416 -638 416 -547C416 -471 465 -429 527 -429C583 -429 625 -465 625 -528C625 -583 596 -612 567 -622C552 -628 528 -636 528 -644C528 -674 631 -683 651 -683C770 -683 804 -598 804 -409C804 -220 778 -128 684 -128C582 -128 549 -199 530 -262C523 -287 516 -301 500 -301C485 -301 477 -288 472 -265C442 -102 382 -65 344 -55C338 -53 331 -52 331 -63ZM30 -724C10 -724 0 -714 0 -694L0 694C0 714 10 724 30 724L154 724C174 724 184 714 184 694L184 -694C184 -714 174 -724 154 -724Z",
+  accidentalSharp: "M341 -170C351 -174 359 -186 359 -194L359 -297C359 -304 354 -308 348 -308C346 -308 344 -308 341 -307C341 -307 312 -295 305 -294C295 -294 285 -301 285 -312L285 -488C285 -497 276 -504 265 -504C251 -504 242 -497 242 -488L242 -301C240 -287 236 -268 223 -259C206 -249 157 -229 132 -223C120 -223 115 -240 115 -252L115 -425C115 -433 105 -441 95 -441C81 -441 72 -433 72 -425L72 -230C72 -210 63 -196 55 -192C46 -187 17 -176 17 -176C7 -173 0 -161 0 -153L0 -50C0 -42 4 -37 13 -37L16 -39C17 -39 39 -48 50 -53L52 -55C63 -55 72 -40 72 -29L72 114C72 130 65 143 56 147C48 150 17 163 17 163C7 166 0 177 0 186L0 288C0 297 4 301 13 301L16 300C17 300 37 291 50 287C52 285 53 285 55 285C65 285 72 301 72 308L72 485C72 494 81 501 91 501C105 501 115 494 115 485L115 285C115 266 122 256 130 253L217 217C217 217 219 217 219 217L222 216C235 216 242 233 242 242L242 422C242 431 251 438 261 438C276 438 285 431 285 422L285 217C285 206 291 189 301 184C311 180 341 168 341 168C351 164 359 153 359 144L359 42C359 35 354 30 348 30C346 30 344 30 341 32L304 46C295 46 285 37 285 20L285 -114C285 -124 292 -151 304 -156ZM242 65C233 94 166 122 132 122C124 122 117 120 115 115C112 109 111 78 111 43C111 -1 112 -52 115 -63C118 -88 184 -118 220 -118C230 -118 239 -115 242 -109C245 -102 248 -66 248 -27C248 12 245 52 242 65Z",
+  accidentalFlat: "M17 245C22 251 26 252 30 252C35 252 39 249 39 249C82 225 117 186 153 161C281 72 325 -16 325 -82C325 -164 262 -216 196 -220C171 -220 137 -209 117 -196C108 -189 92 -176 85 -176C82 -176 81 -176 78 -177C68 -181 62 -192 62 -202C63 -233 72 -579 72 -608C72 -624 59 -632 45 -632C24 -632 1 -618 0 -592C0 -592 6 230 17 245ZM68 117C68 117 63 30 63 -27C63 -50 65 -68 66 -73C76 -102 134 -144 167 -144C209 -144 226 -96 226 -60C226 17 160 95 98 134C92 137 88 138 84 138C71 138 68 124 68 117Z",
+  noteheadWhole: "M311 -180C120 -180 0 -101 0 -3C0 94 82 180 297 180C533 180 608 98 608 -3C608 -105 445 -180 311 -180ZM160 -91C176 -141 229 -148 274 -148C373 -148 452 -42 452 45C452 89 433 130 386 141C372 145 356 147 341 147C289 147 236 112 206 72C177 39 156 -10 156 -56C156 -68 157 -79 160 -91Z",
+  noteheadBlack: "M140 180C268 180 425 62 425 -60C425 -134 367 -180 285 -180C127 -180 0 -63 0 60C0 135 62 180 140 180Z"
+};
+
+// Ranges are written pitches. tr = transposition from written to sounding: [diatonic steps, semitones].
+// peer: student players; pro: professional players; spec: new-music specialists (lo/hi beyond pro, top:true = open-ended).
+// regs: [low, high, words] in written pitch. src: sources for this entry.
+const FAMILIES = [
+  ['strings', 'strings'],
+  ['woodwinds', 'woodwinds'],
+  ['saxophones', 'saxophones'],
+  ['brass', 'brass'],
+  ['percussion', 'pitched percussion'],
+  ['keys', 'keyboards, harp, guitar'],
+  ['voices', 'voices']
+];
+
+const INSTRUMENTS = [
+  // ----- strings
+  { id: 'violin', name: 'violin', fam: 'strings', tr: [0, 0], clef: 'treble',
+    peer: ['G3', 'A6'], pro: ['G3', 'E7'], spec: { lo: 'E3', hi: 'B7', top: true },
+    regs: [['G3', 'D4', 'G string: powerful and sonorous, intense and penetrating as it climbs'],
+           ['D4', 'A4', 'D string: the least powerful; warm and mellow, made for lyrical lines'],
+           ['A4', 'E5', 'A string: fairly brilliant and strong low on the string, losing brilliance higher up'],
+           ['E5', 'E7', 'E string: brilliant and powerful; transparent and luminous when soft']],
+    notes: ['Above E7 the top note depends on the player, and contemporary scores sometimes ask for the highest possible note.',
+            'Scordatura (retuning a string) can lower the G string by a major 2nd or a minor 3rd.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'viola', name: 'viola', fam: 'strings', tr: [0, 0], clef: 'alto',
+    peer: ['C3', 'A5'], pro: ['C3', 'A6'], spec: { lo: 'A2', top: true },
+    regs: [['C3', 'G3', 'C string: powerful, dark, raw and hard'],
+           ['G3', 'D4', 'G string: fairly weak, mostly for accompaniment'],
+           ['D4', 'A4', 'D string: fairly weak and neutral, mostly for accompaniment figures'],
+           ['A4', 'A6', 'A string: penetrating with a nasal edge; the solo string']],
+    notes: ['Written in alto clef, with treble clef for high passages.',
+            'Scordatura can lower the C string by a major 2nd or a minor 3rd.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'cello', name: 'cello', fam: 'strings', tr: [0, 0], clef: 'grand',
+    peer: ['C2', 'G5'], pro: ['C2', 'E6'], spec: { lo: 'G1', top: true },
+    regs: [['C2', 'G2', 'C string: a true bass, rich and sonorous'],
+           ['G2', 'D3', 'G string: the weakest of the four, still strong'],
+           ['D3', 'A3', 'D string: warm and gentle, very good for lyrical lines'],
+           ['A3', 'E6', 'A string: the most brilliant and penetrating; the solo string']],
+    notes: ['Written in bass clef, with tenor and treble clef for higher passages.',
+            'Some works lower the C string by a perfect 4th.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'bass', name: 'double bass', fam: 'strings', tr: [-7, -12], clef: 'bass',
+    peer: ['E2', 'G4'], pro: ['E2', 'G5'], spec: { lo: 'C2', top: true },
+    regs: [['E2', 'A2', 'E string: thick, heavy and dark; unclear in fast passages'],
+           ['A2', 'D3', 'A string: strong, a good orchestral sound'],
+           ['D3', 'G3', 'D string: the most used, the typical bass sound'],
+           ['G3', 'G5', 'G string: fairly mellow, good for solos and harmonics']],
+    notes: ['Sounds an octave lower than written.',
+            'The low C needs a bass with a C extension or a fifth string; not every bass has one.',
+            'Bass lines usually need another instrument doubling them to be heard clearly.'],
+    src: ['adler', 'sevsay'] },
+
+  // ----- woodwinds
+  { id: 'piccolo', name: 'piccolo', fam: 'woodwinds', tr: [7, 12], clef: 'treble',
+    peer: ['G4', 'G6'], pro: ['D4', 'C7'], spec: null,
+    regs: [['D4', 'B4', 'bleak, hollow, mellow'],
+           ['B4', 'B5', 'gentle, mild, brighter'],
+           ['B5', 'A6', 'shining, bright'],
+           ['A6', 'C7', 'penetrating, cutting']],
+    notes: ['Sounds an octave higher than written.',
+            'The highest notes are hard to play; save them for rare, loud moments.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'flute', name: 'flute', fam: 'woodwinds', tr: [0, 0], clef: 'treble',
+    peer: ['D4', 'G6'], pro: ['C4', 'D7'], spec: { lo: 'B3', hi: 'C8' },
+    regs: [['C4', 'A4', 'bleak, hollow, mellow; easily covered'],
+           ['A4', 'E5', 'gentle, mild, brighter'],
+           ['E5', 'B6', 'shining, bright'],
+           ['B6', 'D7', 'penetrating, cutting; loud dynamics only']],
+    notes: ['Low B needs a flute with a B foot.',
+            'The fourth octave, from C7 up, is standard in new music, but every note there needs strong tonguing and a loud dynamic, and fast passages and trills are limited.'],
+    src: ['adler', 'sevsay', 'levine'] },
+  { id: 'altoflute', name: 'alto flute', fam: 'woodwinds', tr: [-3, -5], clef: 'treble',
+    peer: null, pro: ['C4', 'C7'], spec: { hi: 'D7' },
+    regs: [['C4', 'B4', 'charming but mellow; fuller than the flute down here'],
+           ['B4', 'A5', 'gentle, mild, full'],
+           ['A5', 'C7', 'less effective'],
+           ['C7', 'D7', 'shrill']],
+    notes: ['Sounds a perfect 4th lower than written.',
+            'Usually not available in nonprofessional groups.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'oboe', name: 'oboe', fam: 'woodwinds', tr: [0, 0], clef: 'treble',
+    peer: ['D4', 'D6'], pro: ['Bb3', 'A6'], spec: null,
+    regs: [['Bb3', 'F4', 'hard, penetrating'],
+           ['F4', 'G5', 'tender, affecting, plaintive, delicate; the melody register'],
+           ['G5', 'F6', 'less effective, thin'],
+           ['F6', 'A6', 'very thin, ineffective']],
+    notes: [],
+    src: ['adler', 'sevsay'] },
+  { id: 'englishhorn', name: 'English horn', fam: 'woodwinds', tr: [-4, -7], clef: 'treble',
+    peer: ['B3', 'C6'], pro: ['B3', 'G6'], spec: { lo: 'Bb3' },
+    regs: [['B3', 'A4', 'hollow, intense'],
+           ['A4', 'A5', 'tender, mellow'],
+           ['A5', 'G6', 'brighter, less effective']],
+    notes: ['Sounds a perfect 5th lower than written.',
+            'Low B flat needs an instrument with the extra key.',
+            'Very seldom available in nonprofessional orchestras.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'clarinet', name: 'clarinet in B♭', fam: 'woodwinds', tr: [-1, -2], clef: 'treble',
+    peer: ['E3', 'E6'], pro: ['E3', 'C7'], spec: null,
+    regs: [['E3', 'C4', 'deep, eerie'],
+           ['C4', 'C5', 'neutral, colorless'],
+           ['C5', 'B5', 'elegiac, tender, plaintive'],
+           ['B5', 'G6', 'shrill, intense, vehement'],
+           ['G6', 'C7', 'very shrill, penetrating']],
+    notes: ['Sounds a major 2nd lower than written. The clarinet in A has the same written range and sounds a minor 3rd lower.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'bassclarinet', name: 'bass clarinet', fam: 'woodwinds', tr: [-8, -14], clef: 'treble',
+    peer: ['Eb3', 'C6'], pro: ['Eb3', 'E6'], spec: { lo: 'C3', hi: 'B7' },
+    regs: [['Eb3', 'C4', 'mysterious, full, penetrating'],
+           ['C4', 'D5', 'intense, full'],
+           ['D5', 'D6', 'more brilliant but less effective'],
+           ['D6', 'G6', 'forced, colorless']],
+    notes: ['Written in treble clef, sounding a major 9th lower.',
+            'The written low C needs a low-C instrument.',
+            'New-music players reach far into the extreme high register, where soft dynamics get hard to control.',
+            'May not be available in nonprofessional groups.'],
+    src: ['adler', 'sevsay', 'bok'] },
+  { id: 'bassoon', name: 'bassoon', fam: 'woodwinds', tr: [0, 0], clef: 'grand',
+    peer: ['Bb1', 'Bb4'], pro: ['Bb1', 'Eb5'], spec: { lo: 'A1' },
+    regs: [['Bb1', 'G2', 'thick, strong, full'],
+           ['G2', 'A3', 'neutral, gentle'],
+           ['A3', 'A4', 'light but intense'],
+           ['A4', 'Eb5', 'thin']],
+    notes: ['Written in bass and tenor clef.',
+            'Low A needs an extension piece in the bell.',
+            'The lowest and highest notes may not be playable by every nonprofessional.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'contrabassoon', name: 'contrabassoon', fam: 'woodwinds', tr: [-7, -12], clef: 'bass',
+    peer: null, pro: ['Bb1', 'Bb4'], spec: { lo: 'A1' },
+    regs: [['Bb1', 'A2', 'thick, deep; the most characteristic register'],
+           ['A2', 'B3', 'neutral but effective'],
+           ['B3', 'Bb4', 'less effective']],
+    notes: ['Sounds an octave lower than written.',
+            'Usually not available in nonprofessional groups.'],
+    src: ['adler', 'sevsay'] },
+
+  // ----- saxophones
+  { id: 'sopranosax', name: 'soprano saxophone', fam: 'saxophones', tr: [-1, -2], clef: 'treble',
+    peer: null, pro: ['Bb3', 'F6'], spec: { hi: 'F7' }, regs: [],
+    notes: ['Sounds a major 2nd lower than written.'], src: ['adler', 'sevsay'] },
+  { id: 'altosax', name: 'alto saxophone', fam: 'saxophones', tr: [-5, -9], clef: 'treble',
+    peer: null, pro: ['Bb3', 'F6'], spec: { hi: 'F7' }, regs: [],
+    notes: ['Sounds a major 6th lower than written.'], src: ['adler', 'sevsay'] },
+  { id: 'tenorsax', name: 'tenor saxophone', fam: 'saxophones', tr: [-8, -14], clef: 'treble',
+    peer: null, pro: ['Bb3', 'F6'], spec: { hi: 'F7' }, regs: [],
+    notes: ['Sounds a major 9th lower than written.'], src: ['adler', 'sevsay'] },
+  { id: 'barisax', name: 'baritone saxophone', fam: 'saxophones', tr: [-12, -21], clef: 'treble',
+    peer: null, pro: ['Bb3', 'F6'], spec: { hi: 'F7' }, regs: [],
+    notes: ['Sounds an octave and a major 6th lower than written.'], src: ['adler', 'sevsay'] },
+
+  // ----- brass
+  { id: 'horn', name: 'horn in F', fam: 'brass', tr: [-4, -7], clef: 'grand',
+    peer: ['C3', 'G5'], pro: ['F#2', 'C6'], spec: { lo: 'D2' },
+    regs: [['D2', 'F2', 'pedal tones: very dark, hesitant'],
+           ['F#2', 'A3', 'dark, thick, somewhat uncertain'],
+           ['A3', 'C4', 'strong, solid'],
+           ['C4', 'G5', 'solemn, brilliant, clear'],
+           ['G5', 'C6', 'loud, penetrating']],
+    notes: ['Sounds a perfect 5th lower than written.',
+            'Pedal tones (the low notes below the normal range) are played on the B♭ side of a double horn.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'trumpet', name: 'trumpet in B♭', fam: 'brass', tr: [-1, -2], clef: 'treble',
+    peer: ['A3', 'Bb5'], pro: ['F#3', 'C6'], spec: { hi: 'D6' },
+    regs: [['F#3', 'D4', 'serious, dull, dark'],
+           ['D4', 'E5', 'strong, transparent, brilliant'],
+           ['E5', 'D6', 'very brilliant, penetrating']],
+    notes: ['Sounds a major 2nd lower than written. The trumpet in C has the same written range and sounds as written.',
+            'A true pianissimo is hard in the highest and lowest registers.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'trombone', name: 'tenor trombone', fam: 'brass', tr: [0, 0], clef: 'grand',
+    peer: ['E2', 'Bb4'], pro: ['E2', 'F5'], spec: { lo: 'G1' },
+    regs: [['G1', 'Bb1', 'pedal tones: raw, dark'],
+           ['E2', 'C3', 'somber, thick, threatening'],
+           ['C3', 'E4', 'very strong, heroic, blaring'],
+           ['E4', 'F5', 'very intense, somewhat less strong']],
+    notes: ['Written in bass and tenor clef.',
+            'The notes between the pedal B♭ and E2 are missing unless the trombone has an F trigger.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'basstrombone', name: 'bass trombone', fam: 'brass', tr: [0, 0], clef: 'bass',
+    peer: ['Bb1', 'F4'], pro: ['Bb1', 'Bb4'], spec: { lo: 'Bb0' },
+    regs: [['Bb0', 'A1', 'pedal tones: very massive, very dark'],
+           ['Bb1', 'F2', 'heavy, strong, full'],
+           ['F2', 'A3', 'strong, solid'],
+           ['A3', 'Bb4', 'penetrating, very strong']],
+    notes: ['The lowest pedal tones need the F attachment.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'euphonium', name: 'euphonium', fam: 'brass', tr: [0, 0], clef: 'bass',
+    peer: null, pro: ['Bb1', 'Bb4'], spec: null, regs: [],
+    notes: ['Sounds as written in bass clef. When written in treble clef, it sounds a major 9th lower.',
+            'Always found in bands, rarely in nonprofessional orchestras.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'tuba', name: 'tuba', fam: 'brass', tr: [0, 0], clef: 'bass',
+    peer: ['F1', 'C4'], pro: ['D1', 'G4'], spec: { lo: 'C1' }, regs: [],
+    notes: ['Tubas come in several sizes (in F, E♭, C, and B♭); the lowest notes depend on the size and on a fourth valve.'],
+    src: ['adler', 'sevsay'] },
+
+  // ----- pitched percussion
+  { id: 'timpani', name: 'timpani', fam: 'percussion', tr: [0, 0], clef: 'bass',
+    peer: ['D2', 'A3'], pro: ['D2', 'C4'], spec: null, regs: [],
+    notes: ['Each drum covers about a fifth: 32" D2 to A2, 28" F2 to C3, 25" B♭2 to F3, 23" D3 to A3. A fifth, smaller drum reaches C4.',
+            'Each drum sounds best in the middle and upper middle of its own range.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'xylophone', name: 'xylophone', fam: 'percussion', tr: [7, 12], clef: 'treble',
+    peer: ['F4', 'C7'], pro: ['F4', 'C7'], spec: { lo: 'C4' },
+    regs: [['F4', 'C7', 'brilliant, clearly defined, penetrating; short decay']],
+    notes: ['Sounds an octave higher than written.',
+            'Four-octave xylophones are common but not standard.'],
+    src: ['adler', 'sevsay', 'solomon'] },
+  { id: 'marimba', name: 'marimba', fam: 'percussion', tr: [0, 0], clef: 'grand',
+    peer: ['A2', 'C7'], pro: ['C2', 'C7'], spec: null,
+    regs: [['C2', 'A3', 'soft, organ-like'],
+           ['A3', 'F5', 'growing brighter'],
+           ['F5', 'C7', 'close to a xylophone']],
+    notes: ['The common sizes are 4.3 octaves (low A) and 5 octaves (low C). Name the size in the score, because a 5-octave marimba takes much more space.'],
+    src: ['adler', 'sevsay', 'solomon'] },
+  { id: 'vibraphone', name: 'vibraphone', fam: 'percussion', tr: [0, 0], clef: 'treble',
+    peer: ['F3', 'F6'], pro: ['F3', 'F6'], spec: { lo: 'C3', hi: 'C7' },
+    regs: [['F3', 'F4', 'weaker; harder to hear in a full ensemble'],
+           ['F4', 'F6', 'stronger, easy to hear']],
+    notes: ['The standard instrument has 3 octaves; 3.5- and 4-octave instruments are rare.',
+            'With the motor off it sounds like a tuning fork; with the motor on, the familiar vibrato.'],
+    src: ['adler', 'sevsay', 'solomon'] },
+  { id: 'glockenspiel', name: 'glockenspiel', fam: 'percussion', tr: [14, 24], clef: 'treble',
+    peer: ['G3', 'C6'], pro: ['G3', 'C6'], spec: { lo: 'C3', hi: 'E6' },
+    regs: [['G3', 'C6', 'very sharp, heard even in a loud tutti; rings a long time']],
+    notes: ['Sounds two octaves higher than written.',
+            'Low F is a common extension and high D a less common one; larger instruments are occasionally available.'],
+    src: ['adler', 'sevsay', 'solomon'] },
+  { id: 'crotales', name: 'crotales', fam: 'percussion', tr: [14, 24], clef: 'treble',
+    peer: null, pro: ['C4', 'C6'], spec: null, regs: [],
+    notes: ['Sounds two octaves higher than written. The two octaves are used separately or together.'],
+    src: ['solomon'] },
+  { id: 'chimes', name: 'tubular bells', fam: 'percussion', tr: [0, 0], clef: 'treble',
+    peer: ['C4', 'F5'], pro: ['C4', 'F5'], spec: null, regs: [],
+    notes: ['Also called chimes. Individual bells outside this range are sometimes available.'],
+    src: ['adler', 'solomon'] },
+
+  // ----- keyboards, harp, guitar
+  { id: 'piano', name: 'piano', fam: 'keys', tr: [0, 0], clef: 'grand',
+    peer: ['A0', 'C8'], pro: ['A0', 'C8'], spec: null,
+    regs: [['A0', 'D3', 'strong, thick, gong-like'],
+           ['D3', 'G5', 'the middle; less suited to effects, good for accompaniment'],
+           ['G5', 'C8', 'solid, clear, penetrating']],
+    notes: ['The outer registers are the easiest to hear in orchestral effects.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'celesta', name: 'celesta', fam: 'keys', tr: [7, 12], clef: 'grand',
+    peer: null, pro: ['C3', 'C7'], spec: null, regs: [],
+    notes: ['Sounds an octave higher than written.'],
+    src: ['adler'] },
+  { id: 'harp', name: 'harp', fam: 'keys', tr: [0, 0], clef: 'grand',
+    peer: null, pro: ['C1', 'G7'], spec: { lo: 'A0', hi: 'Ab7' },
+    regs: [['C1', 'D3', 'diffuse, dark, sonorous'],
+           ['D3', 'F5', 'warm, rich'],
+           ['F5', 'G7', 'clear, thin; small dynamic range']],
+    notes: ['With all pedals in the flat position the extremes are C♭1 and G♭7.',
+            'Scordatura can lower the bottom string to B or even A, and raise the top string to A♭.',
+            'Low and middle notes ring naturally; the top notes don\'t.'],
+    src: ['adler', 'sevsay'] },
+  { id: 'guitar', name: 'guitar', fam: 'keys', tr: [-7, -12], clef: 'treble',
+    peer: null, pro: ['E3', 'B5'], spec: { hi: 'E6' }, regs: [],
+    notes: ['Written in treble clef, sounding an octave lower.',
+            'A concert guitar tops out at about B5 or C6 written; electric guitars, with longer necks, reach D6 or E6.',
+            'The concert guitar is quiet and easily covered by other instruments.'],
+    src: ['adler', 'sevsay'] },
+
+  // ----- voices
+  { id: 'soprano', name: 'soprano', fam: 'voices', tr: [0, 0], clef: 'treble',
+    peer: ['C4', 'G5'], pro: null, spec: null,
+    regs: [['C4', 'G4', 'dark'], ['G4', 'E5', 'lyrical'], ['E5', 'G5', 'bright']],
+    notes: ['Choral singers can often add B3 below and A5 above.'], src: ['osbeck'] },
+  { id: 'alto', name: 'alto', fam: 'voices', tr: [0, 0], clef: 'treble',
+    peer: ['A3', 'C5'], pro: null, spec: null,
+    regs: [['A3', 'E4', 'dark'], ['E4', 'C5', 'rich']],
+    notes: ['Choral singers can often add G3 below and E♭5 above.'], src: ['osbeck'] },
+  { id: 'tenor', name: 'tenor', fam: 'voices', tr: [-7, -12], clef: 'treble8',
+    peer: ['C4', 'G5'], pro: null, spec: null,
+    regs: [['C4', 'G4', 'weak'], ['G4', 'E5', 'lyrical'], ['E5', 'G5', 'bright']],
+    notes: ['Written in treble clef with an 8 below, sounding an octave lower.',
+            'Choral singers can often add B3 below and A5 above (written).'], src: ['osbeck'] },
+  { id: 'bassvoice', name: 'bass', fam: 'voices', tr: [0, 0], clef: 'bass',
+    peer: ['G2', 'C4'], pro: null, spec: null,
+    regs: [['G2', 'D3', 'full'], ['D3', 'C4', 'forceful']],
+    notes: ['Choral singers can often add F2 below and D4 above.'], src: ['osbeck'] }
+];
+
+const SOURCES = {
+  adler: 'Samuel Adler, <em>The Study of Orchestration</em>, appendix A, "Ranges of the Most Frequently Used Orchestral Instruments": the professional and nonprofessional ranges.',
+  sevsay: 'Ertugrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (2013): ranges, extensions, and the color of each register.',
+  levine: 'Carin Levine and Christina Mitropoulos-Bott, <em>The Techniques of Flute Playing</em>, vol. 1: the flute\'s fourth octave.',
+  bok: 'Henri Bok and Eugen Wendel, <em>New Techniques for the Bass Clarinet</em>: the high and extreme high register.',
+  solomon: 'Samuel Z. Solomon, <em>How to Write for Percussion</em>, 2nd ed.: the sizes of the keyboard percussion instruments.',
+  osbeck: 'Kenneth Osbeck, <em>The Ministry of Music</em>, as summarized in a choral handout on voice ranges: ranges for high school and average adult singers.'
+};
+
+
+// ----- pitch helpers --------------------------------------------------------
+const LETTERS = 'CDEFGAB';
+const NAT = [0, 2, 4, 5, 7, 9, 11];
+function parse(s) {
+  const m = /^([A-G])(#|b|x|bb)?(-?\d)$/.exec(s);
+  const acc = { '#': 1, 'b': -1, 'x': 2, 'bb': -2 }[m[2]] || 0;
+  const L = LETTERS.indexOf(m[1]), oct = +m[3];
+  return { L, oct, acc, step: oct * 7 + L, midi: 12 * (oct + 1) + NAT[L] + acc };
+}
+function transpose(p, tr) {
+  const step = p.step + tr[0];
+  const L = ((step % 7) + 7) % 7, oct = Math.floor(step / 7);
+  const midi = p.midi + tr[1];
+  return { L, oct, acc: midi - (12 * (oct + 1) + NAT[L]), step, midi };
+}
+function label(p) {
+  const acc = { '-2': '𝄫', '-1': '♭', '0': '', '1': '♯', '2': '𝄪' }[p.acc];
+  return LETTERS[p.L] + acc + p.oct;
+}
+
+let state = { fam: 'all', view: 'chart', pitch: 'sounding', sel: 'violin' };
+const byId = Object.fromEntries(INSTRUMENTS.map(i => [i.id, i]));
+function P(inst, s) { const p = parse(s); return state.pitch === 'written' ? p : transpose(p, inst.tr); }
+
+// The tiers as pitch pairs in the current pitch mode. spec falls back to pro where it doesn't extend.
+function tiers(inst) {
+  const t = {};
+  if (inst.peer) t.peer = [P(inst, inst.peer[0]), P(inst, inst.peer[1])];
+  if (inst.pro) t.pro = [P(inst, inst.pro[0]), P(inst, inst.pro[1])];
+  if (inst.spec) {
+    const base = inst.pro || inst.peer;
+    t.spec = [P(inst, inst.spec.lo || base[0]), P(inst, inst.spec.hi || base[1])];
+    t.open = !!inst.spec.top;
+  }
+  return t;
+}
+
+// ----- range chart ------------------------------------------------------------
+const MIN = 21, MAX = 113, X0 = 178, X1 = 990, ROW = 30;
+const x = m => X0 + (m - MIN) * (X1 - X0) / (MAX - MIN);
+
+function visible() {
+  return INSTRUMENTS.filter(i => state.fam === 'all' || i.fam === state.fam);
+}
+
+function chart() {
+  const list = visible();
+  let y = 30, body = '';
+  for (const [fid, fname] of FAMILIES) {
+    const rows = list.filter(i => i.fam === fid);
+    if (!rows.length) continue;
+    body += `<text class="famname" x="6" y="${y + 16}">${fname}</text>`;
+    y += 22;
+    for (const inst of rows) {
+      const t = tiers(inst);
+      const sub = inst.tr[1] === 0 ? '' : (state.pitch === 'written' ? 'written pitch' : 'sounding pitch');
+      let g = `<g class="row${inst.id === state.sel ? ' sel' : ''}" data-id="${inst.id}" tabindex="0" role="button" aria-label="${inst.name}">`;
+      g += `<rect class="rowbg" x="0" y="${y}" width="1000" height="${ROW}"/>`;
+      g += `<text class="rowname" x="14" y="${y + 14}">${inst.name}</text>`;
+      if (sub) g += `<text class="rowsub" x="14" y="${y + 25}">${sub}</text>`;
+      const by = y + 6;
+      if (t.spec) {
+        g += `<rect class="t-spec" x="${x(t.spec[0].midi) - 2}" y="${by}" width="${x(t.spec[1].midi) - x(t.spec[0].midi) + 4}" height="14"/>`;
+        if (t.open) g += `<path class="t-spec" d="M${x(t.spec[1].midi) + 2} ${by} l9 7 l-9 7 z"/>`;
+      }
+      const main = t.pro || t.peer;
+      if (t.pro) g += `<rect class="t-pro" x="${x(t.pro[0].midi) - 2}" y="${by}" width="${x(t.pro[1].midi) - x(t.pro[0].midi) + 4}" height="14"/>`;
+      if (t.peer) g += t.pro
+        ? `<rect class="t-peer" x="${x(t.peer[0].midi) - 2}" y="${by + 5}" width="${x(t.peer[1].midi) - x(t.peer[0].midi) + 4}" height="4"/>`
+        : `<rect class="t-peer" x="${x(t.peer[0].midi) - 2}" y="${by}" width="${x(t.peer[1].midi) - x(t.peer[0].midi) + 4}" height="14"/>`;
+      inst.regs.forEach((r, k) => {
+        const a = P(inst, r[0]).midi, b = P(inst, r[1]).midi;
+        g += `<rect class="r${k + 1}" x="${x(a)}" y="${by + 16}" width="${Math.max(2, x(b) - x(a))}" height="4"><title>${label(P(inst, r[0]))}–${label(P(inst, r[1]))}: ${r[2]}</title></rect>`;
+      });
+      g += `<title>${inst.name}: ${label(main[0])}–${label(main[1])}</title></g>`;
+      body += g;
+      y += ROW;
+    }
+  }
+  let axis = '';
+  for (let o = 1; o <= 8; o++) {
+    const m = 12 * (o + 1);
+    axis += `<line class="grid${o === 4 ? ' c4' : ''}" x1="${x(m)}" x2="${x(m)}" y1="22" y2="${y}"/>`;
+    axis += `<text class="axis" x="${x(m)}" y="16" text-anchor="middle">C${o}</text>`;
+  }
+  return `<svg viewBox="0 0 1000 ${y + 8}" role="img" aria-label="Range chart">${axis}${body}</svg>`;
+}
+
+// ----- staff drawing ----------------------------------------------------------
+// Staff steps: diatonic step numbers (octave * 7 + letter) of the top and bottom lines.
+const CLEFS = {
+  treble: { top: 38, bottom: 30, glyph: 'gClef', at: 32 },
+  treble8: { top: 38, bottom: 30, glyph: 'gClef', at: 32, eight: true },
+  bass: { top: 26, bottom: 18, glyph: 'fClef', at: 24 },
+  alto: { top: 32, bottom: 24, glyph: 'cClef', at: 28 }
+};
+const SP = 7;          // staff space in px
+const UNIT = SP / 360; // glyph units to px
+
+function glyph(name, gx, gy, cls) {
+  return `<path class="${cls}" transform="translate(${gx} ${gy}) scale(${UNIT})" d="${GLYPH[name]}"/>`;
+}
+
+// One staff (or a grand staff) with measures of [low, high] note pairs.
+function staff(clef, measures, opts) {
+  const grand = clef === 'grand';
+  const staves = grand ? [CLEFS.treble, CLEFS.bass] : [CLEFS[clef]];
+  const gap = grand ? 11 * SP : 0;
+  const topPad = 9 * SP, stHeight = 4 * SP;
+  const height = topPad + staves.length * stHeight + gap + 11 * SP;
+  const mw = opts.measureWidth || 96, left = 44;
+  const width = left + measures.length * mw + 8;
+  const staffY = k => topPad + k * (stHeight + gap);
+  let s = '';
+  staves.forEach((st, k) => {
+    for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="4" x2="${width - 4}" y1="${staffY(k) + l * SP}" y2="${staffY(k) + l * SP}"/>`;
+    const gy = staffY(k) + (st.top - st.at) * SP / 2;
+    s += glyph(st.glyph, 10, gy, 'st-ink');
+    if (st.eight) s += `<text class="st-ott" x="19" y="${staffY(k) + 7.5 * SP}" text-anchor="middle">8</text>`;
+  });
+  if (grand) s += `<line class="st-line" x1="4" x2="4" y1="${staffY(0)}" y2="${staffY(1) + 4 * SP}"/>`;
+  measures.forEach((m, i) => {
+    const mx = left + i * mw;
+    const bx = mx + mw;
+    staves.forEach((st, k) => s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(k)}" y2="${staffY(k) + 4 * SP}"/>`);
+    if (grand) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0) + 4 * SP}" y2="${staffY(1)}"/>`;
+    if (opts.labels) s += `<text class="st-label" x="${mx + mw / 2}" y="${height - 5}" text-anchor="middle">${m.label}</text>`;
+    const pts = [];
+    m.notes.forEach((p, j) => {
+      const nx = mx + (j === 0 ? mw * 0.3 : mw * 0.68);
+      // choose staff
+      let k = 0;
+      if (grand) k = p.step >= 28 ? 0 : 1;
+      const st = staves[k];
+      let step = p.step, ott = '';
+      if (!grand || k === 0) {
+        if (step > st.top + 11) { step -= 7; ott = '8va'; }
+        if (step > st.top + 11) { step -= 7; ott = '15ma'; }
+      }
+      if (!grand || k === 1) {
+        if (step < st.bottom - 9) { step += 7; ott = '8vb'; }
+        if (step < st.bottom - 9) { step += 7; ott = '15mb'; }
+      }
+      const ny = staffY(k) + (st.top - step) * SP / 2;
+      for (let ls = st.top + 2; ls <= step; ls += 2) {
+        const ly = staffY(k) + (st.top - ls) * SP / 2;
+        s += `<line class="st-line" x1="${nx - 4}" x2="${nx + 14}" y1="${ly}" y2="${ly}"/>`;
+      }
+      for (let ls = st.bottom - 2; ls >= step; ls -= 2) {
+        const ly = staffY(k) + (st.top - ls) * SP / 2;
+        s += `<line class="st-line" x1="${nx - 4}" x2="${nx + 14}" y1="${ly}" y2="${ly}"/>`;
+      }
+      const cls = m.kind === 'peer' ? 'st-peer' : m.kind === 'spec' ? 'st-spec' : 'st-ink';
+      s += glyph(m.kind === 'peer' ? 'noteheadBlack' : 'noteheadWhole', nx, ny, cls);
+      if (p.acc === 1) s += glyph('accidentalSharp', nx - 11, ny, cls);
+      if (p.acc === -1) s += glyph('accidentalFlat', nx - 10, ny, cls);
+      if (ott) {
+        const above = ott === '8va' || ott === '15ma';
+        s += `<text class="st-ott" x="${nx + 5}" y="${above ? ny - 2 * SP : ny + 3 * SP}" text-anchor="middle">${ott}</text>`;
+      }
+      if (m.open && j === 1) s += `<text class="st-ott" x="${nx + 21}" y="${ny + 3}">+</text>`;
+      pts.push([nx + 8, ny]);
+    });
+    if (pts.length === 2) s += `<line class="st-join" x1="${pts[0][0] + 6}" y1="${pts[0][1]}" x2="${pts[1][0] - 8}" y2="${pts[1][1]}"/>`;
+  });
+  return `<svg viewBox="0 0 ${width} ${height}" width="${width * (opts.scale || 1)}" role="img" aria-label="${opts.aria || 'range on the staff'}">${s}</svg>`;
+}
+
+// Sounding pitch keeps the written clef for non-transposing and octave-transposing instruments
+// (ottava marks cover the extremes); otherwise it takes the first clef that fits without one.
+function staffClef(inst) {
+  if (state.pitch === 'written') return inst.clef;
+  if (inst.tr[1] % 12 === 0 && inst.clef !== 'treble8') return inst.clef;
+  const t = tiers(inst), all = [t.peer, t.pro, t.spec].filter(Boolean).flat();
+  const lo = Math.min(...all.map(p => p.step)), hi = Math.max(...all.map(p => p.step));
+  for (const c of ['treble', 'bass', 'alto']) {
+    const st = CLEFS[c];
+    if (hi <= st.top + 11 && lo >= st.bottom - 9) return c;
+  }
+  return 'grand';
+}
+
+function measuresFor(inst) {
+  const t = tiers(inst), ms = [];
+  if (t.peer) ms.push({ label: 'student', kind: 'peer', notes: t.peer });
+  if (t.pro) ms.push({ label: 'professional', kind: 'pro', notes: t.pro });
+  if (t.spec) ms.push({ label: 'specialist', kind: 'spec', notes: t.spec, open: t.open });
+  return ms;
+}
+
+// ----- detail panel -----------------------------------------------------------
+function trText(inst) {
+  const map = { '0': 'sounds as written', '12': 'sounds an octave higher than written', '24': 'sounds two octaves higher than written',
+    '-12': 'sounds an octave lower than written', '-2': 'sounds a major 2nd lower than written', '-5': 'sounds a perfect 4th lower than written',
+    '-7': 'sounds a perfect 5th lower than written', '-9': 'sounds a major 6th lower than written', '-14': 'sounds a major 9th lower than written',
+    '-21': 'sounds an octave and a major 6th lower than written' };
+  return map[String(inst.tr[1])];
+}
+const CLEFNAME = { treble: 'treble clef', treble8: 'treble clef with an 8 below', bass: 'bass clef', alto: 'alto clef', grand: 'two staves' };
+
+function detail() {
+  const inst = byId[state.sel];
+  const t = tiers(inst);
+  let h = `<h3>${inst.name}</h3><div class="meta">${trText(inst)} · ${state.pitch} pitch</div>`;
+  h += `<div class="staffwrap">${staff(staffClef(inst), measuresFor(inst), { labels: true, measureWidth: 110, aria: inst.name + ' ranges on the staff' })}</div>`;
+  h += '<table><thead><tr><th>range</th><th>low</th><th>high</th></tr></thead><tbody>';
+  const rowFor = (name, pair, extra) => `<tr><td>${name}</td><td>${label(pair[0])}</td><td>${label(pair[1])}${extra || ''}</td></tr>`;
+  h += t.peer ? rowFor('student players', t.peer) : '<tr><td>student players</td><td colspan="2" class="none">no separate range in the sources</td></tr>';
+  h += t.pro ? rowFor('professional players', t.pro) : '<tr><td>professional players</td><td colspan="2" class="none">not in the sources yet</td></tr>';
+  h += t.spec ? rowFor('new-music specialists', t.spec, t.open ? ' and up' : '') : '<tr><td>new-music specialists</td><td colspan="2" class="none">no extension in the sources</td></tr>';
+  h += '</tbody></table>';
+  if (inst.regs.length) {
+    h += '<ul class="reglist">' + inst.regs.map((r, k) =>
+      `<li><i class="swatch r${k + 1}"></i><span class="span">${label(P(inst, r[0]))}–${label(P(inst, r[1]))}</span><span>${r[2]}</span></li>`).join('') + '</ul>';
+  } else {
+    h += '<p class="none">The sources give no register colors for this instrument.</p>';
+  }
+  if (inst.notes.length) h += '<ul>' + inst.notes.map(n => `<li>${n}</li>`).join('') + '</ul>';
+  document.getElementById('detail').innerHTML = h;
+}
+
+// ----- staff cards ------------------------------------------------------------
+function cards() {
+  const list = visible();
+  let h = '';
+  for (const [fid, fname] of FAMILIES) {
+    const rows = list.filter(i => i.fam === fid);
+    if (!rows.length) continue;
+    h += `<div class="card famhead">${fname}</div>`;
+    for (const inst of rows) {
+      h += `<div class="card${inst.id === state.sel ? ' sel' : ''}" data-id="${inst.id}" tabindex="0" role="button">`;
+      h += `<div class="cname">${inst.name}</div><div class="csub">${trText(inst)}</div>`;
+      h += staff(staffClef(inst), measuresFor(inst), { labels: true, measureWidth: 84, scale: 0.85, aria: inst.name + ' ranges' });
+      h += '</div>';
+    }
+  }
+  return h;
+}
+
+// ----- wiring -----------------------------------------------------------------
+function render() {
+  const chartEl = document.getElementById('chart'), cardsEl = document.getElementById('cards');
+  chartEl.hidden = state.view !== 'chart';
+  cardsEl.hidden = state.view !== 'cards';
+  if (state.view === 'chart') chartEl.innerHTML = chart(); else cardsEl.innerHTML = cards();
+  detail();
+  document.querySelectorAll('#famgroup button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fam === state.fam)));
+  document.querySelectorAll('#viewgroup button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+  document.querySelectorAll('#pitchgroup button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pitch === state.pitch)));
+}
+
+function select(id) {
+  state.sel = id;
+  render();
+  const d = document.getElementById('detail');
+  if (d.scrollIntoView && d.getBoundingClientRect().top < 0) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function init() {
+  const fg = document.getElementById('famgroup');
+  [['all', 'all']].concat(FAMILIES).forEach(([id, name]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.fam = id; b.textContent = name;
+    b.addEventListener('click', () => {
+      state.fam = id;
+      const first = visible()[0];
+      if (first && !visible().some(i => i.id === state.sel)) state.sel = first.id;
+      render();
+    });
+    fg.appendChild(b);
+  });
+  document.querySelectorAll('#viewgroup button').forEach(b => b.addEventListener('click', () => { state.view = b.dataset.view; render(); }));
+  document.querySelectorAll('#pitchgroup button').forEach(b => b.addEventListener('click', () => { state.pitch = b.dataset.pitch; render(); }));
+  for (const id of ['chart', 'cards']) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (r) select(r.dataset.id); });
+    el.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const r = e.target.closest('[data-id]');
+      if (r) { e.preventDefault(); select(r.dataset.id); }
+    });
+  }
+  document.getElementById('sources').innerHTML = Object.values(SOURCES).map(s => `<li>${s}</li>`).join('');
+  render();
+}
+init();
+</script>
+
+</body>
+</html>
