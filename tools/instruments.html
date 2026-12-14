@@ -25,6 +25,8 @@
     #panel .meta { font-size: 0.82rem; color: var(--ink-soft); }
     .staffwrap { overflow-x: auto; background: var(--bg); border: 1px solid var(--rule); margin: 0.8rem 0 0.8rem; }
     .staffwrap svg { display: block; max-width: none; height: auto; }
+    .scrollhint { font-size: 0.82rem; color: var(--ink-soft); margin: -0.4rem 0 0.8rem; }
+    #chart + .scrollhint { margin-top: 0.4rem; }
     .staff-label { font-size: 0.82rem; color: var(--ink-soft); margin-top: 1rem; }
     #panel ul { margin: 0.5rem 0 0; font-size: 0.9rem; }
 
@@ -103,6 +105,7 @@
 </div>
 
 <div id="chart"></div>
+<p class="scrollhint" hidden>Scroll sideways to see the whole chart.</p>
 
 <h2>sources</h2>
 <ul id="sources"></ul>
@@ -672,8 +675,8 @@ function panel() {
   const r = pair(inst, inst.pro || inst.peer);
   let h = `<h3 tabindex="-1">${inst.name}</h3><div class="meta">${span(r)} · ${trText(inst)} · ${state.pitch} pitch</div>`;
   const clef = staffClef(inst);
-  h += `<div class="staffwrap">${staff(clef, measuresFor(inst), clef === 'bass' || clef === 'alto' ? 'treble' : null)}</div>`;
-  if (inst.sizes) h += `<div class="staff-label">${inst.sizeLabel || 'sizes'}</div><div class="staffwrap">${sizesStaff(inst)}</div>`;
+  h += `<div class="staffwrap">${staff(clef, measuresFor(inst), clef === 'bass' || clef === 'alto' ? 'treble' : null)}</div><p class="scrollhint" hidden>Scroll sideways to see the whole staff.</p>`;
+  if (inst.sizes) h += `<div class="staff-label">${inst.sizeLabel || 'sizes'}</div><div class="staffwrap">${sizesStaff(inst)}</div><p class="scrollhint" hidden>Scroll sideways to see the whole staff.</p>`;
   const notes = [studentNote(inst)].concat(inst.notes).filter(Boolean);
   h += '<ul>' + notes.map(n => `<li>${n}</li>`).join('') + '</ul>';
   document.getElementById('panel').innerHTML = h;
@@ -713,12 +716,21 @@ function chart() {
 }
 
 // ----- wiring -----------------------------------------------------------------
+// A hint follows each scrolling box; it shows only when the box is narrower than its content.
+function hints() {
+  document.querySelectorAll('.staffwrap, #chart').forEach(box => {
+    const hint = box.nextElementSibling;
+    if (hint && hint.classList.contains('scrollhint')) hint.hidden = box.scrollWidth <= box.clientWidth + 1;
+  });
+}
+
 function render() {
   panel();
   document.getElementById('chart').innerHTML = chart();
   document.getElementById('instsel').value = state.sel;
   document.querySelectorAll('#famgroup button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fam === state.fam)));
   document.querySelectorAll('#pitchgroup button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pitch === state.pitch)));
+  hints();
 }
 
 function init() {
@@ -751,6 +763,7 @@ function init() {
   });
   document.getElementById('sources').innerHTML = Object.values(SOURCES).map(s => `<li>${s}</li>`).join('');
   render();
+  window.addEventListener('resize', hints);
 }
 init();
 </script>
