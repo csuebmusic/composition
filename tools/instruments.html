@@ -47,6 +47,7 @@
     .st-word { fill: var(--ink); font-size: 10.5px; }
     .st-ott { fill: var(--ink-soft); font-size: 10px; font-style: italic; }
     .st-join { stroke: var(--ink-faint); stroke-width: 1; }
+    .st-eight { fill: var(--ink); font-size: 13px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -474,7 +475,7 @@ function staff(clef, measures, change) {
   staves.forEach((st, k) => {
     for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="4" x2="${width - 4}" y1="${staffY(k) + l * SP}" y2="${staffY(k) + l * SP}"/>`;
     s += glyph(st.glyph, 10, staffY(k) + (st.top - st.at) * SP / 2);
-    if (st.eight) s += `<text class="st-ott" x="20" y="${staffY(k) + 7.6 * SP}" text-anchor="middle">8</text>`;
+    if (st.eight) s += `<text class="st-eight" x="23.5" y="${staffY(k) + 6.75 * SP}" text-anchor="middle">8</text>`;
   });
   if (grand) s += `<line class="st-line" x1="4" x2="4" y1="${staffY(0)}" y2="${staffY(1) + 4 * SP}"/>`;
   let mx = left;
