@@ -110,7 +110,7 @@ html, body {
 /* ----- Layout ---------------------------------------------------------- */
 
 body {
-  max-width: 46rem;
+  max-width: 72rem;
   margin: 0 auto;
   padding: 2.5rem 1.5rem 5rem;
 }
