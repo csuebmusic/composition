@@ -12,8 +12,8 @@ Colors are addressed through these variables. Component CSS uses no hex values.
 | `--bg-alt` | `#ecece7` | lifted panel: callouts, definitions, figures, code |
 | `--ink` | `#1d2127` | body text |
 | `--ink-soft` | `#4c515a` | secondary text |
-| `--ink-faint` | `#838994` | captions, header, footer |
-| `--rule` | `#d2d1cb` | panel borders, header and footer rules |
+| `--ink-faint` | `#838994` | captions, footer |
+| `--rule` | `#d2d1cb` | panel borders, footer rule |
 | `--rule-soft` | `#e6e5e0` | section rules, table rows |
 | `--accent` | `#345b7d` | marks, links, labels |
 | `--accent-soft` | `#23415c` | emphasis in text, link hover |
@@ -35,7 +35,7 @@ Headings are written lowercase in the source.
 
 ## page parts
 
-A page opens with `header.handout-header`, holding `span.course` and `span.meta` for the page name, then `.title-block` with `.module-tag`, `h1`, `.subtitle`, and `.byline`, then an optional `p.lede`. It closes with `footer.handout-footer`.
+A page opens with `.title-block`, holding `.module-tag`, `h1`, `.subtitle`, and `.byline`, then an optional `p.lede`. It closes with `footer.handout-footer`.
 
 In the body: `.callout` with a `.callout-label`, `.warn` for a caution, `dl.vocab` for definitions, `ol.steps` for a numbered procedure, and plain tables. All of them live in `assets/style.css`.
 
