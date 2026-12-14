@@ -69,6 +69,8 @@
 <dl class="vocab">
   <dt>register</dt>
   <dd>A stretch of an instrument's range with its own color. The same pitch can sound bright on one instrument and dull on another, depending on its place in each instrument's range.</dd>
+  <dt>tessitura</dt>
+  <dd>The span where most of a part's notes sit, narrower than its range.</dd>
   <dt>written and sounding pitch</dt>
   <dd>A transposing instrument reads one pitch and sounds another: a clarinet in B♭ reads D and sounds C. Use sounding pitch to compare instruments, written pitch to write parts. C4 is middle C.</dd>
 </dl>
@@ -132,7 +134,8 @@ const FAMILIES = [
   ['brass', 'brass'],
   ['percussion', 'pitched percussion'],
   ['keys', 'keyboards, harp, guitar'],
-  ['voices', 'voices']
+  ['solo', 'solo voices'],
+  ['choir', 'choir voices']
 ];
 
 const INSTRUMENTS = [
@@ -415,43 +418,75 @@ const INSTRUMENTS = [
             'A concert guitar tops out at about B6 or C7 written; electric guitars, with longer necks, reach D7 or E7.'],
     src: ['sevsay', 'pease'] },
 
-  // ----- voices
-  { id: 'soprano', name: 'soprano', fam: 'voices', tr: [0, 0], clef: 'treble',
-    peer: null, pro: ['C4', 'C6'],
-    regs: [['C4', 'Eb5', 'flexible, more projecting and blendable'],
+  // ----- solo voices
+  { id: 'soprano', name: 'soprano', fam: 'solo', tr: [0, 0], clef: 'treble',
+    peer: null, pro: ['A3', 'C6'],
+    regs: [['A3', 'C4', 'non-projecting'],
+           ['C4', 'Eb5', 'flexible, more projecting and blendable'],
            ['Eb5', 'C6', 'bright, harder to control, penetrating']],
-    notes: ['In choral music, C4 to A5.', 'Coloratura sopranos reach E♭6 to F6, and rarely G6 or G♯6.'], src: ['wikipedia', 'pease'] },
-  { id: 'mezzo', name: 'mezzo-soprano', fam: 'voices', tr: [0, 0], clef: 'treble',
-    peer: null, pro: ['A3', 'A5'], regs: [], notes: ['Some mezzo-sopranos reach F3 below and C6 above.'], src: ['wikipedia'] },
-  { id: 'contralto', name: 'contralto', fam: 'voices', tr: [0, 0], clef: 'treble',
-    peer: null, pro: ['F3', 'F5'],
-    regs: [['F3', 'A3', 'non-projecting, vibrant'],
+    notes: ['The practical range is C4–E♭5.'], src: ['pease'] },
+  { id: 'mezzo', name: 'mezzo-soprano', fam: 'solo', tr: [0, 0], clef: 'treble',
+    peer: null, pro: ['A3', 'A5'],
+    regs: [['A3', 'A5', 'warm, sturdy, lush; a strong middle and a dark low register']],
+    notes: ['Some mezzo-sopranos reach F3 below and C6 above.'], src: ['wikipedia', 'kennedy'] },
+  { id: 'contralto', name: 'contralto', fam: 'solo', tr: [0, 0], clef: 'treble',
+    peer: null, pro: ['E3', 'Eb5'],
+    regs: [['E3', 'A3', 'non-projecting, vibrant'],
            ['A3', 'C5', 'rich, blendable'],
-           ['C5', 'F5', 'brighter, thin']],
-    notes: ['Some contraltos reach D3 below and B♭5 above.'], src: ['wikipedia', 'pease'] },
-  { id: 'tenor', name: 'tenor', fam: 'voices', tr: [-7, -12], clef: 'treble8',
-    peer: null, pro: ['Bb3', 'C6'],
-    regs: [['Bb3', 'C4', 'dark'],
+           ['C5', 'Eb5', 'brighter, thin']],
+    notes: ['The practical range is A3–C5.'], src: ['pease'] },
+  { id: 'tenor', name: 'tenor', fam: 'solo', tr: [-7, -12], clef: 'treble8',
+    peer: null, pro: ['A3', 'B5'],
+    regs: [['A3', 'C4', 'dark'],
            ['C4', 'G5', 'rich, very expressive'],
-           ['G5', 'C6', 'bright, projecting, thin']],
-    notes: ['Written in treble clef with an 8 below.', 'In choral music, B2 to G4 (sounding).'], src: ['wikipedia', 'pease'] },
-  { id: 'baritone', name: 'baritone', fam: 'voices', tr: [0, 0], clef: 'bass',
-    peer: null, pro: ['G2', 'G4'],
-    regs: [['G2', 'Eb4', 'full, rich, growing brighter'],
+           ['G5', 'B5', 'bright, projecting, thin']],
+    notes: ['Written in treble clef with an 8 below.', 'The practical range is C3–G4, sounding.'], src: ['pease'] },
+  { id: 'baritone', name: 'baritone', fam: 'solo', tr: [0, 0], clef: 'bass',
+    peer: null, pro: ['E2', 'G4'],
+    regs: [['E2', 'G2', 'dark, thin'],
+           ['G2', 'Eb4', 'full, rich, growing brighter'],
            ['Eb4', 'G4', 'bright, penetrating, thin']],
-    notes: ['In choral music, F2 to F4; in opera, often A2 to A4.', 'Most baritones can sing a low E2, but it\'s usually too thin.'], src: ['wikipedia', 'pease'] },
-  { id: 'bassvoice', name: 'bass', fam: 'voices', tr: [0, 0], clef: 'bass',
-    peer: null, pro: ['E2', 'E4'],
-    regs: [['E2', 'C4', 'rich, fuller, expressive'],
-           ['C4', 'E4', 'bright, penetrating, thin']], notes: ['The low extreme is generally C2.'], src: ['wikipedia', 'pease'] }
+    notes: ['The practical range is G2–E♭4.'], src: ['pease'] },
+  { id: 'bassvoice', name: 'bass', fam: 'solo', tr: [0, 0], clef: 'bass',
+    peer: null, pro: ['C2', 'Eb4'],
+    regs: [['C2', 'Eb2', 'very dark, vibrant'],
+           ['Eb2', 'C4', 'rich, fuller, expressive'],
+           ['C4', 'Eb4', 'bright, penetrating, thin']],
+    notes: ['The practical range is E♭2–C4.'], src: ['pease'] },
+
+  // ----- choir voices
+  { id: 'choirsoprano', name: 'choir soprano', fam: 'choir', tr: [0, 0], clef: 'treble',
+    peer: null, pro: ['C4', 'G5'],
+    regs: [['C4', 'F4', 'chest voice'],
+           ['F4', 'D5', 'between chest and head voice'],
+           ['D5', 'G5', 'head voice']],
+    notes: ['Tessitura: F4–F5.', 'Where the voice leaves chest voice and enters head voice differs from singer to singer.'], src: ['sheppard'] },
+  { id: 'choiralto', name: 'choir alto', fam: 'choir', tr: [0, 0], clef: 'treble',
+    peer: null, pro: ['G3', 'D5'],
+    regs: [['G3', 'E4', 'chest voice'],
+           ['E4', 'D5', 'between chest and head voice']],
+    notes: ['Tessitura: A3–C5.', 'Head voice begins at about C♯5, at the top of the range.', 'Where the voice leaves chest voice and enters head voice differs from singer to singer.'], src: ['sheppard'] },
+  { id: 'choirtenor', name: 'choir tenor', fam: 'choir', tr: [-7, -12], clef: 'treble8',
+    peer: null, pro: ['D4', 'A5'],
+    regs: [['D4', 'B4', 'chest voice'],
+           ['B4', 'F5', 'between chest and head voice'],
+           ['F5', 'A5', 'head voice']],
+    notes: ['Written in treble clef with an 8 below.', 'Tessitura: F3–G4, sounding.', 'Where the voice leaves chest voice and enters head voice differs from singer to singer.'], src: ['sheppard'] },
+  { id: 'choirbass', name: 'choir bass', fam: 'choir', tr: [0, 0], clef: 'bass',
+    peer: null, pro: ['F2', 'D4'],
+    regs: [['F2', 'F3', 'chest voice'],
+           ['F3', 'D4', 'between chest and head voice']],
+    notes: ['Tessitura: C3–C4.', 'Head voice begins at about C♯4, at the top of the range.', 'Where the voice leaves chest voice and enters head voice differs from singer to singer.'], src: ['sheppard'] }
 ];
 
 const SOURCES = {
   adler: 'Samuel Adler, <em>The Study of Orchestration</em>, appendix A, "Ranges of the Most Frequently Used Orchestral Instruments": the professional and nonprofessional ranges, and the range of each timpani drum.',
   sevsay: 'Ertugrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (2013): ranges and the color of each register.',
   solomon: 'Samuel Z. Solomon, <em>How to Write for Percussion</em>, 2nd ed.: the sizes of the keyboard percussion instruments and of a timpani set.',
-  pease: 'Ted Pease and Ken Pullig, <em>Modern Jazz Voicings: Arranging for Small and Medium Ensembles</em> (Berklee Press, 2001), 1-2, "Ranges and Sound Characteristics": register colors for the saxophones, tuba, guitar, piano, and voices, a second reading of the viola\'s G string, and notes on several other instruments.',
-  wikipedia: 'Wikipedia, on the <a href="https://en.wikipedia.org/wiki/Soprano" target="_blank" rel="noopener">soprano</a>, <a href="https://en.wikipedia.org/wiki/Mezzo-soprano" target="_blank" rel="noopener">mezzo-soprano</a>, <a href="https://en.wikipedia.org/wiki/Contralto" target="_blank" rel="noopener">contralto</a>, <a href="https://en.wikipedia.org/wiki/Tenor" target="_blank" rel="noopener">tenor</a>, <a href="https://en.wikipedia.org/wiki/Baritone" target="_blank" rel="noopener">baritone</a>, and <a href="https://en.wikipedia.org/wiki/Bass_(voice_type)" target="_blank" rel="noopener">bass</a> voices: the voice ranges.'
+  pease: 'Ted Pease and Ken Pullig, <em>Modern Jazz Voicings: Arranging for Small and Medium Ensembles</em> (Berklee Press, 2001), 1-2, "Ranges and Sound Characteristics": the solo voice ranges, register colors for the saxophones, tuba, guitar, piano, and solo voices, a second reading of the viola\'s G string, and notes on several other instruments.',
+  sheppard: 'Bettina Sheppard, <em>The Everything Singing Book</em> (Adams Media), pp. 99–109, as summarized in "Summary of Voice Ranges and Tessitura": the choir ranges, the tessitura of each part, and where each part moves from chest to head voice.',
+  kennedy: 'The Kennedy Center, <a href="https://www.kennedy-center.org/education/resources-for-educators/classroom-resources/media-and-interactives/media/opera/understanding-different-voice-types/" target="_blank" rel="noopener">"Understanding Different Voice Types"</a>: the mezzo-soprano\'s tone.',
+  wikipedia: 'Wikipedia, <a href="https://en.wikipedia.org/wiki/Mezzo-soprano" target="_blank" rel="noopener">"Mezzo-soprano"</a>: the mezzo-soprano\'s range.'
 };
 
 
