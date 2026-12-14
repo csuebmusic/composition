@@ -20,13 +20,13 @@ A commit reference belongs in a commit, not in a file.
 
 ## level
 
-Students run from lower-division undergraduates to graduate composers, and each piece of material is written for one level. Before a substantial piece, the level, the area (composition, orchestration, notation, or a tool), and the audience are confirmed. A short piece is inferred.
+Students run from lower-division undergraduates to graduate composers, and material is written for all of them, with each specialized term defined on first use. Before a substantial piece, the area (composition, orchestration, notation, or a tool) and the audience are confirmed. For a short piece, they're inferred from the request.
 
-- Lower-division undergraduates read notation and know the fundamentals, and are new to writing their own music. Material defines each specialized term on first use and assumes no advanced theory or orchestration.
-- Upper-division undergraduates have common-practice harmony and basic formal analysis. Orchestration and notation are treated as craft to refine.
-- Graduate composers have the analytical and technical vocabulary of the field. Where an idea is contested, material names who holds each position, as one composer would for another.
+- Lower-division undergraduates read notation and know the fundamentals, and are new to writing their own music.
+- Upper-division undergraduates have common-practice harmony and basic formal analysis.
+- Graduate composers have the analytical and technical vocabulary of the field.
 
-Orchestration, notation, and analysis are tied to what the student is writing.
+Where an idea is contested, material names who holds each position. Orchestration, notation, and analysis are tied to what the student is writing.
 
 ## sources
 
