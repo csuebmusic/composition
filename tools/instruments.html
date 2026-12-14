@@ -542,7 +542,7 @@ function staff(clef, measures, change) {
       for (const [nx, ny, ott, shift] of pts) if (ott)
         s += `<text class="st-ott" x="${nx + 6}" y="${shift > 0 ? ny - 2.2 * SP : ny + 3.2 * SP}" text-anchor="middle">${ott}</text>`;
     }
-    if (!mclef[i].change) s += `<line class="st-join" x1="${pts[0][0] + 14}" y1="${pts[0][1]}" x2="${pts[1][0] - 3}" y2="${pts[1][1]}"/>`;
+    s += `<line class="st-join" x1="${pts[0][0] + 14}" y1="${pts[0][1]}" x2="${pts[1][0] - 3}" y2="${pts[1][1]}"/>`;
     s += `<text class="st-span" x="${mx + 8}" y="${textTop}">${m.span}</text>`;
     wraps[i].forEach((l, j) => s += `<text class="st-word" x="${mx + 8}" y="${textTop + 15 + j * 13}">${l}</text>`);
     mx = bx;
