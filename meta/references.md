@@ -11,7 +11,7 @@ The catalog. What each availability label means, and how sources are used, is in
 
 ### orchestration
 - Adler, *The Study of Orchestration*: comprehensive orchestration text. (Dropbox, Canvas)
-- *The Cambridge Guide to Orchestration*: reference on orchestration technique and practice. (Dropbox, Canvas)
+- Sevsay, *The Cambridge Guide to Orchestration*: reference on orchestration technique and practice. (Dropbox, Canvas)
 - Piston, *Orchestration* (1955): orchestration text organized by instrument and section, with orchestral excerpts. (Dropbox)
 - Polansky, *Orchestration Outline and Bibliography*: an orchestration course outline and reading list. (Dropbox)
 
@@ -55,7 +55,7 @@ The catalog. What each availability label means, and how sources are used, is in
 - Auner, *Music in the Twentieth and Twenty-First Centuries* (parts 1 and 2): survey of modern and contemporary repertoire and context. (in project)
 
 ## instrumentation and ranges
-- Jazz Instruments: Ranges & Tone. (Canvas)
+- Jazz Instruments: Ranges & Tone, nine pages excerpted from Pease and Pullig, *Modern Jazz Voicings*. (Canvas)
 
 ## scores
 
