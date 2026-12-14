@@ -55,7 +55,21 @@ The catalog. What each availability label means, and how sources are used, is in
 - Auner, *Music in the Twentieth and Twenty-First Centuries* (parts 1 and 2): survey of modern and contemporary repertoire and context. (in project)
 
 ## instrumentation and ranges
-- Jazz Instruments: Ranges & Tone, nine pages excerpted from Pease and Pullig, *Modern Jazz Voicings*. (Canvas; orchestration folder)
+
+### range charts in the textbooks
+- Adler, *The Study of Orchestration*, appendix A, "Ranges of the Most Frequently Used Orchestral Instruments" (pp. 786–792): written ranges for professional and nonprofessional players, sounding pitch, and the range of each timpani drum. (Dropbox, Canvas; the appendix alone as "Instrument ranges (Adler)" in the orchestration folder)
+- Sevsay, *The Cambridge Guide to Orchestration*: a range and register diagram in the section on each instrument, with the color of each register. (Dropbox, Canvas)
+- Solomon, *How to Write for Percussion*, chapter 5 (pp. 99–103): the range and sizes of each keyboard percussion instrument; chapter 6 (pp. 126–127): the timpani set and the range of each drum. (Dropbox, Canvas)
+- Pease and Pullig, *Modern Jazz Voicings*, 1-2, "Ranges and Sound Characteristics" (pp. 5–10): range, practical range, and the color and dynamic range of each register, for winds, brass, strings, rhythm section, and voices. (Dropbox; pp. 2–10 also as "Jazz Instruments: Ranges & Tone" on Canvas and in the orchestration folder)
+- Lowell and Pullig, *Arranging for Large Jazz Ensemble*, 1-2 "Instrument Ranges and Sound Characteristics" (p. 3), 1-3 "Comparison of Instruments' Ranges" (p. 7), and 1-4 "Low-Interval Limits" (p. 8), with lead ranges in 3-3 (p. 50) and 10-1 (p. 131) and mute ranges in 9-2 (p. 119). (Dropbox)
+- Dobbins, *Jazz Arranging and Composing*, appendix I, "Ranges and Transpositions of the Instruments Used in This Book" (p. 147). (Dropbox)
+- Rabson, *Arranging for Strings*, chapter 2, "Range" (p. 15) and "String Range Quick Reference" (p. 18). (Dropbox)
+
+### other charts
+- Wind transposition chart (Sevsay): the transposition table for the wind instruments, two pages from *The Cambridge Guide to Orchestration* (p. 72). (orchestration folder)
+- Brass instruments (Sevsay): six pages from the brass chapter of *The Cambridge Guide to Orchestration*. (orchestration folder)
+- Voice ranges and tessitura: "Appendix 13.3, Summary of Voice Ranges and Tessitura," four pages of suggested ranges by school level, adult ranges with register colors, and the range and tessitura of each voice, quoting Osbeck, *The Ministry of Music*, and Durrant, *Choral Conducting: Philosophy and Practice*. (orchestration folder)
+- Wikipedia, on the [soprano](https://en.wikipedia.org/wiki/Soprano), [mezzo-soprano](https://en.wikipedia.org/wiki/Mezzo-soprano), [contralto](https://en.wikipedia.org/wiki/Contralto), [tenor](https://en.wikipedia.org/wiki/Tenor), [baritone](https://en.wikipedia.org/wiki/Baritone), and [bass](https://en.wikipedia.org/wiki/Bass_(voice_type)) voices: the voice ranges. (online)
 
 ## scores
 
