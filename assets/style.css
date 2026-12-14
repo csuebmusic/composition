@@ -1,31 +1,6 @@
-/* =======================================================================
-   composition: lessons stylesheet
-   Student-facing handouts and browser tools for composition,
-   orchestration, and notation.
+/* composition stylesheet. Conventions are in meta/visual-conventions.md. */
 
-   Identity: a typed analytical page. Soft near-white paper, cool steel-blue
-   ink for marks and links, near-black ink for text, everything set in
-   Courier Prime so the page reads like a composer's typed program note or
-   score analysis rather than a screen.
-
-   Shares the custom-property NAMES used across the csuebmusic repos
-   (--bg, --ink, --accent, the ink and rule families) so diagrams and
-   widgets ported from another repo re-skin themselves here with no edits.
-   Two deliberate departures from the audio repos: this repo is mono-first,
-   so --serif and --mono both resolve to Courier Prime, and the chrome is
-   quiet and lowercase rather than the terminal styling of music-production.
-   A ported widget that leaned on a sans body, or on caps for contrast, will
-   read flatter here; weight, size, and color carry the hierarchy instead.
-
-   Domain-specific diagram color families (instrument families for
-   orchestration and register maps, section colors for form diagrams, voice
-   colors for texture and process diagrams) are added to this file when the
-   first diagram that needs them lands, the way the audio repos grew their
-   meter and cable families. Always reference colors by variable name; never
-   hardcode hex in a component.
-   ======================================================================= */
-
-/* Courier Prime, self-hosted (SIL Open Font License, fonts/OFL.txt). */
+/* Courier Prime, self-hosted. */
 @font-face {
   font-family: 'Courier Prime';
   font-style: normal;
@@ -92,25 +67,20 @@
 }
 
 :root {
-  /* Core surface + ink. Soft near-white paper, cool near-black ink. */
-  --bg:        #f7f7f4;   /* page background */
-  --bg-alt:    #ecece7;   /* lifted panel: callouts, figures, tables */
-  --ink:       #1d2127;   /* cool near-black, body text */
-  --ink-soft:  #4c515a;   /* slate, secondary text */
-  --ink-faint: #838994;   /* light slate, captions, footer, grid labels */
-  --rule:      #d2d1cb;   /* panel borders, axes */
-  --rule-soft: #e6e5e0;   /* faint grid lines, section rules */
+  --bg:        #f7f7f4;
+  --bg-alt:    #ecece7;
+  --ink:       #1d2127;
+  --ink-soft:  #4c515a;
+  --ink-faint: #838994;
+  --rule:      #d2d1cb;
+  --rule-soft: #e6e5e0;
 
-  /* Steel blue: the one accent, a fountain-pen ink for marks and links. */
   --accent:      #345b7d;
-  --accent-soft: #23415c;   /* darker steel for emphasis text on the page */
+  --accent-soft: #23415c;
 
-  /* Caution panel. */
   --warn-bg:  #f2ede3;
   --warn-ink: #6b4a22;
 
-  /* Mono-first: both names resolve to the typewriter face so ported
-     components render in this repo's identity. */
   --serif: 'Courier Prime', 'Courier New', Courier, monospace;
   --mono:  'Courier Prime', 'Courier New', Courier, monospace;
 }
@@ -363,10 +333,7 @@ figcaption {
 }
 figure.form-diagram { margin: 1.75rem auto; }
 
-/* Score examples: an image you or the student supply. Sits on the page
-   surface, not the panel tint, so staff lines and noteheads read cleanly.
-   The notation is treated as given; materials analyze it, they do not
-   typeset it. */
+/* Score examples. */
 figure.score img {
   max-width: 100%;
   height: auto;

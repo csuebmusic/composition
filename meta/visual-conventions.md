@@ -46,7 +46,7 @@ A supplied score image sits in `figure.score`, on `--bg` rather than the panel g
 
 ## structure
 
-Student-facing pages are hand-authored HTML, one file each, linking `assets/style.css` and `assets/favicon.svg`. Pages are self-contained: no build step, no runtime dependency, no external request. Page-specific CSS sits in a `<style>` block in the page and uses the variables above.
+Student-facing pages are hand-authored HTML, one file each, linking `assets/style.css` with a `?v=N` query and `assets/favicon.svg`. Bump N whenever the stylesheet changes. Pages are self-contained: no build step, no runtime dependency, no external request. Page-specific CSS sits in a `<style>` block in the page and uses the variables above.
 
 ## interaction
 
