@@ -19,9 +19,7 @@ Colors are addressed through these variables. Component CSS uses no hex values.
 | `--accent-soft` | `#23415c` | emphasis in text, link hover |
 | `--warn-bg` | `#f2ede3` | caution panel ground |
 | `--warn-ink` | `#6b4a22` | caution panel text and border |
-| `--tier-peer` | `#1d3550` | range for student players |
-| `--tier-pro` | `#7396b5` | range for professional players |
-| `--reg-1` to `--reg-5` | `#8a5a3c`, `#b0874a`, `#7d9a5e`, `#4f8a8b`, `#8c6aa0` | an instrument's registers, low to high |
+| `--range-bar` | `#7396b5` | an instrument's range in a range chart |
 
 The variable names are shared with the csuebmusic audio repos, so a diagram or widget ported from one of them takes this palette without edits. MUS 312 uses its own names.
 

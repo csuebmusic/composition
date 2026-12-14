@@ -81,14 +81,7 @@
   --warn-bg:  #f2ede3;
   --warn-ink: #6b4a22;
 
-  --tier-peer: #1d3550;
-  --tier-pro:  #7396b5;
-
-  --reg-1: #8a5a3c;
-  --reg-2: #b0874a;
-  --reg-3: #7d9a5e;
-  --reg-4: #4f8a8b;
-  --reg-5: #8c6aa0;
+  --range-bar: #7396b5;
 
   --serif: 'Courier Prime', 'Courier New', Courier, monospace;
   --mono:  'Courier Prime', 'Courier New', Courier, monospace;
