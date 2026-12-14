@@ -447,6 +447,7 @@ const SP = 10;          // staff space in px
 const UNIT = SP / 360;  // glyph units to px
 const CH = 6.4;         // width of one character of 10.5px Courier Prime
 const HEADK = 0.82;     // noteheads drawn a little under one staff space
+const CLEFK = 0.85;     // clefs and accidentals scaled to match
 const HEAD = 608 * UNIT * HEADK; // width of a whole notehead
 const LEDGER = 4;       // ledger overhang on each side of the notehead
 
@@ -487,24 +488,25 @@ function staff(clef, measures, change) {
   const width = left + widths.reduce((a, b) => a + b, 0) + 8;
   const xAt = i => left + widths.slice(0, i).reduce((a, b) => a + b, 0);
   let s = '';
-  // the lower staff, from the start
-  for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="4" x2="${width - 4}" y1="${staffY(1) + l * SP}" y2="${staffY(1) + l * SP}"/>`;
-  s += glyph(low.glyph, 10, staffY(1) + (low.top - low.at) * SP / 2);
-  if (low.eight) s += `<text class="st-eight" x="23.5" y="${staffY(1) + 6.75 * SP}" text-anchor="middle">8</text>`;
+  // the lower staff, from the start to the end of the measure where the upper staff enters
+  const lowEnd = two ? xAt(at + 1) : width - 4;
+  for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="4" x2="${lowEnd}" y1="${staffY(1) + l * SP}" y2="${staffY(1) + l * SP}"/>`;
+  s += glyph(low.glyph, 10, staffY(1) + (low.top - low.at) * SP / 2, CLEFK);
+  if (low.eight) s += `<text class="st-eight" x="21.5" y="${staffY(1) + 6.4 * SP}" text-anchor="middle">8</text>`;
   // the upper staff, from the measure where the range climbs
   if (two) {
     const ux = xAt(at);
     for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="${ux}" x2="${width - 4}" y1="${staffY(0) + l * SP}" y2="${staffY(0) + l * SP}"/>`;
     s += `<line class="st-line" x1="${ux}" x2="${ux}" y1="${staffY(0)}" y2="${staffY(1) + stHeight}"/>`;
-    s += glyph(up.glyph, ux + 6, staffY(0) + (up.top - up.at) * SP / 2);
+    s += glyph(up.glyph, ux + 6, staffY(0) + (up.top - up.at) * SP / 2, CLEFK);
   }
   let mx = left;
   measures.forEach((m, i) => {
     const mw = widths[i], bx = mx + mw;
-    s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(1)}" y2="${staffY(1) + stHeight}"/>`;
+    if (!two || i <= at) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(1)}" y2="${staffY(1) + stHeight}"/>`;
     if (two && i >= at) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0)}" y2="${staffY(0) + stHeight}"/>`;
     // No more than three ledger lines: an octave shift per note, then shared by both notes of a measure
-    // when they sit on the same staff, separate shifts would draw the rising pair as falling, and the
+    // when they sit on the same staff, separate shifts would draw the rising pair as falling or level, and the
     // shared shift keeps both readable.
     const place = m.notes.map((p, j) => {
       const r = row(i, j), st = clefOf(r);
@@ -513,7 +515,7 @@ function staff(clef, measures, change) {
       while (p.step - shift < st.bottom - 7) shift -= 7;
       return { r, shift };
     });
-    if (place[0].r === place[1].r && place[0].shift !== place[1].shift && m.notes[1].step - place[1].shift < m.notes[0].step - place[0].shift) {
+    if (place[0].r === place[1].r && place[0].shift !== place[1].shift && m.notes[1].step - place[1].shift <= m.notes[0].step - place[0].shift) {
       const st = clefOf(place[0].r);
       for (const sh of [place[0].shift, place[1].shift]) {
         if (m.notes.every(p => p.step - sh <= st.top + 7 && p.step - sh >= st.bottom - 7)) { place[0].shift = place[1].shift = sh; break; }
@@ -537,9 +539,9 @@ function staff(clef, measures, change) {
         s += `<line class="st-line" x1="${nx - LEDGER}" x2="${nx + HEAD + LEDGER}" y1="${ly}" y2="${ly}"/>`;
       }
       s += glyph('noteheadWhole', nx, ny, HEADK);
-      if (p.acc === 1) s += glyph('accidentalSharp', nx - 12, ny);
-      if (p.acc === -1) s += glyph('accidentalFlat', nx - 11, ny);
-      pts.push([nx, ny, ott, shift, r]);
+      if (p.acc === 1) s += glyph('accidentalSharp', nx - 11, ny, CLEFK);
+      if (p.acc === -1) s += glyph('accidentalFlat', nx - 10, ny, CLEFK);
+      pts.push([nx, ny, ott, shift, r, p.acc]);
     });
     // octave marks: one bracket over (or under) both notes when they share it, else one per note
     if (pts[0][2] && pts[0][2] === pts[1][2] && pts[0][4] === pts[1][4]) {
@@ -552,7 +554,9 @@ function staff(clef, measures, change) {
       for (const [nx, ny, ott, shift] of pts) if (ott)
         s += `<text class="st-ott" x="${nx + 6}" y="${shift > 0 ? ny - 2.2 * SP : ny + 3.2 * SP}" text-anchor="middle">${ott}</text>`;
     }
-    s += `<line class="st-join" x1="${pts[0][0] + HEAD}" y1="${pts[0][1]}" x2="${pts[1][0] - 3}" y2="${pts[1][1]}"/>`;
+    // the range line runs clear of both notes' ledger lines and of the top note's accidental
+    const jx1 = pts[0][0] + HEAD + LEDGER + 3, jx2 = pts[1][0] - (pts[1][5] ? 15 : LEDGER + 3);
+    s += `<line class="st-join" x1="${jx1}" y1="${pts[0][1]}" x2="${jx2}" y2="${pts[1][1]}"/>`;
     s += `<text class="st-span" x="${mx + 8}" y="${textTop}">${m.span}</text>`;
     wraps[i].forEach((l, j) => s += `<text class="st-word" x="${mx + 8}" y="${textTop + 15 + j * 13}">${l}</text>`);
     mx = bx;
