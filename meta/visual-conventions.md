@@ -21,8 +21,6 @@ Colors are addressed through these variables. Component CSS uses no hex values.
 | `--warn-ink` | `#6b4a22` | caution panel text and border |
 | `--tier-peer` | `#1d3550` | range for student players |
 | `--tier-pro` | `#7396b5` | range for professional players |
-| `--tier-spec` | `#cbd8e4` | range for new-music specialists |
-| `--tier-spec-ink` | `#8aa3ba` | specialist noteheads on a staff |
 | `--reg-1` to `--reg-5` | `#8a5a3c`, `#b0874a`, `#7d9a5e`, `#4f8a8b`, `#8c6aa0` | an instrument's registers, low to high |
 
 The variable names are shared with the csuebmusic audio repos, so a diagram or widget ported from one of them takes this palette without edits. MUS 312 uses its own names.
