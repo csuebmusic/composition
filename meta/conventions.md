@@ -6,7 +6,7 @@ Each file owns one kind of statement. A sentence goes where it's owned, and nowh
 
 | file | owns | never contains |
 |---|---|---|
-| `conventions.md` | rules to follow: level, sources, availability labels, notation, the checks, repository practice | how anything is drawn, what exists |
+| `conventions.md` | rules to follow: level, sources, availability labels, the checks, repository practice | how anything is drawn, what exists |
 | `visual-conventions.md` | how a page is drawn: palette, type, page parts, figures, structure, interaction | rules about content, what exists |
 | `references.md` | the catalog: textbooks, charts, and scores, each with its availability | rules, what is open |
 | `status.md` | what exists, in a line each, and what is open | descriptions of features, verification results, history |
@@ -35,10 +35,6 @@ Conceptual and pedagogical questions are answered from the texts in `meta/refere
 Each entry in `meta/references.md` names where it is. "In project" means uploaded to the Claude project and searchable there. "Dropbox" means in the textbook folder named in the project instructions, read in a chat once Inés grants access to the folder for that chat. "Canvas" means in the students' Canvas set, out of reach from a chat: where a page needs a Canvas-only item, Inés supplies the passage or the score image.
 
 Auner and the Tymoczko handouts are each two PDFs, and both are searched.
-
-## notation
-
-Music isn't engraved here. Score examples are images or files Inés or the student supplies, and materials analyze them as given.
 
 ## prose
 
