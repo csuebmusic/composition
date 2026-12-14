@@ -108,33 +108,9 @@ body {
   padding: 2.5rem 1.5rem 5rem;
 }
 
-/* ----- Header: a typed slug line --------------------------------------- */
-
-.handout-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.03em;
-  color: var(--ink-faint);
-  border-bottom: 1px solid var(--rule);
-  padding: 0.9rem 0 0.7rem;
-  margin-top: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-.handout-header .course { color: var(--accent); }
-
 /* ----- Title block ----------------------------------------------------- */
 
 .title-block { margin-bottom: 2rem; }
-
-.module-tag {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  margin-bottom: 0.8rem;
-}
 
 h1 {
   font-weight: 700;
@@ -148,13 +124,6 @@ h1 {
   font-size: 0.95rem;
   color: var(--ink-soft);
   line-height: 1.5;
-}
-
-.byline {
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-faint);
-  margin-top: 0.7rem;
 }
 
 /* ----- Lede ------------------------------------------------------------ */
