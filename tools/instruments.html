@@ -25,6 +25,7 @@
     #panel .meta { font-size: 0.82rem; color: var(--ink-soft); }
     .staffwrap { overflow-x: auto; background: var(--bg); border: 1px solid var(--rule); margin: 0.8rem 0 0.8rem; }
     .staffwrap svg { display: block; max-width: none; height: auto; }
+    .staff-label { font-size: 0.82rem; color: var(--ink-soft); margin-top: 1rem; }
     #panel ul { margin: 0.5rem 0 0; font-size: 0.9rem; }
 
     #chart svg { display: block; width: 100%; height: auto; }
@@ -128,7 +129,8 @@ const GLYPH = {
 // Ranges are written pitches. tr = transposition from written to sounding: [diatonic steps, semitones].
 // peer: student players; pro: professional players.
 // clef: the staff's opening clef; bass and alto clef switch to treble where the range climbs.
-// regs: [low, high, words] in written pitch. src: sources for this entry.
+// regs: [low, high, words] in written pitch. sizes: [low, high, name, words] in written pitch, one per
+// instrument or drum size; sizeLabel names the row. src: sources for this entry.
 const FAMILIES = [
   ['strings', 'strings'],
   ['woodwinds', 'woodwinds'],
@@ -323,11 +325,15 @@ const INSTRUMENTS = [
   // ----- pitched percussion
   { id: 'timpani', name: 'timpani', fam: 'percussion', tr: [0, 0], clef: 'bass',
     peer: ['D2', 'A3'], pro: ['D2', 'C4'], regs: [],
-    notes: ['Each drum covers about a fifth: 32" D2 to A2, 28" F2 to C3, 25" B♭2 to F3, 23" D3 to A3. A fifth, smaller drum reaches C4.'],
-    src: ['adler', 'sevsay'] },
+    sizeLabel: 'drum sizes',
+    sizes: [['D2', 'A2', '32-inch', ''], ['F2', 'C3', '28-inch', ''], ['Bb2', 'F3', '25-inch', ''],
+            ['D3', 'A3', '23-inch', ''], ['F3', 'C4', '21-inch', 'the piccolo timpano, a fifth drum added to the usual four']],
+    notes: [],
+    src: ['adler', 'sevsay', 'solomon'] },
   { id: 'xylophone', name: 'xylophone', fam: 'percussion', tr: [7, 12], clef: 'treble',
-    peer: ['F4', 'C7'], pro: ['F4', 'C7'],
-    regs: [['F4', 'C7', 'brilliant, clearly defined, penetrating; short decay']],
+    peer: ['F3', 'C7'], pro: ['F3', 'C7'],
+    regs: [['F3', 'C7', 'brilliant, clearly defined, penetrating; short decay']],
+    sizes: [['F3', 'C7', '3.5 octaves', 'standard'], ['C3', 'C7', '4 octaves', 'common, but not standard']],
     notes: [],
     src: ['adler', 'sevsay', 'solomon'] },
   { id: 'marimba', name: 'marimba', fam: 'percussion', tr: [0, 0], clef: 'bass',
@@ -335,25 +341,31 @@ const INSTRUMENTS = [
     regs: [['C2', 'A3', 'soft, organ-like'],
            ['A3', 'F5', 'growing brighter'],
            ['F5', 'C7', 'close to a xylophone']],
-    notes: ['The common sizes are 4.3 octaves (low A) and 5 octaves (low C).'],
+    sizes: [['C3', 'C7', '4 octaves', 'somewhat common, becoming obsolete'], ['A2', 'C7', '4.3 octaves', 'common'],
+            ['F2', 'C7', '4.5 octaves', 'somewhat common'], ['E2', 'C7', '4.6 octaves', 'rare'], ['C2', 'C7', '5 octaves', 'common']],
+    notes: [],
     src: ['adler', 'sevsay', 'solomon'] },
   { id: 'vibraphone', name: 'vibraphone', fam: 'percussion', tr: [0, 0], clef: 'treble',
     peer: ['F3', 'F6'], pro: ['F3', 'F6'],
     regs: [['F3', 'F4', 'weaker'],
            ['F4', 'F6', 'stronger']],
-    notes: ['The standard instrument has 3 octaves; 3.5- and 4-octave instruments are rare.'],
+    sizes: [['F3', 'F6', '3 octaves', 'standard'], ['C3', 'F6', '3.5 octaves', 'rare'], ['C3', 'C7', '4 octaves', 'rare']],
+    notes: [],
     src: ['adler', 'sevsay', 'solomon'] },
   { id: 'glockenspiel', name: 'glockenspiel', fam: 'percussion', tr: [14, 24], clef: 'treble',
     peer: ['G3', 'C6'], pro: ['G3', 'C6'],
     regs: [['G3', 'C6', 'very sharp, long-ringing']],
+    sizes: [['G3', 'C6', '2.5 octaves', 'standard'], ['F3', 'D6', 'extended', 'low F, the most common extension; high D, less common']],
     notes: [],
     src: ['adler', 'sevsay', 'solomon'] },
   { id: 'crotales', name: 'crotales', fam: 'percussion', tr: [14, 24], clef: 'treble',
     peer: null, pro: ['C4', 'C6'], regs: [],
-    notes: ['The two octaves are used separately or together.'],
+    sizes: [['C4', 'C5', 'low octave', ''], ['C5', 'C6', 'high octave', ''], ['C4', 'C6', 'two octaves', '']],
+    notes: [],
     src: ['solomon'] },
   { id: 'chimes', name: 'tubular bells', fam: 'percussion', tr: [0, 0], clef: 'treble',
     peer: ['C4', 'F5'], pro: ['C4', 'F5'], regs: [],
+    sizes: [['C4', 'F5', '1.5 octaves', ''], ['C4', 'G5', 'with high G', 'not always available']],
     notes: ['Also called chimes.'],
     src: ['adler', 'solomon'] },
 
@@ -402,9 +414,9 @@ const INSTRUMENTS = [
 ];
 
 const SOURCES = {
-  adler: 'Samuel Adler, <em>The Study of Orchestration</em>, appendix A, "Ranges of the Most Frequently Used Orchestral Instruments": the professional and nonprofessional ranges.',
+  adler: 'Samuel Adler, <em>The Study of Orchestration</em>, appendix A, "Ranges of the Most Frequently Used Orchestral Instruments": the professional and nonprofessional ranges, and the range of each timpani drum.',
   sevsay: 'Ertugrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (2013): ranges and the color of each register.',
-  solomon: 'Samuel Z. Solomon, <em>How to Write for Percussion</em>, 2nd ed.: the sizes of the keyboard percussion instruments.',
+  solomon: 'Samuel Z. Solomon, <em>How to Write for Percussion</em>, 2nd ed.: the sizes of the keyboard percussion instruments and of a timpani set.',
   wikipedia: 'Wikipedia, on the <a href="https://en.wikipedia.org/wiki/Soprano" target="_blank" rel="noopener">soprano</a>, <a href="https://en.wikipedia.org/wiki/Mezzo-soprano" target="_blank" rel="noopener">mezzo-soprano</a>, <a href="https://en.wikipedia.org/wiki/Contralto" target="_blank" rel="noopener">contralto</a>, <a href="https://en.wikipedia.org/wiki/Tenor" target="_blank" rel="noopener">tenor</a>, <a href="https://en.wikipedia.org/wiki/Baritone" target="_blank" rel="noopener">baritone</a>, and <a href="https://en.wikipedia.org/wiki/Bass_(voice_type)" target="_blank" rel="noopener">bass</a> voices: the voice ranges.'
 };
 
@@ -466,15 +478,17 @@ function wrap(text, width) {
 
 // measures: [{ notes: [lo, hi], span, words }], one per register. change: the clef of an upper staff
 // that enters at the first register whose top note needs more than three ledger lines on the lower
-// staff; that note and every note after it are written on the upper staff.
-function staff(clef, measures, change) {
-  const low = CLEFS[clef];
+// staff; that note and every note after it are written on the upper staff. grand: treble and bass
+// staves throughout, each measure's low note on the bass staff and its high note on the treble.
+function staff(clef, measures, change, grand = false) {
+  const low = CLEFS[grand ? 'bass' : clef];
   let at = -1;
-  if (change) at = measures.findIndex(m => m.notes[1].step > low.top + 7);
+  if (grand) at = 0;
+  else if (change) at = measures.findIndex(m => m.notes[1].step > low.top + 7);
   const two = at >= 0;
-  const up = two ? CLEFS[change] : null;
+  const up = grand ? CLEFS.treble : two ? CLEFS[change] : null;
   // which staff each note goes on: 0 = upper, 1 = lower
-  const row = (i, j) => !two || i < at || (i === at && j === 0) ? 1 : 0;
+  const row = (i, j) => grand ? (j === 0 ? 1 : 0) : !two || i < at || (i === at && j === 0) ? 1 : 0;
   const gap = 9 * SP, stHeight = 4 * SP, topPad = 9 * SP;
   const staffY = r => two ? topPad + (r === 0 ? 0 : stHeight + gap) : topPad;
   const clefOf = r => r === 0 ? up : low;
@@ -489,22 +503,25 @@ function staff(clef, measures, change) {
   const xAt = i => left + widths.slice(0, i).reduce((a, b) => a + b, 0);
   let s = '';
   // the lower staff, from the start to the end of the measure where the upper staff enters
-  const lowEnd = two ? xAt(at + 1) : width - 4;
+  const lowEnd = two && !grand ? xAt(at + 1) : width - 4;
   for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="4" x2="${lowEnd}" y1="${staffY(1) + l * SP}" y2="${staffY(1) + l * SP}"/>`;
   s += glyph(low.glyph, 10, staffY(1) + (low.top - low.at) * SP / 2, CLEFK);
   if (low.eight) s += `<text class="st-eight" x="21.5" y="${staffY(1) + 6.4 * SP}" text-anchor="middle">8</text>`;
   // the upper staff, from the measure where the range climbs
   if (two) {
-    const ux = xAt(at);
+    const ux = grand ? 4 : xAt(at);
     for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="${ux}" x2="${width - 4}" y1="${staffY(0) + l * SP}" y2="${staffY(0) + l * SP}"/>`;
     s += `<line class="st-line" x1="${ux}" x2="${ux}" y1="${staffY(0)}" y2="${staffY(1) + stHeight}"/>`;
-    s += glyph(up.glyph, ux + 6, staffY(0) + (up.top - up.at) * SP / 2, CLEFK);
+    s += glyph(up.glyph, grand ? 10 : ux + 6, staffY(0) + (up.top - up.at) * SP / 2, CLEFK);
   }
   let mx = left;
   measures.forEach((m, i) => {
     const mw = widths[i], bx = mx + mw;
-    if (!two || i <= at) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(1)}" y2="${staffY(1) + stHeight}"/>`;
-    if (two && i >= at) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0)}" y2="${staffY(0) + stHeight}"/>`;
+    if (grand) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0)}" y2="${staffY(1) + stHeight}"/>`;
+    else {
+      if (!two || i <= at) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(1)}" y2="${staffY(1) + stHeight}"/>`;
+      if (two && i >= at) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0)}" y2="${staffY(0) + stHeight}"/>`;
+    }
     // No more than three ledger lines: an octave shift per note, then shared by both notes of a measure
     // when they sit on the same staff, separate shifts would draw the rising pair as falling or level, and the
     // shared shift keeps both readable.
@@ -521,7 +538,7 @@ function staff(clef, measures, change) {
         if (m.notes.every(p => p.step - sh <= st.top + 7 && p.step - sh >= st.bottom - 7)) { place[0].shift = place[1].shift = sh; break; }
       }
     }
-    const xs = two && i === at ? [0.22, 0.7] : [0.28, 0.66];
+    const xs = two && !grand && i === at ? [0.22, 0.7] : [0.28, 0.66];
     const pts = [];
     m.notes.forEach((p, j) => {
       const nx = mx + mw * xs[j];
@@ -581,6 +598,19 @@ function measuresFor(inst) {
   return [{ notes: m, span: span(m), words: 'no register colors in the sources' }];
 }
 
+// One measure per size. The sizes share one treble or one bass staff when all of them fit it within
+// three ledger lines below (above, for bass); otherwise a grand staff.
+function sizesStaff(inst) {
+  const ms = inst.sizes.map(z => {
+    const m = pair(inst, z);
+    return { notes: m, span: span(m), words: z[3] ? `${z[2]}: ${z[3]}` : z[2] };
+  });
+  const lo = Math.min(...ms.map(m => m.notes[0].step)), hi = Math.max(...ms.map(m => m.notes[1].step));
+  if (staffClef(inst) !== 'bass' && lo >= CLEFS.treble.bottom - 7) return staff('treble', ms, null);
+  if (hi <= CLEFS.bass.top + 7) return staff('bass', ms, null);
+  return staff('bass', ms, null, true);
+}
+
 // ----- the range panel --------------------------------------------------------
 function trText(inst) {
   const map = { '0': 'sounds as written', '12': 'sounds an octave higher than written', '24': 'sounds two octaves higher than written',
@@ -603,6 +633,7 @@ function panel() {
   let h = `<h3>${inst.name}</h3><div class="meta">${span(r)} · ${trText(inst)} · ${state.pitch} pitch</div>`;
   const clef = staffClef(inst);
   h += `<div class="staffwrap">${staff(clef, measuresFor(inst), clef === 'bass' || clef === 'alto' ? 'treble' : null)}</div>`;
+  if (inst.sizes) h += `<div class="staff-label">${inst.sizeLabel || 'sizes'}</div><div class="staffwrap">${sizesStaff(inst)}</div>`;
   const notes = [studentNote(inst)].concat(inst.notes).filter(Boolean);
   h += '<ul>' + notes.map(n => `<li>${n}</li>`).join('') + '</ul>';
   document.getElementById('panel').innerHTML = h;
