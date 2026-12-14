@@ -463,90 +463,88 @@ function wrap(text, width) {
   return out;
 }
 
-// measures: [{ notes: [lo, hi], span, words }], one per register. change: a clef a single staff
-// switches to, from the first register whose top note needs more than three ledger lines above the staff.
+// measures: [{ notes: [lo, hi], span, words }], one per register. change: the clef of an upper staff
+// that enters at the first register whose top note needs more than three ledger lines on the lower
+// staff; that note and every note after it are written on the upper staff.
 function staff(clef, measures, change) {
-  const grand = clef === 'grand';
-  const staves = grand ? [CLEFS.treble, CLEFS.bass] : [CLEFS[clef]];
-  // Per measure: the clef of each of its two notes. The change falls between the open string
-  // (still in the instrument's own clef) and the top note.
-  let cur = clef;
-  const mclef = measures.map(m => {
-    if (!grand && change && cur !== change && m.notes[1].step > CLEFS[cur].top + 7) {
-      const before = cur; cur = change;
-      return { c: [before, cur], change: true };
-    }
-    return { c: [cur, cur], change: false };
-  });
-  const gap = grand ? 10 * SP : 0;
-  const topPad = 9 * SP, stHeight = 4 * SP;
+  const low = CLEFS[clef];
+  let at = -1;
+  if (change) at = measures.findIndex(m => m.notes[1].step > low.top + 7);
+  const two = at >= 0;
+  const up = two ? CLEFS[change] : null;
+  // which staff each note goes on: 0 = upper, 1 = lower
+  const row = (i, j) => !two || i < at || (i === at && j === 0) ? 1 : 0;
+  const gap = 9 * SP, stHeight = 4 * SP, topPad = 9 * SP;
+  const staffY = r => two ? topPad + (r === 0 ? 0 : stHeight + gap) : topPad;
+  const clefOf = r => r === 0 ? up : low;
   const wraps = measures.map(m => wrap(m.words, 24));
-  const widths = measures.map((m, i) => Math.max(160, 24 + CH * Math.max(m.span.length, ...wraps[i].map(l => l.length))) + (mclef[i].change ? 30 : 0));
+  const widths = measures.map((m, i) => Math.max(160, 24 + CH * Math.max(m.span.length, ...wraps[i].map(l => l.length))));
   const lines = Math.max(1, ...wraps.map(w => w.length));
-  const staffBottom = topPad + staves.length * stHeight + gap;
+  const staffBottom = staffY(1) + stHeight;
   const textTop = staffBottom + 8 * SP;
   const height = textTop + 16 + lines * 13 + 8;
   const left = 46;
   const width = left + widths.reduce((a, b) => a + b, 0) + 8;
-  const staffY = k => topPad + k * (stHeight + gap);
+  const xAt = i => left + widths.slice(0, i).reduce((a, b) => a + b, 0);
   let s = '';
-  staves.forEach((st, k) => {
-    for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="4" x2="${width - 4}" y1="${staffY(k) + l * SP}" y2="${staffY(k) + l * SP}"/>`;
-    s += glyph(st.glyph, 10, staffY(k) + (st.top - st.at) * SP / 2);
-    if (st.eight) s += `<text class="st-eight" x="23.5" y="${staffY(k) + 6.75 * SP}" text-anchor="middle">8</text>`;
-  });
-  if (grand) s += `<line class="st-line" x1="4" x2="4" y1="${staffY(0)}" y2="${staffY(1) + 4 * SP}"/>`;
+  // the lower staff, from the start
+  for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="4" x2="${width - 4}" y1="${staffY(1) + l * SP}" y2="${staffY(1) + l * SP}"/>`;
+  s += glyph(low.glyph, 10, staffY(1) + (low.top - low.at) * SP / 2);
+  if (low.eight) s += `<text class="st-eight" x="23.5" y="${staffY(1) + 6.75 * SP}" text-anchor="middle">8</text>`;
+  // the upper staff, from the measure where the range climbs
+  if (two) {
+    const ux = xAt(at);
+    for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="${ux}" x2="${width - 4}" y1="${staffY(0) + l * SP}" y2="${staffY(0) + l * SP}"/>`;
+    s += `<line class="st-line" x1="${ux}" x2="${ux}" y1="${staffY(0)}" y2="${staffY(1) + stHeight}"/>`;
+    s += glyph(up.glyph, ux + 6, staffY(0) + (up.top - up.at) * SP / 2);
+  }
   let mx = left;
   measures.forEach((m, i) => {
     const mw = widths[i], bx = mx + mw;
-    staves.forEach((st, k) => s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(k)}" y2="${staffY(k) + 4 * SP}"/>`);
-    if (grand) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0) + 4 * SP}" y2="${staffY(1)}"/>`;
-    const stOf = (k, j) => grand ? staves[k] : CLEFS[mclef[i].c[j]];
-    const xs = mclef[i].change ? [0.2, 0.74] : [0.28, 0.66];
-    if (mclef[i].change) {
-      const nc = CLEFS[mclef[i].c[1]];
-      s += `<g transform="translate(${mx + mw * 0.43} ${staffY(0) + (nc.top - nc.at) * SP / 2}) scale(0.75)">${glyph(nc.glyph, 0, 0)}</g>`;
-    }
+    s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(1)}" y2="${staffY(1) + stHeight}"/>`;
+    if (two && i >= at) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0)}" y2="${staffY(0) + stHeight}"/>`;
     // No more than three ledger lines: an octave shift per note, then shared by both notes of a measure
-    // when separate shifts would draw the rising pair as falling and the shared shift keeps both readable.
+    // when they sit on the same staff, separate shifts would draw the rising pair as falling, and the
+    // shared shift keeps both readable.
     const place = m.notes.map((p, j) => {
-      const k = grand ? (p.step >= 28 ? 0 : 1) : 0, st = stOf(k, j);
+      const r = row(i, j), st = clefOf(r);
       let shift = 0;
-      if (!grand || k === 0) while (p.step - shift > st.top + 7) shift += 7;
-      if (!grand || k === 1) while (p.step - shift < st.bottom - 7) shift -= 7;
-      return { k, shift };
+      while (p.step - shift > st.top + 7) shift += 7;
+      while (p.step - shift < st.bottom - 7) shift -= 7;
+      return { r, shift };
     });
-    if (!mclef[i].change && place[0].k === place[1].k && place[0].shift !== place[1].shift && m.notes[1].step - place[1].shift < m.notes[0].step - place[0].shift) {
-      const st = stOf(place[0].k, 0);
+    if (place[0].r === place[1].r && place[0].shift !== place[1].shift && m.notes[1].step - place[1].shift < m.notes[0].step - place[0].shift) {
+      const st = clefOf(place[0].r);
       for (const sh of [place[0].shift, place[1].shift]) {
         if (m.notes.every(p => p.step - sh <= st.top + 7 && p.step - sh >= st.bottom - 7)) { place[0].shift = place[1].shift = sh; break; }
       }
     }
+    const xs = two && i === at ? [0.22, 0.7] : [0.28, 0.66];
     const pts = [];
     m.notes.forEach((p, j) => {
       const nx = mx + mw * xs[j];
-      const { k, shift } = place[j];
-      const st = stOf(k, j);
+      const { r, shift } = place[j];
+      const st = clefOf(r), sy = staffY(r);
       const step = p.step - shift;
       const ott = { 7: '8va', 14: '15ma', '-7': '8vb', '-14': '15mb' }[shift] || '';
-      const ny = staffY(k) + (st.top - step) * SP / 2;
+      const ny = sy + (st.top - step) * SP / 2;
       for (let ls = st.top + 2; ls <= step; ls += 2) {
-        const ly = staffY(k) + (st.top - ls) * SP / 2;
+        const ly = sy + (st.top - ls) * SP / 2;
         s += `<line class="st-line" x1="${nx - LEDGER}" x2="${nx + HEAD + LEDGER}" y1="${ly}" y2="${ly}"/>`;
       }
       for (let ls = st.bottom - 2; ls >= step; ls -= 2) {
-        const ly = staffY(k) + (st.top - ls) * SP / 2;
+        const ly = sy + (st.top - ls) * SP / 2;
         s += `<line class="st-line" x1="${nx - LEDGER}" x2="${nx + HEAD + LEDGER}" y1="${ly}" y2="${ly}"/>`;
       }
       s += glyph('noteheadWhole', nx, ny, HEADK);
       if (p.acc === 1) s += glyph('accidentalSharp', nx - 12, ny);
       if (p.acc === -1) s += glyph('accidentalFlat', nx - 11, ny);
-      pts.push([nx, ny, ott, shift]);
+      pts.push([nx, ny, ott, shift, r]);
     });
-    // ottava marks: one bracket over (or under) both notes when they share it, else one per note
-    if (pts[0][2] && pts[0][2] === pts[1][2]) {
-      const above = pts[0][3] > 0;
-      const yy = above ? Math.min(pts[0][1], pts[1][1], staffY(0)) - 1.6 * SP : Math.max(pts[0][1], pts[1][1], staffY(staves.length - 1) + 4 * SP) + 2.4 * SP;
+    // octave marks: one bracket over (or under) both notes when they share it, else one per note
+    if (pts[0][2] && pts[0][2] === pts[1][2] && pts[0][4] === pts[1][4]) {
+      const above = pts[0][3] > 0, sy = staffY(pts[0][4]);
+      const yy = above ? Math.min(pts[0][1], pts[1][1], sy) - 1.6 * SP : Math.max(pts[0][1], pts[1][1], sy + stHeight) + 2.4 * SP;
       s += `<text class="st-ott" x="${pts[0][0] - 4}" y="${yy}">${pts[0][2]}</text>`;
       s += `<line class="st-join" stroke-dasharray="3 3" x1="${pts[0][0] + 22}" x2="${pts[1][0] + HEAD}" y1="${yy - 3}" y2="${yy - 3}"/>`;
       s += `<line class="st-join" x1="${pts[1][0] + HEAD}" x2="${pts[1][0] + HEAD}" y1="${yy - 3}" y2="${above ? yy + 3 : yy - 9}"/>`;
