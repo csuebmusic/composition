@@ -55,7 +55,7 @@ The catalog. What each availability label means, and how sources are used, is in
 - Auner, *Music in the Twentieth and Twenty-First Centuries* (parts 1 and 2): survey of modern and contemporary repertoire and context. (in project)
 
 ## instrumentation and ranges
-- Jazz Instruments: Ranges & Tone, nine pages excerpted from Pease and Pullig, *Modern Jazz Voicings*. (Canvas)
+- Jazz Instruments: Ranges & Tone, nine pages excerpted from Pease and Pullig, *Modern Jazz Voicings*. (Canvas; orchestration folder)
 
 ## scores
 

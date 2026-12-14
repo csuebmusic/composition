@@ -32,7 +32,7 @@ Where an idea is contested, material names who holds each position. Orchestratio
 
 Conceptual and pedagogical questions are answered from the texts in `meta/references.md`, searched first. A claim the texts don't support is flagged rather than stated. Where a topic has no source, the gap is flagged and a handout offered. Bibliographic details are checked against the source itself.
 
-Each entry in `meta/references.md` names where it is. "In project" means uploaded to the Claude project and searchable there. "Dropbox" means in the textbook folder named in the project instructions, read in a chat once Inés grants access to the folder for that chat. "Canvas" means in the students' Canvas set, out of reach from a chat: where a page needs a Canvas-only item, Inés supplies the passage or the score image.
+Each entry in `meta/references.md` names where it is. "In project" means uploaded to the Claude project and searchable there. "Dropbox" means in the textbook folder named in the project instructions, read in a chat once Inés grants access to the folder for that chat. "Orchestration folder" means in Dropbox's TEACHING MATERIALS/ORCHESTRATION, read in a chat once Inés grants access to it. "Canvas" means in the students' Canvas set, out of reach from a chat: where a page needs a Canvas-only item, Inés supplies the passage or the score image.
 
 Auner and the Tymoczko handouts are each two PDFs, and both are searched.
 
