@@ -21,7 +21,7 @@ Colors are addressed through these variables. Component CSS uses no hex values.
 | `--warn-ink` | `#6b4a22` | caution panel text and border |
 | `--range-bar` | `#7396b5` | an instrument's range in a range chart |
 
-The variable names are shared with the csuebmusic audio repos, so a diagram or widget ported from one of them takes this palette without edits. MUS 312 uses its own names.
+The variable names are shared with the csuebmusic audio repos. MUS 312 uses its own names.
 
 Diagram color families (instrument families, form sections, voices) are added to `assets/style.css` with the first diagram that needs them, and recorded in this table.
 
@@ -31,7 +31,7 @@ Courier Prime throughout, at 400 and 700 with italics, self-hosted as woff2 in `
 
 Hierarchy is set by weight, size, and color. A widget ported from a repo with a sans body, or with capitals for contrast, is restyled the same way.
 
-Headings are written lowercase in the source.
+Headings are written lowercase in the source, apart from acronyms and proper nouns.
 
 ## page parts
 
