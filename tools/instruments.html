@@ -635,6 +635,8 @@ function measuresFor(inst) {
   return [{ notes: m, span: span(m), words: 'no register colors in the sources' }];
 }
 
+const sizeLabel = svg => svg.replace('aria-label="range by register on the staff"', 'aria-label="instrument sizes on the staff"');
+
 // One measure per size. The sizes share one treble or one bass staff when all of them fit it within
 // three ledger lines below (above, for bass); otherwise a grand staff.
 function sizesStaff(inst) {
@@ -643,9 +645,9 @@ function sizesStaff(inst) {
     return { notes: m, span: span(m), words: z[3] ? `${z[2]}: ${z[3]}` : z[2] };
   });
   const lo = Math.min(...ms.map(m => m.notes[0].step)), hi = Math.max(...ms.map(m => m.notes[1].step));
-  if (staffClef(inst) !== 'bass' && lo >= CLEFS.treble.bottom - 7) return staff('treble', ms, null);
-  if (hi <= CLEFS.bass.top + 7) return staff('bass', ms, null);
-  return staff('bass', ms, null, true);
+  if (staffClef(inst) !== 'bass' && lo >= CLEFS.treble.bottom - 7) return sizeLabel(staff('treble', ms, null));
+  if (hi <= CLEFS.bass.top + 7) return sizeLabel(staff('bass', ms, null));
+  return sizeLabel(staff('bass', ms, null, true));
 }
 
 // ----- the range panel --------------------------------------------------------
@@ -667,7 +669,7 @@ function studentNote(inst) {
 function panel() {
   const inst = byId[state.sel];
   const r = pair(inst, inst.pro || inst.peer);
-  let h = `<h3>${inst.name}</h3><div class="meta">${span(r)} · ${trText(inst)} · ${state.pitch} pitch</div>`;
+  let h = `<h3 tabindex="-1">${inst.name}</h3><div class="meta">${span(r)} · ${trText(inst)} · ${state.pitch} pitch</div>`;
   const clef = staffClef(inst);
   h += `<div class="staffwrap">${staff(clef, measuresFor(inst), clef === 'bass' || clef === 'alto' ? 'treble' : null)}</div>`;
   if (inst.sizes) h += `<div class="staff-label">${inst.sizeLabel || 'sizes'}</div><div class="staffwrap">${sizesStaff(inst)}</div>`;
@@ -691,7 +693,7 @@ function chart() {
     y += 22;
     for (const inst of rows) {
       const r = pair(inst, inst.pro || inst.peer, 'sounding');
-      let g = `<g class="row${inst.id === state.sel ? ' sel' : ''}" data-id="${inst.id}" tabindex="0" role="button" aria-label="${inst.name}">`;
+      let g = `<g class="row${inst.id === state.sel ? ' sel' : ''}" data-id="${inst.id}" tabindex="0" role="button" aria-label="${inst.name}, ${span(r).replace('–', ' to ')}">`;
       g += `<rect class="rowbg" x="0" y="${y}" width="1000" height="${ROW}"/>`;
       g += `<text class="rowname" x="14" y="${y + 16}">${inst.name}</text>`;
       g += `<rect class="band" x="${x(r[0].midi) - 2}" y="${y + 6}" width="${x(r[1].midi) - x(r[0].midi) + 4}" height="12" rx="1"/>`;
@@ -736,6 +738,8 @@ function init() {
     state.sel = r.dataset.id;
     render();
     const p = document.getElementById('panel');
+    const h = p.querySelector('h3');
+    if (h) h.focus({ preventScroll: true });
     if (p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   chartEl.addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (r) choose(r); });
