@@ -455,10 +455,15 @@ function wrap(text, width) {
 function staff(clef, measures, change) {
   const grand = clef === 'grand';
   const staves = grand ? [CLEFS.treble, CLEFS.bass] : [CLEFS[clef]];
+  // Per measure: the clef of each of its two notes. The change falls between the open string
+  // (still in the instrument's own clef) and the top note.
   let cur = clef;
   const mclef = measures.map(m => {
-    if (!grand && change && cur !== change && m.notes[1].step > CLEFS[cur].top + 6) { cur = change; return { c: cur, change: true }; }
-    return { c: cur, change: false };
+    if (!grand && change && cur !== change && m.notes[1].step > CLEFS[cur].top + 6) {
+      const before = cur; cur = change;
+      return { c: [before, cur], change: true };
+    }
+    return { c: [cur, cur], change: false };
   });
   const gap = grand ? 10 * SP : 0;
   const topPad = 9 * SP, stHeight = 4 * SP;
@@ -483,31 +488,33 @@ function staff(clef, measures, change) {
     const mw = widths[i], bx = mx + mw;
     staves.forEach((st, k) => s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(k)}" y2="${staffY(k) + 4 * SP}"/>`);
     if (grand) s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${staffY(0) + 4 * SP}" y2="${staffY(1)}"/>`;
-    const own = grand ? null : CLEFS[mclef[i].c];
-    const stOf = k => own || staves[k];
-    const nx0 = mclef[i].change ? 30 : 0;
-    if (mclef[i].change) s += `<g transform="translate(${mx + 8} ${staffY(0) + (own.top - own.at) * SP / 2}) scale(0.75)">${glyph(own.glyph, 0, 0)}</g>`;
+    const stOf = (k, j) => grand ? staves[k] : CLEFS[mclef[i].c[j]];
+    const xs = mclef[i].change ? [0.2, 0.74] : [0.28, 0.66];
+    if (mclef[i].change) {
+      const nc = CLEFS[mclef[i].c[1]];
+      s += `<g transform="translate(${mx + mw * 0.43} ${staffY(0) + (nc.top - nc.at) * SP / 2}) scale(0.75)">${glyph(nc.glyph, 0, 0)}</g>`;
+    }
     // Octave shift per note, then shared by both notes of a measure when they sit on the same staff
     // and the shared shift keeps both readable, so a rising pair never looks like a falling one.
-    const place = m.notes.map(p => {
-      const k = grand ? (p.step >= 28 ? 0 : 1) : 0, st = stOf(k);
+    const place = m.notes.map((p, j) => {
+      const k = grand ? (p.step >= 28 ? 0 : 1) : 0, st = stOf(k, j);
       let shift = 0;
       if (!grand || k === 0) while (p.step - shift > st.top + 11) shift += 7;
       if (!grand || k === 1) while (p.step - shift < st.bottom - 9) shift -= 7;
       return { k, shift };
     });
     // share only when separate shifts would draw the rising pair as falling
-    if (place[0].k === place[1].k && place[0].shift !== place[1].shift && m.notes[1].step - place[1].shift < m.notes[0].step - place[0].shift) {
-      const st = stOf(place[0].k);
+    if (!mclef[i].change && place[0].k === place[1].k && place[0].shift !== place[1].shift && m.notes[1].step - place[1].shift < m.notes[0].step - place[0].shift) {
+      const st = stOf(place[0].k, 0);
       for (const sh of [place[0].shift, place[1].shift]) {
         if (m.notes.every(p => p.step - sh <= st.top + 11 && p.step - sh >= st.bottom - 9)) { place[0].shift = place[1].shift = sh; break; }
       }
     }
     const pts = [];
     m.notes.forEach((p, j) => {
-      const nx = mx + nx0 + (j === 0 ? (mw - nx0) * 0.28 : (mw - nx0) * 0.66);
+      const nx = mx + mw * xs[j];
       const { k, shift } = place[j];
-      const st = stOf(k);
+      const st = stOf(k, j);
       const step = p.step - shift;
       const ott = { 7: '8va', 14: '15ma', '-7': '8vb', '-14': '15mb' }[shift] || '';
       const ny = staffY(k) + (st.top - step) * SP / 2;
@@ -535,9 +542,9 @@ function staff(clef, measures, change) {
       for (const [nx, ny, ott, shift] of pts) if (ott)
         s += `<text class="st-ott" x="${nx + 6}" y="${shift > 0 ? ny - 2.2 * SP : ny + 3.2 * SP}" text-anchor="middle">${ott}</text>`;
     }
-    s += `<line class="st-join" x1="${pts[0][0] + 14}" y1="${pts[0][1]}" x2="${pts[1][0] - 3}" y2="${pts[1][1]}"/>`;
-    s += `<text class="st-span" x="${mx + 8 + nx0}" y="${textTop}">${m.span}</text>`;
-    wraps[i].forEach((l, j) => s += `<text class="st-word" x="${mx + 8 + nx0}" y="${textTop + 15 + j * 13}">${l}</text>`);
+    if (!mclef[i].change) s += `<line class="st-join" x1="${pts[0][0] + 14}" y1="${pts[0][1]}" x2="${pts[1][0] - 3}" y2="${pts[1][1]}"/>`;
+    s += `<text class="st-span" x="${mx + 8}" y="${textTop}">${m.span}</text>`;
+    wraps[i].forEach((l, j) => s += `<text class="st-word" x="${mx + 8}" y="${textTop + 15 + j * 13}">${l}</text>`);
     mx = bx;
   });
   return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="range by register on the staff">${s}</svg>`;
