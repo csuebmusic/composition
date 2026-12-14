@@ -127,7 +127,7 @@ const GLYPH = {
 
 // Ranges are written pitches. tr = transposition from written to sounding: [diatonic steps, semitones].
 // peer: student players; pro: professional players.
-// change: a clef the staff switches to for registers that climb past three ledger lines.
+// clef: the staff's opening clef; bass and alto clef switch to treble where the range climbs.
 // regs: [low, high, words] in written pitch. src: sources for this entry.
 const FAMILIES = [
   ['strings', 'strings'],
@@ -149,7 +149,7 @@ const INSTRUMENTS = [
            ['E5', 'B7', 'E string: brilliant and powerful; transparent and luminous when soft']],
     notes: [],
     src: ['adler', 'sevsay'] },
-  { id: 'viola', name: 'viola', fam: 'strings', tr: [0, 0], clef: 'alto', change: 'treble',
+  { id: 'viola', name: 'viola', fam: 'strings', tr: [0, 0], clef: 'alto',
     peer: ['C3', 'A5'], pro: ['C3', 'A6'],
     regs: [['C3', 'G3', 'C string: powerful, dark, raw and hard'],
            ['G3', 'D4', 'G string: fairly weak'],
@@ -157,7 +157,7 @@ const INSTRUMENTS = [
            ['A4', 'A6', 'A string: penetrating, with a nasal edge']],
     notes: ['Written in alto clef, with treble clef for high passages.'],
     src: ['adler', 'sevsay'] },
-  { id: 'cello', name: 'cello', fam: 'strings', tr: [0, 0], clef: 'bass', change: 'treble',
+  { id: 'cello', name: 'cello', fam: 'strings', tr: [0, 0], clef: 'bass',
     peer: ['C2', 'G5'], pro: ['C2', 'E6'],
     regs: [['C2', 'G2', 'C string: a true bass, rich and sonorous'],
            ['G2', 'D3', 'G string: the weakest of the four, still strong'],
@@ -165,7 +165,7 @@ const INSTRUMENTS = [
            ['A3', 'E6', 'A string: the most brilliant and penetrating']],
     notes: ['Written in bass clef, with tenor and treble clef for higher passages.'],
     src: ['adler', 'sevsay'] },
-  { id: 'bass', name: 'double bass', fam: 'strings', tr: [-7, -12], clef: 'bass', change: 'treble',
+  { id: 'bass', name: 'double bass', fam: 'strings', tr: [-7, -12], clef: 'bass',
     peer: ['E2', 'G4'], pro: ['E2', 'G5'],
     regs: [['E2', 'A2', 'E string: thick, heavy, dark'],
            ['A2', 'D3', 'A string: quite strong'],
@@ -231,7 +231,7 @@ const INSTRUMENTS = [
     notes: ['Written in treble clef.',
             'May not be available in nonprofessional groups.'],
     src: ['adler', 'sevsay'] },
-  { id: 'bassoon', name: 'bassoon', fam: 'woodwinds', tr: [0, 0], clef: 'grand',
+  { id: 'bassoon', name: 'bassoon', fam: 'woodwinds', tr: [0, 0], clef: 'bass',
     peer: ['Bb1', 'Bb4'], pro: ['Bb1', 'Eb5'],
     regs: [['Bb1', 'G2', 'thick, strong, full'],
            ['G2', 'A3', 'neutral, gentle'],
@@ -262,7 +262,7 @@ const INSTRUMENTS = [
     notes: [], src: ['adler', 'sevsay'] },
 
   // ----- brass
-  { id: 'horn', name: 'horn in F', fam: 'brass', tr: [-4, -7], clef: 'grand',
+  { id: 'horn', name: 'horn in F', fam: 'brass', tr: [-4, -7], clef: 'bass',
     peer: ['C3', 'G5'], pro: ['F#2', 'C6'],
     regs: [['F#2', 'A3', 'dark, thick, somewhat uncertain'],
            ['A3', 'C4', 'strong, solid'],
@@ -277,7 +277,7 @@ const INSTRUMENTS = [
            ['E5', 'C6', 'very brilliant, penetrating']],
     notes: ['The trumpet in C has the same written range and sounds as written.'],
     src: ['adler', 'sevsay'] },
-  { id: 'trombone', name: 'tenor trombone', fam: 'brass', tr: [0, 0], clef: 'grand',
+  { id: 'trombone', name: 'tenor trombone', fam: 'brass', tr: [0, 0], clef: 'bass',
     peer: ['E2', 'Bb4'], pro: ['E2', 'F5'],
     regs: [['E2', 'C3', 'somber, thick, threatening'],
            ['C3', 'E4', 'very strong, heroic, blaring'],
@@ -311,7 +311,7 @@ const INSTRUMENTS = [
     regs: [['F4', 'C7', 'brilliant, clearly defined, penetrating; short decay']],
     notes: [],
     src: ['adler', 'sevsay', 'solomon'] },
-  { id: 'marimba', name: 'marimba', fam: 'percussion', tr: [0, 0], clef: 'grand',
+  { id: 'marimba', name: 'marimba', fam: 'percussion', tr: [0, 0], clef: 'bass',
     peer: ['A2', 'C7'], pro: ['C2', 'C7'],
     regs: [['C2', 'A3', 'soft, organ-like'],
            ['A3', 'F5', 'growing brighter'],
@@ -339,18 +339,18 @@ const INSTRUMENTS = [
     src: ['adler', 'solomon'] },
 
   // ----- keyboards, harp, guitar
-  { id: 'piano', name: 'piano', fam: 'keys', tr: [0, 0], clef: 'grand',
+  { id: 'piano', name: 'piano', fam: 'keys', tr: [0, 0], clef: 'bass',
     peer: ['A0', 'C8'], pro: ['A0', 'C8'],
     regs: [['A0', 'D3', 'strong, thick, gong-like'],
            ['D3', 'G5', 'the sources describe only the outer registers'],
            ['G5', 'C8', 'solid, clear, penetrating']],
     notes: [],
     src: ['adler', 'sevsay'] },
-  { id: 'celesta', name: 'celesta', fam: 'keys', tr: [7, 12], clef: 'grand',
+  { id: 'celesta', name: 'celesta', fam: 'keys', tr: [7, 12], clef: 'bass',
     peer: null, pro: ['C3', 'C7'], regs: [],
     notes: [],
     src: ['adler'] },
-  { id: 'harp', name: 'harp', fam: 'keys', tr: [0, 0], clef: 'grand',
+  { id: 'harp', name: 'harp', fam: 'keys', tr: [0, 0], clef: 'bass',
     peer: null, pro: ['C1', 'G7'],
     regs: [['C1', 'D3', 'diffuse, dark, sonorous'],
            ['D3', 'F5', 'warm, rich'],
@@ -442,7 +442,7 @@ function wrap(text, width) {
 }
 
 // measures: [{ notes: [lo, hi], span, words }], one per register. change: a clef a single staff
-// switches to, from the first register whose top note lies more than three ledger lines above the staff.
+// switches to, from the first register whose top note needs more than three ledger lines above the staff.
 function staff(clef, measures, change) {
   const grand = clef === 'grand';
   const staves = grand ? [CLEFS.treble, CLEFS.bass] : [CLEFS[clef]];
@@ -450,7 +450,7 @@ function staff(clef, measures, change) {
   // (still in the instrument's own clef) and the top note.
   let cur = clef;
   const mclef = measures.map(m => {
-    if (!grand && change && cur !== change && m.notes[1].step > CLEFS[cur].top + 6) {
+    if (!grand && change && cur !== change && m.notes[1].step > CLEFS[cur].top + 7) {
       const before = cur; cur = change;
       return { c: [before, cur], change: true };
     }
@@ -541,17 +541,12 @@ function staff(clef, measures, change) {
   return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="range by register on the staff">${s}</svg>`;
 }
 
-// Sounding pitch keeps the written clef for non-transposing and octave-transposing instruments
-// (ottava marks cover the extremes); otherwise it takes the first clef that fits without one.
+// The opening clef: the written clef, or at sounding pitch for a non-octave transposition, treble
+// when the bottom of the range fits it and bass when it doesn't. Bass and alto switch to treble higher up.
 function staffClef(inst) {
-  if (state.pitch === 'written') return inst.clef;
-  if (inst.tr[1] % 12 === 0 && inst.clef !== 'treble8') return inst.clef;
-  const r = pair(inst, inst.pro || inst.peer);
-  for (const c of ['treble', 'bass', 'alto']) {
-    const st = CLEFS[c];
-    if (r[1].step <= st.top + 11 && r[0].step >= st.bottom - 9) return c;
-  }
-  return 'grand';
+  if (state.pitch === 'written' || (inst.tr[1] % 12 === 0 && inst.clef !== 'treble8')) return inst.clef;
+  const lo = pair(inst, inst.pro || inst.peer)[0];
+  return lo.step >= CLEFS.treble.bottom - 9 ? 'treble' : 'bass';
 }
 
 function measuresFor(inst) {
@@ -584,7 +579,7 @@ function panel() {
   const r = pair(inst, inst.pro || inst.peer);
   let h = `<h3>${inst.name}</h3><div class="meta">${span(r)} · ${trText(inst)} · ${state.pitch} pitch</div>`;
   const clef = staffClef(inst);
-  h += `<div class="staffwrap">${staff(clef, measuresFor(inst), clef === inst.clef ? inst.change : null)}</div>`;
+  h += `<div class="staffwrap">${staff(clef, measuresFor(inst), clef === 'bass' || clef === 'alto' ? 'treble' : null)}</div>`;
   const notes = [studentNote(inst)].concat(inst.notes).filter(Boolean);
   h += '<ul>' + notes.map(n => `<li>${n}</li>`).join('') + '</ul>';
   document.getElementById('panel').innerHTML = h;
