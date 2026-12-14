@@ -35,7 +35,7 @@ Headings are written lowercase in the source.
 
 ## page parts
 
-A page opens with `.title-block`, holding `.module-tag`, `h1`, `.subtitle`, and `.byline`, then an optional `p.lede`. It closes with `footer.handout-footer`, where "CSU East Bay" links to the [music department page](https://www.csueastbay.edu/music/index.html).
+A page opens with `.title-block`, holding `.module-tag`, `h1`, `.subtitle`, and `.byline`, then an optional `p.lede`. It closes with `footer.handout-footer`: "composition studio | inés thiebaut" on the left, and "CSU East Bay" on the right, linked to the [music department page](https://www.csueastbay.edu/music/index.html).
 
 In the body: `.callout` with a `.callout-label`, `.warn` for a caution, `dl.vocab` for definitions, `ol.steps` for a numbered procedure, and plain tables. All of them live in `assets/style.css`.
 
