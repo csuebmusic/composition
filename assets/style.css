@@ -210,10 +210,6 @@ hr {
   border-top: 1px dashed var(--rule);
   margin: 2.5rem auto;
 }
-hr.dotted {
-  border-top: 1px dotted var(--rule);
-  margin: 2rem auto;
-}
 
 /* ----- Callout: a bracketed panel -------------------------------------- */
 
@@ -360,12 +356,6 @@ th {
 /* ----- Audio ----------------------------------------------------------- */
 
 audio { width: 100%; }
-.audio-note {
-  font-size: 0.88rem;
-  color: var(--ink-soft);
-  margin: 1rem auto 0;
-  line-height: 1.5;
-}
 
 /* ----- Footer ---------------------------------------------------------- */
 
