@@ -10,7 +10,7 @@ Each file owns one kind of statement. A sentence goes where it's owned, and nowh
 | `visual-conventions.md` | how a page is drawn: palette, type, page parts, figures, structure, interaction | rules about content, what exists |
 | `references.md` | the catalog: textbooks, charts, and scores, each with its availability | rules, what is open |
 | `status.md` | what exists, in a line each, and what is open | descriptions of features, verification results, history |
-| `README.md` | the public front: what the hub is and the live link | rules, status, anything instructor-only |
+| `README.md` | the public front: what the hub is and the live link to each page | rules, status, anything instructor-only |
 
 A convention settled in conversation holds until it's written to the file that owns it.
 
@@ -68,8 +68,8 @@ A reorganization, a mass rename, or a deletion is described first and waits for 
 
 Repo files aren't presented or attached in chat. Inés pulls locally.
 
-Folders are added as materials need them. An area's folder is `score-studies/`, `orchestration/`, `notation/`, or `tools/`, and each page or tool is one HTML file in it.
+Student-facing pages go in `tools/`, one HTML file each. Other folders are added as materials need them.
 
 `meta/` is Markdown and instructor-only by convention. GitHub Pages publishes the whole repository from the root of main: `meta/` and every Markdown file are public at the repo and at the Pages URL.
 
-A student-facing page is linked from `index.html`, under its area, when it's built.
+A student-facing page's live link goes in `README.md` when it's built.
