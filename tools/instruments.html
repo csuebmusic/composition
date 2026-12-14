@@ -446,11 +446,12 @@ const CLEFS = {
 const SP = 10;          // staff space in px
 const UNIT = SP / 360;  // glyph units to px
 const CH = 6.4;         // width of one character of 10.5px Courier Prime
-const HEAD = 608 * UNIT; // width of a whole notehead
+const HEADK = 0.82;     // noteheads drawn a little under one staff space
+const HEAD = 608 * UNIT * HEADK; // width of a whole notehead
 const LEDGER = 4;       // ledger overhang on each side of the notehead
 
-function glyph(name, gx, gy) {
-  return `<path class="st-ink" transform="translate(${gx} ${gy}) scale(${UNIT})" d="${GLYPH[name]}"/>`;
+function glyph(name, gx, gy, k = 1) {
+  return `<path class="st-ink" transform="translate(${gx} ${gy}) scale(${UNIT * k})" d="${GLYPH[name]}"/>`;
 }
 function wrap(text, width) {
   const out = []; let line = '';
@@ -537,7 +538,7 @@ function staff(clef, measures, change) {
         const ly = staffY(k) + (st.top - ls) * SP / 2;
         s += `<line class="st-line" x1="${nx - LEDGER}" x2="${nx + HEAD + LEDGER}" y1="${ly}" y2="${ly}"/>`;
       }
-      s += glyph('noteheadWhole', nx, ny);
+      s += glyph('noteheadWhole', nx, ny, HEADK);
       if (p.acc === 1) s += glyph('accidentalSharp', nx - 12, ny);
       if (p.acc === -1) s += glyph('accidentalFlat', nx - 11, ny);
       pts.push([nx, ny, ott, shift]);
