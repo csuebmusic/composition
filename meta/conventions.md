@@ -8,7 +8,7 @@ Each file owns one kind of statement. A sentence goes where it's owned, and nowh
 |---|---|---|
 | `conventions.md` | rules to follow: level, sources, availability labels, the checks, repository practice | how anything is drawn, what exists |
 | `visual-conventions.md` | how a page is drawn: palette, type, page parts, figures, structure, interaction | rules about content, what exists |
-| `references.md` | the catalog: textbooks, charts, and scores, each with its availability | rules, what is open |
+| `references.md` | the catalog: textbooks and charts, each with its availability | rules, what is open |
 | `status.md` | what exists, in a line each, and what is open | descriptions of features, verification results, history |
 | `README.md` | the public front: what the hub is and the live link to each page | rules, status, anything instructor-only |
 
