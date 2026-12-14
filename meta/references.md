@@ -42,12 +42,12 @@ The catalog. What each availability label means, and how sources are used, is in
 - Smith, *Rhythm*: rhythmic organization and practice. (Dropbox)
 
 ### arranging and jazz
-- Berklee Press, *Arrangement*. (Dropbox)
-- Berklee Press, *Arranging for Large Jazz Ensemble*. (Dropbox)
-- Berklee Press, *Arranging for Strings* (2018), with its audio examples as mp3s in a subfolder. (Dropbox)
-- Berklee Press, *Modern Jazz Voicings: Arranging for Small and Medium Ensembles*, with its audio examples as mp3s in a subfolder. (Dropbox)
-- Dobbins, *Jazz Arranging and Composing* (1986). (Dropbox)
-- Nettles, *The Chord Scale Theory and Jazz Harmony* (1997). (Dropbox)
+- Berklee Press, *Arrangement*: a lesson-by-lesson arranging course in typescript, from scales, rhythm, and chord construction through melody harmonization, reharmonization, backgrounds, and soli voicing for a saxophone section. (Dropbox)
+- Lowell and Pullig, *Arranging for Large Jazz Ensemble* (Berklee Press, 2003): big-band writing, from transposition, ranges, and chord scales through unison, mechanical, spread, fourth, upper-structure, and cluster voicings, line writing, woodwind doubling and mutes, soli, backgrounds, and shout choruses, closing with one tune arranged in the styles of five arrangers and an annotated complete arrangement. Its CD isn't in the folder. (Dropbox)
+- Rabson, *Arranging for Strings* (Berklee Press, 2018): writing for strings across folk, jazz, and popular styles, from tuning, range, bowings, and techniques such as chops, ponticello, and portamento through the string section, stylistic approaches, written and improvised parts, and recording and amplification. Its audio examples are mp3s in a subfolder. (Dropbox)
+- Pease and Pullig, *Modern Jazz Voicings: Arranging for Small and Medium Ensembles* (Berklee Press, 2001): voicing technique, from tensions, approach-note reharmonization, five-part soli and spreads, and chord scales through voicings in fourths, clusters, upper-structure triads, and writing for six parts. Its audio examples are mp3s in a subfolder. (Dropbox)
+- Dobbins, *Jazz Arranging and Composing: A Linear Approach* (Advance Music, 1986): writing for two to five horns and rhythm section through linear voice leading in melody harmonization, with form and development studied in four of Dobbins's own pieces, and appendices on ranges, articulations, and score layout. (Dropbox)
+- Nettles and Graf, *The Chord Scale Theory and Jazz Harmony* (Advance Music, 1997): jazz harmony through chord-scale theory as taught at Berklee, covering diatonic and minor-key harmony, secondary and substitute dominants, the blues, diminished chords, modal interchange, voicing chord symbols, modulation, modal systems, and non-functional harmony. (Dropbox)
 
 ### history and context
 - Griffiths, *Modern Music and After*: postwar and contemporary music. (in project)
