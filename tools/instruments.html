@@ -237,7 +237,7 @@ const INSTRUMENTS = [
            ['C4', 'D5', 'intense, full'],
            ['D5', 'D6', 'more brilliant but less effective'],
            ['D6', 'E6', 'forced, colorless']],
-    notes: ['Written in treble clef.', 'The break, written B♭4 to B4: rapid passages that cross it are awkward.'],
+    notes: ['Written in treble clef.', 'Some bass clarinets extend to written C3 (sounding B♭1).', 'The break, written B♭4 to B4: rapid passages that cross it are awkward.'],
     src: ['adler', 'sevsay', 'pease'] },
   { id: 'bassoon', name: 'bassoon', fam: 'woodwinds', tr: [0, 0], clef: 'bass',
     peer: ['Bb1', 'Bb4'], pro: ['Bb1', 'Eb5'],
@@ -416,7 +416,7 @@ const INSTRUMENTS = [
            ['E5', 'B6', 'E string: thinner, more piercing as it climbs']],
     notes: ['Written in treble clef.',
             'A concert guitar tops out at about B6 or C7 written; electric guitars, with longer necks, reach D7 or E7.'],
-    src: ['adler', 'sevsay', 'pease'] },
+    src: ['sevsay', 'pease'] },
 
   // ----- voices
   { id: 'soprano', name: 'soprano', fam: 'voices', tr: [0, 0], clef: 'treble',
@@ -425,7 +425,7 @@ const INSTRUMENTS = [
            ['Eb5', 'C6', 'bright, harder to control, penetrating']],
     notes: ['In choral music, C4 to A5.', 'Coloratura sopranos reach E♭6 to F6, and rarely G6 or G♯6.'], src: ['wikipedia', 'pease'] },
   { id: 'mezzo', name: 'mezzo-soprano', fam: 'voices', tr: [0, 0], clef: 'treble',
-    peer: null, pro: ['A3', 'A5'], regs: [], notes: [], src: ['wikipedia'] },
+    peer: null, pro: ['A3', 'A5'], regs: [], notes: ['Some mezzo-sopranos reach F3 below and C6 above.'], src: ['wikipedia'] },
   { id: 'contralto', name: 'contralto', fam: 'voices', tr: [0, 0], clef: 'treble',
     peer: null, pro: ['F3', 'F5'],
     regs: [['F3', 'A3', 'non-projecting, vibrant'],
@@ -446,14 +446,14 @@ const INSTRUMENTS = [
   { id: 'bassvoice', name: 'bass', fam: 'voices', tr: [0, 0], clef: 'bass',
     peer: null, pro: ['E2', 'E4'],
     regs: [['E2', 'C4', 'rich, fuller, expressive'],
-           ['C4', 'E4', 'bright, penetrating, thin']], notes: [], src: ['wikipedia', 'pease'] }
+           ['C4', 'E4', 'bright, penetrating, thin']], notes: ['The low extreme is generally C2.'], src: ['wikipedia', 'pease'] }
 ];
 
 const SOURCES = {
   adler: 'Samuel Adler, <em>The Study of Orchestration</em>, appendix A, "Ranges of the Most Frequently Used Orchestral Instruments": the professional and nonprofessional ranges, and the range of each timpani drum.',
   sevsay: 'Ertugrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (2013): ranges and the color of each register.',
   solomon: 'Samuel Z. Solomon, <em>How to Write for Percussion</em>, 2nd ed.: the sizes of the keyboard percussion instruments and of a timpani set.',
-  pease: 'Ted Pease and Ken Pullig, <em>Modern Jazz Voicings: Arranging for Small and Medium Ensembles</em> (Berklee Press, 2001), 1-2, "Ranges and Sound Characteristics": register colors for the saxophones, tuba, guitar, piano, and voices, and notes on several other instruments.',
+  pease: 'Ted Pease and Ken Pullig, <em>Modern Jazz Voicings: Arranging for Small and Medium Ensembles</em> (Berklee Press, 2001), 1-2, "Ranges and Sound Characteristics": register colors for the saxophones, tuba, guitar, piano, and voices, a second reading of the viola\'s G string, and notes on several other instruments.',
   wikipedia: 'Wikipedia, on the <a href="https://en.wikipedia.org/wiki/Soprano" target="_blank" rel="noopener">soprano</a>, <a href="https://en.wikipedia.org/wiki/Mezzo-soprano" target="_blank" rel="noopener">mezzo-soprano</a>, <a href="https://en.wikipedia.org/wiki/Contralto" target="_blank" rel="noopener">contralto</a>, <a href="https://en.wikipedia.org/wiki/Tenor" target="_blank" rel="noopener">tenor</a>, <a href="https://en.wikipedia.org/wiki/Baritone" target="_blank" rel="noopener">baritone</a>, and <a href="https://en.wikipedia.org/wiki/Bass_(voice_type)" target="_blank" rel="noopener">bass</a> voices: the voice ranges.'
 };
 
