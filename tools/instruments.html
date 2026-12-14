@@ -371,22 +371,21 @@ const INSTRUMENTS = [
 
   // ----- voices
   { id: 'soprano', name: 'soprano', fam: 'voices', tr: [0, 0], clef: 'treble',
-    peer: ['C4', 'G5'], pro: null,
-    regs: [['C4', 'G4', 'dark'], ['G4', 'E5', 'lyrical'], ['E5', 'G5', 'bright']],
-    notes: ['Choral singers can often add B3 below and A5 above.'], src: ['osbeck'] },
-  { id: 'alto', name: 'alto', fam: 'voices', tr: [0, 0], clef: 'treble',
-    peer: ['A3', 'C5'], pro: null,
-    regs: [['A3', 'E4', 'dark'], ['E4', 'C5', 'rich']],
-    notes: ['Choral singers can often add G3 below and E♭5 above.'], src: ['osbeck'] },
+    peer: null, pro: ['C4', 'C6'], regs: [],
+    notes: ['In choral music, C4 to A5.', 'Coloratura sopranos reach E♭6 to F6, and rarely G6 or G♯6.'], src: ['wikipedia'] },
+  { id: 'mezzo', name: 'mezzo-soprano', fam: 'voices', tr: [0, 0], clef: 'treble',
+    peer: null, pro: ['A3', 'A5'], regs: [], notes: [], src: ['wikipedia'] },
+  { id: 'contralto', name: 'contralto', fam: 'voices', tr: [0, 0], clef: 'treble',
+    peer: null, pro: ['F3', 'F5'], regs: [],
+    notes: ['Some contraltos reach D3 below and B♭5 above.'], src: ['wikipedia'] },
   { id: 'tenor', name: 'tenor', fam: 'voices', tr: [-7, -12], clef: 'treble8',
-    peer: ['C4', 'G5'], pro: null,
-    regs: [['C4', 'G4', 'weak'], ['G4', 'E5', 'lyrical'], ['E5', 'G5', 'bright']],
-    notes: ['Written in treble clef with an 8 below.',
-            'Choral singers can often add B3 below and A5 above (written).'], src: ['osbeck'] },
+    peer: null, pro: ['Bb3', 'C6'], regs: [],
+    notes: ['Written in treble clef with an 8 below.', 'In choral music, B2 to G4 (sounding).'], src: ['wikipedia'] },
+  { id: 'baritone', name: 'baritone', fam: 'voices', tr: [0, 0], clef: 'bass',
+    peer: null, pro: ['G2', 'G4'], regs: [],
+    notes: ['In choral music, F2 to F4; in opera, often A2 to A4.'], src: ['wikipedia'] },
   { id: 'bassvoice', name: 'bass', fam: 'voices', tr: [0, 0], clef: 'bass',
-    peer: ['G2', 'C4'], pro: null,
-    regs: [['G2', 'D3', 'full'], ['D3', 'C4', 'forceful']],
-    notes: ['Choral singers can often add F2 below and D4 above.'], src: ['osbeck'] }
+    peer: null, pro: ['E2', 'E4'], regs: [], notes: [], src: ['wikipedia'] }
 ];
 
 const SOURCES = {
@@ -394,7 +393,7 @@ const SOURCES = {
   sevsay: 'Ertugrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (2013): ranges and the color of each register.',
   veale: 'Peter Veale and Claus-Steffen Mahnkopf, <em>The Techniques of Oboe Playing</em>: microtones and teeth notes.',
   solomon: 'Samuel Z. Solomon, <em>How to Write for Percussion</em>, 2nd ed.: the sizes of the keyboard percussion instruments.',
-  osbeck: 'Kenneth Osbeck, <em>The Ministry of Music</em>, as summarized in a choral handout on voice ranges: ranges for high school and average adult singers.'
+  wikipedia: 'Wikipedia, on the <a href="https://en.wikipedia.org/wiki/Soprano" target="_blank" rel="noopener">soprano</a>, <a href="https://en.wikipedia.org/wiki/Mezzo-soprano" target="_blank" rel="noopener">mezzo-soprano</a>, <a href="https://en.wikipedia.org/wiki/Contralto" target="_blank" rel="noopener">contralto</a>, <a href="https://en.wikipedia.org/wiki/Tenor" target="_blank" rel="noopener">tenor</a>, <a href="https://en.wikipedia.org/wiki/Baritone" target="_blank" rel="noopener">baritone</a>, and <a href="https://en.wikipedia.org/wiki/Bass_(voice_type)" target="_blank" rel="noopener">bass</a> voices: the voice ranges.'
 };
 
 
@@ -550,7 +549,7 @@ function measuresFor(inst) {
     return { notes: m, span: span(m), words: r[2] };
   });
   const m = pair(inst, inst.pro || inst.peer);
-  return [{ notes: m, span: span(m), words: 'the sources give no register colors for this instrument' }];
+  return [{ notes: m, span: span(m), words: 'no register colors in the sources' }];
 }
 
 // ----- the range panel --------------------------------------------------------
@@ -564,8 +563,7 @@ function trText(inst) {
 
 function studentNote(inst) {
   const peer = pair(inst, inst.peer), pro = pair(inst, inst.pro);
-  if (!pro) return 'The range is for high school and adult choral singers.';
-  if (!peer) return '';
+  if (!peer || !pro) return '';
   if (peer[0].midi === pro[0].midi && peer[1].midi === pro[1].midi) return 'Student players have the same range.';
   return `For student players, stay within ${span(peer)}.`;
 }
