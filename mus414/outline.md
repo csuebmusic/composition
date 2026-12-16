@@ -12,22 +12,22 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 
 ## meetings
 
-| # | week | date | topic | due |
-|---|---|---|---|---|
-| 1 | 1 | Thu Jan 21 | | |
-| 2 | 2 | Thu Jan 28 | | |
-| 3 | 3 | Thu Feb 4 | | |
-| 4 | 4 | Thu Feb 11 | | |
-| 5 | 5 | Thu Feb 18 | | |
-| 6 | 6 | Thu Feb 25 | | |
-| 7 | 7 | Thu Mar 4 | | |
-| 8 | 8 | Thu Mar 11 | | |
-| 9 | 9 | Thu Mar 18 | | |
-| 10 | 10 | Thu Mar 25 | | |
-| | 11 | Thu Apr 1 | spring break, no class | |
-| 11 | 12 | Thu Apr 8 | | |
-| 12 | 13 | Thu Apr 15 | | |
-| 13 | 14 | Thu Apr 22 | | |
-| 14 | 15 | Thu Apr 29 | | |
-| 15 | 16 | Thu May 6 | | |
-| final | 17 | Thu May 13 | final exam | |
+| # | date | topic | due |
+|---|---|---|---|
+| 1 | Thu Jan 21 | | |
+| 2 | Thu Jan 28 | | |
+| 3 | Thu Feb 4 | | |
+| 4 | Thu Feb 11 | | |
+| 5 | Thu Feb 18 | | |
+| 6 | Thu Feb 25 | | |
+| 7 | Thu Mar 4 | | |
+| 8 | Thu Mar 11 | | |
+| 9 | Thu Mar 18 | | |
+| 10 | Thu Mar 25 | | |
+| | Thu Apr 1 | spring break, no class | |
+| 11 | Thu Apr 8 | | |
+| 12 | Thu Apr 15 | | |
+| 13 | Thu Apr 22 | | |
+| 14 | Thu Apr 29 | | |
+| 15 | Thu May 6 | | |
+| final | Thu May 13 | final exam | |
