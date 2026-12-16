@@ -2,7 +2,7 @@
 
 ## built
 
-- `mus414/meta/outline.md`, course information and the meeting chart.
+- `mus414/outline.md`, course information and the meeting chart.
 
 ## open
 
