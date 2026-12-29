@@ -4,26 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>notation markings · composition</title>
-  <meta name="description" content="Articulation, dynamics, technique texts, and the other markings beyond pitch and rhythm: what each one means, how it's engraved, and how each instrument family reads it.">
+  <meta name="description" content="Articulation, dynamics, tempo, and techniques, the markings beyond pitch and rhythm: what each one means, how it's engraved, and how each instrument family reads it.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/style.css?v=7">
   <style>
     body { max-width: none; padding-left: 1.5rem; padding-right: 2rem; }
-    .title-block, .handout-footer { max-width: calc(13rem + 2.5rem + 62rem); }
-    .layout { display: grid; grid-template-columns: 13rem minmax(0, 62rem); gap: 2.5rem; align-items: start; }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+    .layout > .title-block { grid-column: 2; grid-row: 1; }
+    .layout > nav.index { grid-column: 1; grid-row: 1 / span 2; }
+    .layout > main { grid-column: 2; grid-row: 2; }
+    .layout > .title-block, .layout > main { width: 100%; max-width: 70rem; justify-self: center; }
+    .handout-footer { max-width: 70rem; margin-left: auto; margin-right: auto; }
     nav.index { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.8rem; line-height: 1.45; padding: 0.2rem 0.8rem 1rem 0; border-right: 1px solid var(--rule-soft); }
     nav.index .index-title { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 0.6rem; }
     nav.index a { text-decoration: none; color: var(--ink-soft); display: block; padding: 0.12rem 0 0.12rem 0.6rem; border-left: 2px solid transparent; }
     nav.index a:hover { color: var(--accent); }
     nav.index a.group { color: var(--accent); font-weight: 700; margin-top: 0.9rem; }
     nav.index ul { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+    nav.index a.sub { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-faint); margin-top: 0.45rem; }
+    h3.part { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--ink-soft); border-bottom: 1px solid var(--rule-soft); padding-bottom: 0.3rem; margin: 2.6rem 0 0; }
     nav.index li { margin: 0; }
     nav.index a[aria-current="true"] { color: var(--accent-soft); border-left-color: var(--accent); font-weight: 700; }
     @media (max-width: 900px) {
       .layout { display: block; }
       nav.index { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--rule-soft); margin-bottom: 1.5rem; padding-bottom: 0.8rem; }
       nav.index a { display: inline; padding: 0; border-left: none; }
-      nav.index a.group { display: block; margin-top: 0.7rem; }
+      nav.index a.group, nav.index a.sub { display: block; margin-top: 0.7rem; }
       nav.index ul { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
       nav.index a[aria-current="true"] { font-weight: 400; color: var(--ink-soft); }
       nav.index a.group[aria-current="true"] { font-weight: 700; color: var(--accent); }
@@ -65,12 +71,12 @@
 </head>
 <body>
 
+<div class="layout">
+
 <div class="title-block">
   <h1>notation markings</h1>
-  <div class="subtitle">Articulation, dynamics, technique texts, and the other markings beyond pitch and rhythm: what each one means, how it's engraved, and how each instrument family reads it.</div>
+  <div class="subtitle">Articulation, dynamics, tempo, and techniques, the markings beyond pitch and rhythm: what each one means, how it's engraved, and how each instrument family reads it.</div>
 </div>
-
-<div class="layout">
 
 <nav class="index" aria-label="on this page">
   <p class="index-title">on this page</p>
@@ -92,26 +98,31 @@
     <li><a href="#niente">niente</a></li>
     <li><a href="#sforzando">sforzando</a></li>
     <li><a href="#repeating-dynamics">repeating dynamics</a></li>
+    <li><a href="#expression">expression marks</a></li>
   </ul>
-  <a class="group" href="#technique">technique texts</a>
+  <a class="group" href="#tempo">tempo</a>
+  <ul>
+    <li><a href="#tempo-marks">tempo marks</a></li>
+    <li><a href="#tempo-changes">changes of tempo</a></li>
+    <li><a href="#pauses">pauses and breaths</a></li>
+  </ul>
+  <a class="group" href="#technique">techniques</a>
+  <a class="sub" href="#techniques-general">for any instrument</a>
   <ul>
     <li><a href="#writing-techniques">writing a technique text</a></li>
+    <li><a href="#vibrato">vibrato</a></li>
+    <li><a href="#trills-tremolos">trills and tremolos</a></li>
+    <li><a href="#glissandos">glissandos</a></li>
+    <li><a href="#arpeggios">arpeggiated chords</a></li>
+    <li><a href="#octave-signs">octave signs</a></li>
+  </ul>
+  <a class="sub" href="#techniques-family">by instrument family</a>
+  <ul>
     <li><a href="#strings-techniques">strings</a></li>
     <li><a href="#winds-techniques">woodwinds and brass</a></li>
     <li><a href="#percussion-techniques">percussion</a></li>
     <li><a href="#piano-techniques">piano</a></li>
     <li><a href="#harp-techniques">harp</a></li>
-    <li><a href="#vibrato">vibrato</a></li>
-  </ul>
-  <a class="group" href="#other">other markings</a>
-  <ul>
-    <li><a href="#pauses">pauses and breaths</a></li>
-    <li><a href="#trills">trills</a></li>
-    <li><a href="#arpeggios">arpeggiated chords</a></li>
-    <li><a href="#glissandos">glissandos</a></li>
-    <li><a href="#octave-signs">octave signs</a></li>
-    <li><a href="#tremolos">tremolos</a></li>
-    <li><a href="#tempo-expression">tempo and expression text</a></li>
   </ul>
   <a class="group" href="#sources">sources</a>
 </nav>
@@ -400,7 +411,63 @@
   <p class="src">Gould, pp. 108–109.</p>
 </article>
 
-<h2 id="technique">technique texts</h2>
+<article class="mark" id="expression">
+  <h3>expression marks</h3>
+  <p>Expression marks (<i>dolce</i>, <i>espress.</i>, <i>con eleganza</i>) are italic, like the words that go with <a href="#dynamic-marks">dynamics</a>, and can be in English; technique texts are roman (see <a href="#writing-techniques">writing a technique text</a>). Where there's room, they go below the staff, after the dynamic. In a keyboard or harp part, expression marks for both hands go between the staves.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="expressionfig" role="img" aria-label="p dolce under the first note, then mf espress. under the fifth."></svg></div>
+  </figure>
+  <p class="src">Gould, pp. 492, 495.</p>
+</article>
+
+<h2 id="tempo">tempo</h2>
+
+<article class="mark" id="tempo-marks">
+  <h3>tempo marks</h3>
+  <p>Tempo indications are bold roman type, larger than the other text, above the top staff and above every other instruction. A new tempo starts with a capital (<i>Allegro</i>); a temporary change such as <i>accel.</i> or <i>rit.</i> is lowercase. A metronome mark follows the tempo word, and needs brackets only to confirm a current or earlier tempo. Write tempos in Italian or in your own language, not a mixture.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="tempo" role="img" aria-label="Allegro with a metronome mark of quarter note equals 120 above the first note, and rit. above the fifth."></svg></div>
+    <figcaption>A tempo with its metronome mark, then a temporary change.</figcaption>
+  </figure>
+  <p class="src">Gould, pp. 182–183, 492.</p>
+</article>
+
+<article class="mark" id="tempo-changes">
+  <h3>changes of tempo</h3>
+  <p>A gradual change (<i>accel.</i>, <i>rit.</i>, <i>rall.</i>, <i>allarg.</i>) or a temporary one is lowercase, in the same bold roman as a tempo mark. A return takes a tempo word of its own, such as <i>a tempo</i> or <i>Tempo I</i>; a metronome mark after it goes in brackets, since it confirms a tempo already given. A change that applies to one line only, such as a soloist's <i>rit.</i> in an ensemble piece, isn't a tempo change for everyone, so it goes in small italic like an <a href="#expression">expression mark</a>.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="tempochange" role="img" aria-label="rit. over the end of the first bar, then a tempo at the start of the second."></svg></div>
+    <figcaption>A <i>rit.</i>, then the return to tempo.</figcaption>
+  </figure>
+  <p class="src">Gould, pp. 182–183, 188.</p>
+</article>
+
+<article class="mark" id="pauses">
+  <h3>pauses and breaths</h3>
+  <p>A pause (fermata) holds a note, rest, or barline for an unspecified time. The comma asks for a short break in the sound after the note is held its full value; the caesura (//) asks for a slightly longer one, shorter than a pause, usually at the end of a section. The comma is now more common. Both go just before the next note or barline, and either can take a pause sign as well.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="pauses" role="img" aria-label="A note with a pause sign, a comma before the third note, a caesura before the fifth, and a pause over the final barline."></svg></div>
+    <figcaption>A pause on a note, a comma, a caesura, and a pause over the barline.</figcaption>
+  </figure>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="pausetypes" role="img" aria-label="Three notes with the standard, short, and long pause signs."></svg></div>
+    <figcaption>Standard, short, and long pauses. The short and long signs have no standard meaning, so define them in a performance note.</figcaption>
+  </figure>
+  <h4>engraving</h4>
+  <p>The pause sign is about one staff space high and two wide. Gould centers its arc on the notehead whatever the stem direction; some editions center marks at the stem end of an up-stem note on the stem, as the examples on this page do. It goes above the staff (in double-stemmed writing, the lower part's pause goes below), further out than any other marks. You can write a pause's length in seconds above it. After a pause, a tempo marking is needed only where the tempo changes. <i>ten.</i> (<a href="#tenuto">tenuto</a>) asks for a note held its full value, often with a slight emphasis or a brief pause, and needs no tempo instruction afterward.</p>
+  <h4>by instrument</h4>
+  <dl class="fam">
+    <dt>woodwinds and brass</dt>
+    <dd>Use the breath mark only for a real break in the sound; otherwise leave breathing to the player. A phrase mark doesn't mean one breath (see <a href="#slurs">slurs</a>), and a rest isn't a breath mark. The time for a breath comes out of the note before it.</dd>
+  </dl>
+  <p class="src">Gould, pp. 187–189, 245–246.</p>
+</article>
+
+<h2 id="technique">techniques</h2>
+
+<p>Some technique markings work the same way on any instrument: how a technique text is written and cancelled, vibrato, trills and tremolos, glissandos, arpeggiated chords, and octave signs. Others belong to one family of instruments, and those are grouped by family below them.</p>
+
+<h3 class="part" id="techniques-general">for any instrument</h3>
 
 <article class="mark" id="writing-techniques">
   <h3>writing a technique text</h3>
@@ -424,6 +491,69 @@
   <p>Put anything that needs a long explanation, any unusual equipment (extra instruments, special mutes, a prepared piano), and general advice on interpretation in a performance note at the front of the score and parts. A short local instruction goes above the staff. A longer one goes in a footnote on the same page, marked with an asterisk, not a number, which could be mistaken for a fingering.</p>
   <p class="src">Gould, pp. 427, 491–495.</p>
 </article>
+
+<article class="mark" id="vibrato">
+  <h3>vibrato</h3>
+  <p>String players, wind players, and singers use vibrato by default. Ask for something else in words, and show a gradual change with an arrow (see <a href="#writing-techniques">writing a technique text</a>): <i>molto vib.</i>, slow, fast, or wide vibrato, or <i>senza vib.</i> (<i>non vib.</i>) to take it away. Return with <i>vib. ord.</i> or <i>ord.</i></p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="vib" role="img" aria-label="Three long notes marked molto vib., senza vib., and vib. ord."></svg></div>
+  </figure>
+  <p class="src">Gould, pp. 146–147.</p>
+</article>
+
+<article class="mark" id="trills-tremolos">
+  <h3>trills and tremolos</h3>
+  <p>Both repeat a sound faster than it can be counted. A trill alternates a note with its upper neighbor; a tremolo repeats one note or alternates two notes further apart.</p>
+  <h4 id="trills">trills</h4>
+  <p>A trill alternates the written note with the note above it in the scale, a whole step or half step away, as the key signature sets it. The <i>tr</i> sign goes above the staff (for the lower of two parts sharing a staff, below), flush with the left edge of the notehead, further out than any articulation. A wavy trill line after it shows how long the trill lasts; it's optional for a single note and required over tied notes.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="trills" role="img" aria-label="Two half notes with trill signs and wavy lines lasting the length of each note."></svg></div>
+  </figure>
+  <p>An accidental for the upper note goes after the <i>tr</i> or above it. For any other trilling note, write it as a small notehead in brackets after the main note. Write starting and finishing notes as grace notes.</p>
+  <p class="src">Trills: Gould, pp. 134–139.</p>
+  <h4 id="tremolos">tremolos</h4>
+  <p>Strokes through a note's stem repeat the note. Three strokes are the standard sign for an unmeasured tremolo, too fast to count; if the notes could still be counted at the tempo, add a fourth. A measured tremolo, repeated at an exact rhythm, should be written out in full the first time. In a moderate or slow tempo, especially for percussion, write <i>trem.</i> over the first note of an unmeasured tremolo so it isn't counted. A two-note tremolo alternates two pitches, with beams drawn between the stems of the two notes.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="tremolo" role="img" aria-label="A half note and a quarter note with three tremolo strokes, then a two-note tremolo between two half notes."></svg></div>
+    <figcaption>Single-note tremolos, then a two-note tremolo.</figcaption>
+  </figure>
+  <p class="src">Tremolos: Gould, pp. 223–225, 293.</p>
+</article>
+
+<article class="mark" id="glissandos">
+  <h3>glissandos</h3>
+  <p>A thin straight line from notehead to notehead, with <i>gliss.</i>, marks a slide. Gould uses glissando for both a chromatic scale between two notes and a continuous slide through every pitch in between. Some musicians keep <i>glissando</i> for the chromatic version (on a keyboard or harp) and use <i>portamento</i> (<i>port.</i>) for a smooth slide, or for an expressive one. Since readings differ, say which you mean. For instruments that can do both, write out the chromatic notes and add <i>chromatic gliss.</i> when you want only semitones.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="gliss" role="img" aria-label="A glissando line rising between two notes, then one falling."></svg></div>
+  </figure>
+  <h4>engraving</h4>
+  <p>Angle the line between the noteheads so that it doesn't seem to start above the first note or go past the last, and so its slope matches the interval. Keep it clear of accidentals. Avoid changing clef during a glissando; ledger lines show the interval better. For a slide to the highest or lowest note available, end the line on a triangular notehead and say how fast in words.</p>
+  <p class="src">Gould, pp. 140–143.</p>
+</article>
+
+<article class="mark" id="arpeggios">
+  <h3>arpeggiated chords</h3>
+  <p>A wavy vertical line before a chord spreads it from the bottom note up. A downward arrow on the line reverses it. The line covers all the notes of the chord, goes before any accidentals, and comes after a barline. A chord is spread before the beat unless you say otherwise in words. A slow or unusual spread is best written out as grace notes or in rhythm. For harp, <i>arpegg.</i> is the usual instruction for a whole passage, and a square bracket before a chord marks it <i>non arpegg.</i></p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="arpeggio" role="img" aria-label="A chord with a wavy arpeggio line, then a chord with an arpeggio line and a downward arrow."></svg></div>
+    <figcaption>Spread upward, then downward.</figcaption>
+  </figure>
+  <p class="src">Gould, pp. 131–133.</p>
+</article>
+
+<article class="mark" id="octave-signs">
+  <h3>octave signs</h3>
+  <p><i>8va</i> above the notes raises them an octave; <i>8va bassa</i> (or <i>8ba</i>) below the notes lowers them. <i>15ma</i> moves them two octaves. The numeral goes just left of the first note, and a line of dashes runs to the last, ending with a short hook.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="ottava" role="img" aria-label="Four notes under an 8va sign with a dashed line ending in a hook."></svg></div>
+    <figcaption>These notes sound an octave higher than written.</figcaption>
+  </figure>
+  <p>The octave sign usually sits outside all other notation and must never cut through it. Over a whole system, only tempo markings and piano pedaling go outside it. In string parts, use the octave sign only in the treble clef, for notes five or more ledger lines up.</p>
+  <p class="src">Gould, pp. 28–29, 393.</p>
+</article>
+
+
+<h3 class="part" id="techniques-family">by instrument family</h3>
 
 <article class="mark" id="strings-techniques">
   <h3>strings</h3>
@@ -544,101 +674,6 @@
     </tbody>
   </table>
   <p class="src">Gould, pp. 360, 363, 366–367.</p>
-</article>
-
-<article class="mark" id="vibrato">
-  <h3>vibrato</h3>
-  <p>String players, wind players, and singers use vibrato by default. Ask for something else in words, and show a gradual change with an arrow (see <a href="#writing-techniques">writing a technique text</a>): <i>molto vib.</i>, slow, fast, or wide vibrato, or <i>senza vib.</i> (<i>non vib.</i>) to take it away. Return with <i>vib. ord.</i> or <i>ord.</i></p>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="vib" role="img" aria-label="Three long notes marked molto vib., senza vib., and vib. ord."></svg></div>
-  </figure>
-  <p class="src">Gould, pp. 146–147.</p>
-</article>
-
-<h2 id="other">other markings</h2>
-
-<article class="mark" id="pauses">
-  <h3>pauses and breaths</h3>
-  <p>A pause (fermata) holds a note, rest, or barline for an unspecified time. The comma asks for a short break in the sound after the note is held its full value; the caesura (//) asks for a slightly longer one, shorter than a pause, usually at the end of a section. The comma is now more common. Both go just before the next note or barline, and either can take a pause sign as well.</p>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="pauses" role="img" aria-label="A note with a pause sign, a comma before the third note, a caesura before the fifth, and a pause over the final barline."></svg></div>
-    <figcaption>A pause on a note, a comma, a caesura, and a pause over the barline.</figcaption>
-  </figure>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="pausetypes" role="img" aria-label="Three notes with the standard, short, and long pause signs."></svg></div>
-    <figcaption>Standard, short, and long pauses. The short and long signs have no standard meaning, so define them in a performance note.</figcaption>
-  </figure>
-  <h4>engraving</h4>
-  <p>The pause sign is about one staff space high and two wide. Gould centers its arc on the notehead whatever the stem direction; some editions center marks at the stem end of an up-stem note on the stem, as the examples on this page do. It goes above the staff (in double-stemmed writing, the lower part's pause goes below), further out than any other marks. You can write a pause's length in seconds above it. After a pause, a tempo marking is needed only where the tempo changes. <i>ten.</i> (<a href="#tenuto">tenuto</a>) asks for a note held its full value, often with a slight emphasis or a brief pause, and needs no tempo instruction afterward.</p>
-  <h4>by instrument</h4>
-  <dl class="fam">
-    <dt>woodwinds and brass</dt>
-    <dd>Use the breath mark only for a real break in the sound; otherwise leave breathing to the player. A phrase mark doesn't mean one breath (see <a href="#slurs">slurs</a>), and a rest isn't a breath mark. The time for a breath comes out of the note before it.</dd>
-  </dl>
-  <p class="src">Gould, pp. 187–189, 245–246.</p>
-</article>
-
-<article class="mark" id="trills">
-  <h3>trills</h3>
-  <p>A trill alternates the written note with the note above it in the scale, a whole step or half step away, as the key signature sets it. The <i>tr</i> sign goes above the staff (for the lower of two parts sharing a staff, below), flush with the left edge of the notehead, further out than any articulation. A wavy trill line after it shows how long the trill lasts; it's optional for a single note and required over tied notes.</p>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="trills" role="img" aria-label="Two half notes with trill signs and wavy lines lasting the length of each note."></svg></div>
-  </figure>
-  <p>An accidental for the upper note goes after the <i>tr</i> or above it. For any other trilling note, write it as a small notehead in brackets after the main note. Write starting and finishing notes as grace notes.</p>
-  <p class="src">Gould, pp. 134–139.</p>
-</article>
-
-<article class="mark" id="arpeggios">
-  <h3>arpeggiated chords</h3>
-  <p>A wavy vertical line before a chord spreads it from the bottom note up. A downward arrow on the line reverses it. The line covers all the notes of the chord, goes before any accidentals, and comes after a barline. A chord is spread before the beat unless you say otherwise in words. A slow or unusual spread is best written out as grace notes or in rhythm. For harp, <i>arpegg.</i> is the usual instruction for a whole passage, and a square bracket before a chord marks it <i>non arpegg.</i></p>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="arpeggio" role="img" aria-label="A chord with a wavy arpeggio line, then a chord with an arpeggio line and a downward arrow."></svg></div>
-    <figcaption>Spread upward, then downward.</figcaption>
-  </figure>
-  <p class="src">Gould, pp. 131–133.</p>
-</article>
-
-<article class="mark" id="glissandos">
-  <h3>glissandos</h3>
-  <p>A thin straight line from notehead to notehead, with <i>gliss.</i>, marks a slide. Gould uses glissando for both a chromatic scale between two notes and a continuous slide through every pitch in between. Some musicians keep <i>glissando</i> for the chromatic version (on a keyboard or harp) and use <i>portamento</i> (<i>port.</i>) for a smooth slide, or for an expressive one. Since readings differ, say which you mean. For instruments that can do both, write out the chromatic notes and add <i>chromatic gliss.</i> when you want only semitones.</p>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="gliss" role="img" aria-label="A glissando line rising between two notes, then one falling."></svg></div>
-  </figure>
-  <h4>engraving</h4>
-  <p>Angle the line between the noteheads so that it doesn't seem to start above the first note or go past the last, and so its slope matches the interval. Keep it clear of accidentals. Avoid changing clef during a glissando; ledger lines show the interval better. For a slide to the highest or lowest note available, end the line on a triangular notehead and say how fast in words.</p>
-  <p class="src">Gould, pp. 140–143.</p>
-</article>
-
-<article class="mark" id="octave-signs">
-  <h3>octave signs</h3>
-  <p><i>8va</i> above the notes raises them an octave; <i>8va bassa</i> (or <i>8ba</i>) below the notes lowers them. <i>15ma</i> moves them two octaves. The numeral goes just left of the first note, and a line of dashes runs to the last, ending with a short hook.</p>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="ottava" role="img" aria-label="Four notes under an 8va sign with a dashed line ending in a hook."></svg></div>
-    <figcaption>These notes sound an octave higher than written.</figcaption>
-  </figure>
-  <p>The octave sign usually sits outside all other notation and must never cut through it. Over a whole system, only tempo markings and piano pedaling go outside it. In string parts, use the octave sign only in the treble clef, for notes five or more ledger lines up.</p>
-  <p class="src">Gould, pp. 28–29, 393.</p>
-</article>
-
-<article class="mark" id="tremolos">
-  <h3>tremolos</h3>
-  <p>Strokes through a note's stem repeat the note. Three strokes are the standard sign for an unmeasured tremolo, too fast to count; if the notes could still be counted at the tempo, add a fourth. A measured tremolo, repeated at an exact rhythm, should be written out in full the first time. In a moderate or slow tempo, especially for percussion, write <i>trem.</i> over the first note of an unmeasured tremolo so it isn't counted. A two-note tremolo alternates two pitches, with beams drawn between the stems of the two notes.</p>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="tremolo" role="img" aria-label="A half note and a quarter note with three tremolo strokes, then a two-note tremolo between two half notes."></svg></div>
-    <figcaption>Single-note tremolos, then a two-note tremolo.</figcaption>
-  </figure>
-  <p class="src">Gould, pp. 223–225, 293.</p>
-</article>
-
-<article class="mark" id="tempo-expression">
-  <h3>tempo and expression text</h3>
-  <p>Tempo indications are bold roman type, larger than the other text, above the top staff and above every other instruction. A new tempo starts with a capital (<i>Allegro</i>); a temporary change such as <i>accel.</i> or <i>rit.</i> is lowercase. A metronome mark follows the tempo word, and needs brackets only to confirm a current or earlier tempo. Write tempos in Italian or in your own language, not a mixture.</p>
-  <p>Expression marks (<i>dolce</i>, <i>espress.</i>, <i>con eleganza</i>) are italic, like the words that go with <a href="#dynamic-marks">dynamics</a>; technique texts are roman (see <a href="#writing-techniques">writing a technique text</a>). Where there's room, they go below the staff, after the dynamic. In a keyboard or harp part, expression marks for both hands go between the staves.</p>
-  <figure class="notation">
-    <div class="staffwrap"><svg data-fig="tempo" role="img" aria-label="Allegro with a metronome mark of quarter note equals 120 above the first note, rit. above the fifth, and p dolce below the first note."></svg></div>
-    <figcaption>A tempo with its metronome mark, a temporary change, and an expression mark after the dynamic.</figcaption>
-  </figure>
-  <p class="src">Gould, pp. 182–183, 492, 495.</p>
 </article>
 
 <h2 id="sources">sources</h2>
@@ -1035,7 +1070,11 @@ const FIGS = {
   tremolo: { notes: [{ p: 2, h: true, trem: 3 }, { p: 3, trem: 3 }, { p: 5, h: true, gap: 10 }, { p: 7, h: true, gap: 16 }], extra: 26,
     beamTrem: [[2, 3, 3]] },
   tempo: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 2 }, { p: 1, gap: 30 }, { p: 2 }, { p: 1 }, { p: 0 }], extra: 30, bars: [3],
-    dyn: [{ at: 0, t: 'p', after: 'dolce' }], metro: [{ at: 0, tempo: 'Allegro', bpm: 120 }], text: [{ t: 'rit.', at: 4, p: 13, bold: true }] }
+    metro: [{ at: 0, tempo: 'Allegro', bpm: 120 }], text: [{ t: 'rit.', at: 4, p: 13, bold: true }] },
+  tempochange: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 2, h: true }, { p: 3, gap: 8 }, { p: 2 }, { p: 1 }, { p: 2 }], bars: [3], tail: 10,
+    text: [{ t: 'rit.', at: 2, p: 13, bold: true }, { t: 'a tempo', at: 4, p: 13, bold: true }] },
+  expressionfig: { notes: [{ p: 1, h: true }, { p: 2 }, { p: 3 }, { p: 2, h: true, gap: 50 }, { p: 3 }, { p: 1 }], bars: [2], tail: 60,
+    dyn: [{ at: 0, t: 'p', after: 'dolce' }, { at: 3, t: 'mf', after: 'espress.' }] }
 };
 
 // mark the index entry for the section being read
