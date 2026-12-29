@@ -269,6 +269,10 @@
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="levels" role="img" aria-label="Six notes marked pp, p, mp, mf, f, and ff below the staff."></svg></div>
   </figure>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="english" role="img" aria-label="Four notes with strong accents marked f angry, then four notes marked pp distant."></svg></div>
+    <figcaption>Dynamics with expression words in English: <i>f angry</i>, then <i>pp distant</i>.</figcaption>
+  </figure>
   <h4>engraving</h4>
   <p>Center each dynamic on its notehead, and keep it as close to the note as the other markings allow. Articulation, slurs, and octave signs go closer to the note, so add those first. A dynamic never sits on the staff. If a dynamic has to move for lack of room, move it to the left of the note, never to the right, since the note has already started by then.</p>
   <h4>by instrument</h4>
@@ -869,6 +873,9 @@ const FIGS = {
   combined: { notes: [{ p: 5, m: ['stacc', 'ten'] }, { p: 5, m: ['stacc', 'acc'], gap: 4 }, { p: 5, m: ['stacc', 'marc'], gap: 4 }, { p: 5, m: ['ten', 'acc'], gap: 4 }] },
   levels: { notes: [{ p: 1 }, { p: 2, gap: 6 }, { p: 3, gap: 6 }, { p: 2, gap: 6 }, { p: 1, gap: 6 }, { p: 3, gap: 6 }],
     dyn: [{ at: 0, t: 'pp' }, { at: 1, t: 'p' }, { at: 2, t: 'mp' }, { at: 3, t: 'mf' }, { at: 4, t: 'f' }, { at: 5, t: 'ff' }] },
+  english: { notes: [{ p: 3, m: ['marc'] }, { p: 2, m: ['marc'] }, { p: 3, m: ['marc'] }, { p: 1, m: ['marc'] },
+    { p: 2, h: true, gap: 26 }, { p: 3, h: true, gap: 30 }], bars: [3], tail: 30,
+    dyn: [{ at: 0, t: 'f', after: 'angry' }, { at: 4, t: 'pp', after: 'distant' }] },
   hairpins: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 3, gap: 4 }, { p: 2 }, { p: 1, gap: 4 }], extra: 8,
     dyn: [{ at: 0, t: 'p' }, { at: 3, t: 'f' }, { at: 5, t: 'p' }],
     hair: [{ from: 0, to: 3, type: '<' }, { from: 3, to: 5, type: '>' }] },
