@@ -8,11 +8,24 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/style.css?v=7">
   <style>
-    nav.contents { font-size: 0.85rem; color: var(--ink-soft); margin: 1.5rem 0; line-height: 1.9; }
-    nav.contents p { margin: 0.3rem 0; }
-    nav.contents .group { color: var(--ink-faint); margin-right: 0.6rem; }
-    nav.contents a { margin-right: 0.9rem; white-space: nowrap; }
-
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+    nav.index { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.8rem; line-height: 1.45; padding: 0.2rem 0.8rem 1rem 0; border-right: 1px solid var(--rule-soft); }
+    nav.index .index-title { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 0.6rem; }
+    nav.index a { text-decoration: none; color: var(--ink-soft); display: block; padding: 0.12rem 0 0.12rem 0.6rem; border-left: 2px solid transparent; }
+    nav.index a:hover { color: var(--accent); }
+    nav.index a.group { color: var(--accent); font-weight: 700; margin-top: 0.9rem; }
+    nav.index ul { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+    nav.index li { margin: 0; }
+    nav.index a[aria-current="true"] { color: var(--accent-soft); border-left-color: var(--accent); font-weight: 700; }
+    @media (max-width: 900px) {
+      .layout { display: block; }
+      nav.index { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--rule-soft); margin-bottom: 1.5rem; padding-bottom: 0.8rem; }
+      nav.index a { display: inline; padding: 0; border-left: none; }
+      nav.index a.group { display: block; margin-top: 0.7rem; }
+      nav.index ul { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
+      nav.index a[aria-current="true"] { font-weight: 400; color: var(--ink-soft); }
+      nav.index a.group[aria-current="true"] { font-weight: 700; color: var(--accent); }
+    }
     article.mark { margin: 2.4rem 0 0; }
     article.mark h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
     article.mark h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.2rem 0 0.2rem; }
@@ -55,6 +68,55 @@
   <div class="subtitle">Articulation, dynamics, technique texts, and the other markings beyond pitch and rhythm: what each one means, how it's engraved, and how each instrument family reads it.</div>
 </div>
 
+<div class="layout">
+
+<nav class="index" aria-label="on this page">
+  <p class="index-title">on this page</p>
+  <a class="group" href="#articulation">articulation</a>
+  <ul>
+    <li><a href="#staccato">staccato</a></li>
+    <li><a href="#tenuto">tenuto</a></li>
+    <li><a href="#accent">accent</a></li>
+    <li><a href="#strong-accent">strong accent</a></li>
+    <li><a href="#combined">combined marks</a></li>
+    <li><a href="#stress">stress and unstress</a></li>
+    <li><a href="#slurs">slurs</a></li>
+  </ul>
+  <a class="group" href="#dynamics">dynamics</a>
+  <ul>
+    <li><a href="#dynamic-marks">dynamic marks</a></li>
+    <li><a href="#hairpins">hairpins and words</a></li>
+    <li><a href="#subito">subito</a></li>
+    <li><a href="#niente">niente</a></li>
+    <li><a href="#sforzando">sforzando</a></li>
+    <li><a href="#repeating-dynamics">repeating dynamics</a></li>
+  </ul>
+  <a class="group" href="#technique">technique texts</a>
+  <ul>
+    <li><a href="#writing-techniques">writing a technique text</a></li>
+    <li><a href="#strings-techniques">strings</a></li>
+    <li><a href="#winds-techniques">woodwinds and brass</a></li>
+    <li><a href="#percussion-techniques">percussion</a></li>
+    <li><a href="#piano-techniques">piano</a></li>
+    <li><a href="#harp-techniques">harp</a></li>
+    <li><a href="#vibrato">vibrato</a></li>
+  </ul>
+  <a class="group" href="#other">other markings</a>
+  <ul>
+    <li><a href="#pauses">pauses and breaths</a></li>
+    <li><a href="#trills">trills</a></li>
+    <li><a href="#arpeggios">arpeggiated chords</a></li>
+    <li><a href="#glissandos">glissandos</a></li>
+    <li><a href="#octave-signs">octave signs</a></li>
+    <li><a href="#tremolos">tremolos</a></li>
+    <li><a href="#tempo-expression">tempo and expression text</a></li>
+  </ul>
+  <a class="group" href="#sources">sources</a>
+</nav>
+
+<main>
+
+
 <div class="callout">
   <div class="callout-label">reading a marking in context</div>
   <p>Players read an articulation mark through the style and period of the music around it, and players trained in different schools can read the same mark differently. The meanings on this page are present-day practice as Elaine Gould gives it in <em>Behind Bars</em>, with Ertuğrul Sevsay's <em>Cambridge Guide to Orchestration</em>, Samuel Adler's <em>Study of Orchestration</em>, and Kurt Stone's <em>Music Notation in the Twentieth Century</em>. If you want a marking played another way, explain it in a performance note at the start of the score.</p>
@@ -79,40 +141,9 @@
   <dd>Stopping a ringing instrument's sound with a hand, a mallet, or a pedal.</dd>
 </dl>
 
-<nav class="contents" aria-label="on this page">
-  <p><span class="group">articulation</span>
-  <a href="#staccato">staccato</a>
-  <a href="#tenuto">tenuto</a>
-  <a href="#accent">accent</a>
-  <a href="#strong-accent">strong accent</a>
-  <a href="#combined">combined marks</a>
-  <a href="#stress">stress and unstress</a>
-  <a href="#slurs">slurs</a></p>
-  <p><span class="group">dynamics</span>
-  <a href="#dynamic-marks">dynamic marks</a>
-  <a href="#hairpins">hairpins and words</a>
-  <a href="#subito">subito</a>
-  <a href="#niente">niente</a>
-  <a href="#repeating-dynamics">repeating dynamics</a></p>
-  <p><span class="group">technique texts</span>
-  <a href="#writing-techniques">writing a technique text</a>
-  <a href="#strings-techniques">strings</a>
-  <a href="#winds-techniques">woodwinds and brass</a>
-  <a href="#percussion-techniques">percussion</a>
-  <a href="#piano-techniques">piano</a>
-  <a href="#harp-techniques">harp</a>
-  <a href="#vibrato">vibrato</a></p>
-  <p><span class="group">other markings</span>
-  <a href="#pauses">pauses and breaths</a>
-  <a href="#trills">trills</a>
-  <a href="#arpeggios">arpeggiated chords</a>
-  <a href="#glissandos">glissandos</a>
-  <a href="#octave-signs">octave signs</a>
-  <a href="#tremolos">tremolos</a>
-  <a href="#tempo-expression">tempo and expression text</a></p>
-</nav>
 
-<h2>articulation marks</h2>
+
+<h2 id="articulation">articulation</h2>
 
 <article class="mark" id="staccato">
   <h3>staccato</h3>
@@ -600,13 +631,17 @@
   <p class="src">Gould, pp. 182–183, 492, 495.</p>
 </article>
 
-<h2>sources</h2>
+<h2 id="sources">sources</h2>
 <ul>
   <li>Elaine Gould, <em>Behind Bars: The Definitive Guide to Music Notation</em> (Faber Music, 2011): the meaning, design, and placement of each marking, and how it's written for each instrument family and for voices.</li>
   <li>Ertuğrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (Cambridge University Press, 2013): string bowings and bowing positions, wind tonguing and flutter-tonguing, and dynamics and balance.</li>
   <li>Samuel Adler, <em>The Study of Orchestration</em>, 3rd ed. (W. W. Norton, 2002): louré and the signs for martelé.</li>
   <li>Kurt Stone, <em>Music Notation in the Twentieth Century: A Practical Guidebook</em>: the traditional articulation signs, their combinations, and Schoenberg's additions.</li>
 </ul>
+
+</main>
+
+</div>
 
 <footer class="handout-footer">
   <span>composition studio | inés thiebaut</span>
@@ -988,6 +1023,22 @@ const FIGS = {
     dyn: [{ at: 0, t: 'p', after: 'dolce' }], metro: [{ at: 0, tempo: 'Allegro', bpm: 120 }], text: [{ t: 'rit.', at: 4, p: 13, bold: true }] }
 };
 
+// mark the index entry for the section being read
+function trackIndex() {
+  const links = [...document.querySelectorAll('nav.index a')];
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const update = () => {
+    let cur = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 120) cur = i; });
+    links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  };
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); }
+  }, { passive: true });
+  update();
+}
+
 function init() {
   document.querySelectorAll('svg[data-fig]').forEach(svg => {
     const f = figure(FIGS[svg.dataset.fig]);
@@ -996,6 +1047,7 @@ function init() {
     svg.setAttribute('height', Math.round(f.height * 1.5));
     svg.innerHTML = f.s;
   });
+  trackIndex();
 }
 init();
 </script>
