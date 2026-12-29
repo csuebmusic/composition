@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>notation markings · composition</title>
+  <meta name="description" content="Articulation, dynamics, technique texts, and the other markings beyond pitch and rhythm: what each one means, how it's engraved, and how each instrument family reads it.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <style>
+    nav.contents { font-size: 0.85rem; color: var(--ink-soft); margin: 1.5rem 0; line-height: 1.9; }
+    nav.contents p { margin: 0.3rem 0; }
+    nav.contents .group { color: var(--ink-faint); margin-right: 0.6rem; }
+    nav.contents a { margin-right: 0.9rem; white-space: nowrap; }
+
+    article.mark { margin: 2.4rem 0 0; }
+    article.mark h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    article.mark h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.2rem 0 0.2rem; }
+    article.mark h4 + p { margin-top: 0.2rem; }
+    article.mark table { font-size: 0.9rem; }
+    article.mark td:first-child { white-space: nowrap; }
+
+    figure.notation { margin: 1.2rem 0; text-align: left; }
+    figure.notation .staffwrap { overflow-x: auto; }
+    figure.notation svg { display: block; max-width: none; height: auto; background: var(--bg); border: 1px solid var(--rule); }
+    figure.notation figcaption { text-align: left; }
+    .st-line { stroke: var(--ink-soft); stroke-width: 1; fill: none; }
+    .st-stem { stroke: var(--ink); stroke-width: 1.2; }
+    .st-ink { fill: var(--ink); }
+    .st-mark { fill: var(--accent-soft); }
+    .st-thin { stroke: var(--accent-soft); stroke-width: 1; fill: none; }
+    .st-dash { stroke: var(--accent-soft); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+    .st-text { fill: var(--accent-soft); font-family: var(--mono); font-size: 10px; }
+    .st-text.it { font-style: italic; }
+    .st-text.bold { font-weight: 700; font-size: 12px; fill: var(--ink); }
+
+    dl.fam { margin: 0.4rem 0 0; }
+    dl.fam dt { font-weight: 700; font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.8rem; }
+    dl.fam dd { margin: 0.15rem 0 0; padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.55; }
+
+    p.src { font-size: 0.78rem; color: var(--ink-faint); margin: 0.9rem 0 0; }
+  </style>
+</head>
+<body>
+
+<div class="title-block">
+  <h1>notation markings</h1>
+  <div class="subtitle">Articulation, dynamics, technique texts, and the other markings beyond pitch and rhythm: what each one means, how it's engraved, and how each instrument family reads it.</div>
+</div>
+
+<div class="callout">
+  <div class="callout-label">reading a marking in context</div>
+  <p>Players read an articulation mark through the style and period of the music around it, and players trained in different schools can read the same mark differently. The meanings on this page are present-day practice as Elaine Gould gives it in <em>Behind Bars</em>, with Ertuğrul Sevsay's <em>Cambridge Guide to Orchestration</em> for strings and winds. If you want a marking played another way, explain it in a performance note at the start of the score.</p>
+</div>
+
+<dl class="vocab">
+  <dt>articulation</dt>
+  <dd>How a note starts, how long it lasts, and how it's joined to or separated from the next note.</dd>
+  <dt>notehead side and stem side</dt>
+  <dd>The two ends of a note. The notehead side is the end away from the stem: below a note whose stem goes up, above a note whose stem goes down.</dd>
+  <dt>slur</dt>
+  <dd>A curved line over or under a group of notes. It asks for one bow stroke on a string instrument, no new tonguing on a wind instrument, and one syllable from a singer.</dd>
+  <dt>hairpin</dt>
+  <dd>The wedge-shaped sign for a crescendo (&lt;) or diminuendo (&gt;).</dd>
+  <dt>technique text</dt>
+  <dd>A short instruction above the staff that says how to make the sound, such as <i>pizz.</i> or <i>con sord.</i></dd>
+  <dt>tonguing</dt>
+  <dd>How a wind or brass player starts a note: the tongue releases the air.</dd>
+  <dt>bow stroke</dt>
+  <dd>One movement of the bow in one direction, down-bow or up-bow.</dd>
+  <dt>damping</dt>
+  <dd>Stopping a ringing instrument's sound with a hand, a mallet, or a pedal.</dd>
+</dl>
+
+<nav class="contents" aria-label="on this page">
+  <p><span class="group">articulation</span>
+  <a href="#placement">where articulation goes</a>
+  <a href="#staccato">staccato</a>
+  <a href="#wedge">wedge</a>
+  <a href="#tenuto">tenuto</a>
+  <a href="#accent">accent</a>
+  <a href="#strong-accent">strong accent</a>
+  <a href="#stress">stress and unstress</a>
+  <a href="#slurs">slurs</a>
+  <a href="#several">several marks on one note</a>
+  <a href="#repeating">repeating a mark</a></p>
+  <p><span class="group">dynamics</span>
+  <a href="#dynamic-marks">dynamic marks</a>
+  <a href="#hairpins">hairpins and words</a>
+  <a href="#subito">subito</a>
+  <a href="#niente">niente</a>
+  <a href="#repeating-dynamics">repeating dynamics</a></p>
+  <p><span class="group">technique texts</span>
+  <a href="#writing-techniques">writing a technique text</a>
+  <a href="#strings-techniques">strings</a>
+  <a href="#winds-techniques">woodwinds and brass</a>
+  <a href="#percussion-techniques">percussion</a>
+  <a href="#piano-techniques">piano</a>
+  <a href="#harp-techniques">harp</a>
+  <a href="#vibrato">vibrato</a></p>
+  <p><span class="group">other markings</span>
+  <a href="#pauses">pauses and breaths</a>
+  <a href="#trills">trills</a>
+  <a href="#arpeggios">arpeggiated chords</a>
+  <a href="#glissandos">glissandos</a>
+  <a href="#octave-signs">octave signs</a>
+  <a href="#tremolos">tremolos</a>
+  <a href="#tempo-expression">tempo and expression text</a></p>
+</nav>
+
+<h2 id="placement">where articulation goes</h2>
+
+<p>Articulation goes on the notehead side, where the eye looks first: below an up-stem note, above a down-stem note. When two parts share a staff with opposite stems, each part takes its own marks, slurs included, at the end of its stem, so it's clear which mark belongs to which part.</p>
+
+<p>A dot or tenuto for a note in a space goes in the next space. For a note on a line, it goes in the next clear space, since the notehead already fills half of the space beside it. Keep the marks a consistent distance from the noteheads so the eye can follow them, and never let a staff line run through one.</p>
+
+<p>Accents and wedges are clearest outside the staff, and they come onto the staff only when they'd otherwise sit far from the note. The strong accent goes above the staff whatever the stem direction.</p>
+
+<figure class="notation">
+  <div class="staffwrap"><svg data-fig="placement" role="img" aria-label="Six notes. Up-stem notes have their marks below, down-stem notes above. Dots and tenutos sit in the nearest clear space; accents sit outside the staff."></svg></div>
+  <figcaption>Marks on the notehead side. The dots and tenutos sit in the nearest clear space; the accents sit outside the staff.</figcaption>
+</figure>
+
+<p class="src">Gould, pp. 117–121.</p>
+
+<h2>articulation marks</h2>
+
+<article class="mark" id="staccato">
+  <h3>staccato</h3>
+  <p>The note is short and separated from the next. The staccato dot is smaller than a duration dot.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="staccato" role="img" aria-label="Four notes with staccato dots on the notehead side."></svg></div>
+  </figure>
+  <h4>by instrument</h4>
+  <dl class="fam">
+    <dt>strings</dt>
+    <dd>Each dotted note takes its own bow stroke, on the string. Under a slur, the dots tell the player to stop the bow between notes within one stroke (slurred staccato). At a fast tempo the bow bounces off the string by itself: Sevsay calls this sautillé and says the dots are enough. At a slower tempo, write <i>spiccato</i> or <i>off the string</i> with the dots if you want the bow to leave the string. Gould recommends writing <i>off the string</i> and leaving the choice of stroke to the player, because string schools define spiccato and saltato differently.</dd>
+    <dt>woodwinds and brass</dt>
+    <dd>Each note is tongued. The player chooses single, double, or triple tonguing to suit the tempo, so you don't need to ask for one. Sevsay notes that a fast enough passage is played detached without dots, but in a slow or moderate tempo the dots have to be written.</dd>
+    <dt>percussion</dt>
+    <dd>A dry instrument such as a xylophone or wood block is short already. Write note values that are easy to read, and use a dot only where the player can make a note shorter. On a ringing instrument, add <i>secco</i> or <i>étouffez</i> (damp) to the dotted notes. Without the word, a player could take the dot as a matter of interpretation and not damp.</dd>
+    <dt>harp</dt>
+    <dd>For a ringing passage, <i>secco</i> describes the sound better than staccato does. The harpist will damp to shape the phrase, though not necessarily after every note.</dd>
+    <dt>voices</dt>
+    <dd>Dots under a syllabic slur ask for non-legato singing on one syllable. A dot on the last note of a word asks for an emphatic final consonant.</dd>
+  </dl>
+  <p class="src">Gould, pp. 115–116, 246, 289, 292, 363, 402–403, 435, 453. Sevsay, pp. 16–19, 120.</p>
+</article>
+
+<article class="mark" id="wedge">
+  <h3>wedge</h3>
+  <p>Gould gives the wedge two meanings: a heavy staccato, between the strong accent and the staccato dot, and staccatissimo, the shortest staccato. A player can't tell from the sign which one you mean, so when you want staccatissimo, Gould recommends writing <i>staccatiss.</i> with staccato dots.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="wedge" role="img" aria-label="Four up-stem notes with wedges below the staff and the word martellato above."></svg></div>
+    <figcaption>Wedges with <i>martellato</i>, a hammered stroke for strings.</figcaption>
+  </figure>
+  <h4>engraving</h4>
+  <p>Draw the wedge bold enough that it can't be mistaken for a dot. It's clearest outside the staff. On the staff, it should cross a staff line.</p>
+  <h4>by instrument</h4>
+  <dl class="fam">
+    <dt>strings</dt>
+    <dd>Martelé (in Italian, martellato) is a hammered stroke on the string, with a clear stop between notes. Write <i>martellato</i> with dots or wedges, with or without accents. Without the word, the player may bounce the bow.</dd>
+    <dt>harp</dt>
+    <dd>A wedge asks the harpist to damp the string right after playing it. For a passage of damped notes, write <i>sons étouffés</i> with a wedge on each note, and <i>ord.</i> where normal playing returns.</dd>
+    <dt>voices</dt>
+    <dd>A wedge on the last note of a word asks for an emphatic final consonant.</dd>
+  </dl>
+  <p class="src">Gould, pp. 115–116, 120, 363, 403, 453. Sevsay, p. 15.</p>
+</article>
+
+<article class="mark" id="tenuto">
+  <h3>tenuto</h3>
+  <p>The tenuto line asks for the note's full length, a slight separation from the notes around it, or a slight stress, depending on the context. With a staccato dot, it lengthens the staccato: the note is still detached, and held longer.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="tenuto" role="img" aria-label="Four notes with tenutos under one slur, then two notes with a staccato dot and a tenuto."></svg></div>
+    <figcaption>Tenutos under a slur (louré, for strings), then the tenuto with a staccato dot.</figcaption>
+  </figure>
+  <h4>engraving</h4>
+  <p>The line is a little thicker than a staff line and as wide as a notehead. Center it in a space. Keep it well clear of ledger lines, where it can look like one; when several notes sit on ledger lines, put the tenutos at the stem end of up-stem notes.</p>
+  <h4>by instrument</h4>
+  <dl class="fam">
+    <dt>strings</dt>
+    <dd>Tenutos under a slur ask for louré, also called portato: several notes in one bow, each with a slight lean of the bow at its start. Sevsay gives two to six notes per bow as the usual limit, with more possible at softer dynamics and faster tempos.</dd>
+    <dt>woodwinds</dt>
+    <dd>A slur over a repeated pitch needs tenutos or dots under it, because each repeated note has to be tongued. A bare slur over a repeated pitch is a notational error in a woodwind part.</dd>
+    <dt>voices</dt>
+    <dd>Tenutos under a syllabic slur ask for non-legato singing on one syllable.</dd>
+  </dl>
+  <p class="src">Gould, pp. 115–116, 119, 121, 245, 403, 435. Sevsay, p. 13.</p>
+</article>
+
+<article class="mark" id="accent">
+  <h3>accent</h3>
+  <p>The standard accent: a stressed attack. The words <i>sforzando</i> (<i>sf</i>, <i>sfz</i>) ask for a sudden accent. <i>Rinforzando</i> (<i>rf</i>, <i>rfz</i>) means the same, and some composers use it for a part or passage that should stand out. Both change with the dynamic level: at fortissimo, sfz becomes sffz.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="accent" role="img" aria-label="Four down-stem notes with accents above the staff."></svg></div>
+  </figure>
+  <h4>engraving</h4>
+  <p>The accent's two lines are the same thickness. It's a little wider than a notehead; much wider, and it looks like a diminuendo hairpin. It's clearest outside the staff, and a run of accents should stay outside, since an accent on the staff hides the pitch. At the start or end of a slur, put the accent outside the slur.</p>
+  <h4>by instrument</h4>
+  <dl class="fam">
+    <dt>strings</dt>
+    <dd>Leave the bow direction to the player. An accent can be made on a down-bow or an up-bow, and the player will find the bowing that makes it.</dd>
+    <dt>voices</dt>
+    <dd>An accent on the last note of a word asks for an emphatic final consonant.</dd>
+  </dl>
+  <p class="src">Gould, pp. 115–116, 120, 122, 405, 453.</p>
+</article>
+
+<article class="mark" id="strong-accent">
+  <h3>strong accent</h3>
+  <p>A heavier accent than the standard one, often called marcato.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="strong" role="img" aria-label="Two up-stem and two down-stem notes, all with the strong accent above the staff."></svg></div>
+    <figcaption>The strong accent goes above the staff for up-stem and down-stem notes alike.</figcaption>
+  </figure>
+  <h4>engraving</h4>
+  <p>The strong accent is thicker on one side than the other. The up-bow sign, made of two thin strokes, isn't a substitute. Put the strong accent above the staff whatever the stem direction: it takes up room, and upside down it can look like an up-bow sign in a string part. On the staff, its top should cross a staff line, leaving the white space at the peak visible.</p>
+  <p class="src">Gould, pp. 115–117, 120.</p>
+</article>
+
+<article class="mark" id="stress">
+  <h3>stress and unstress</h3>
+  <p>Schoenberg's signs for a stressed note and an unstressed note. Use them where the stresses go against the meter. Put them above the staff, outside any other articulation; when two parts share a staff, each part's signs go at its stem end.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="stress" role="img" aria-label="Six notes grouped in threes by a stress sign on the first and fourth notes and unstress signs on the rest."></svg></div>
+    <figcaption>Six notes grouped in threes, whatever the meter.</figcaption>
+  </figure>
+  <p class="src">Gould, p. 115.</p>
+</article>
+
+<article class="mark" id="slurs">
+  <h3>slurs</h3>
+  <p>A slur changes the articulation of the notes under it, and what it asks for depends on who's playing.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="slurs" role="img" aria-label="Four notes under a slur with staccato dots inside it, then two notes of the same pitch under a slur with tenutos inside it."></svg></div>
+    <figcaption>Dots inside a slur (slurred staccato, for strings), then a slur over a repeated pitch with tenutos, so each note is played.</figcaption>
+  </figure>
+  <h4>engraving</h4>
+  <p>Marks in the middle of a slur go inside it. Accents at the start or end usually go outside, so the slur can stay close to the notes. Over two notes of the same pitch, marks between the slur and the noteheads show that both notes are played. With the marks outside, the slur reads as a tie.</p>
+  <h4>by instrument</h4>
+  <dl class="fam">
+    <dt>strings</dt>
+    <dd>One slur is one bow stroke. Phrase marks in a string part get confused with bowing slurs, so leave them out, and write <i>legato</i> where you want the bow kept on the string between strokes.</dd>
+    <dt>woodwinds</dt>
+    <dd>Notes under a slur are played legato with no new tonguing. Marks inside a slur give each note its own attack, and the slur softens the separation. A slur over a repeated pitch needs tenutos or dots under it.</dd>
+    <dt>brass</dt>
+    <dd>A slur over repeated notes asks for legato tonguing.</dd>
+    <dt>woodwinds and brass</dt>
+    <dd>Gould advises leaving phrase marks out of wind parts and keeping the slur for legato. With two sets of slurs, the player has to guess which is which.</dd>
+    <dt>voices</dt>
+    <dd>A syllabic slur joins the notes sung to one syllable. Leave it out where a rest or a phrase break falls inside the syllable.</dd>
+  </dl>
+  <p class="src">Gould, pp. 122, 245–246, 401–402, 435.</p>
+</article>
+
+<article class="mark" id="several">
+  <h3>several marks on one note</h3>
+  <p>The smallest mark goes closest to the notehead, and each further mark takes its own space beyond it. Two marks squeezed into one space are both hard to read.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="several" role="img" aria-label="Three notes: a dot with a tenuto, a dot with an accent, and a tenuto with an accent, the smaller mark nearer the notehead each time."></svg></div>
+    <figcaption>Dot and tenuto, dot and accent, tenuto and accent.</figcaption>
+  </figure>
+  <p class="src">Gould, pp. 120–121.</p>
+</article>
+
+<article class="mark" id="repeating">
+  <h3>repeating a mark</h3>
+  <p>Write the articulation out for the first few notes, then write <i>stacc. sempre</i> or <i>marc. sempre</i> for the rest of the passage. For a repeated bar of other or combined marks, <i>simile</i> (<i>sim.</i>) can replace them. Dynamics are the exception: write a repeated dynamic pattern out in full, because players forget a <i>simile</i> for dynamics.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="repeating" role="img" aria-label="Eight notes with stacc. sempre written above the first; the first four have staccato dots and the last four have none."></svg></div>
+  </figure>
+  <p class="src">Gould, pp. 109, 116.</p>
+</article>
+
+<h2 id="dynamics">dynamics</h2>
+
+<article class="mark" id="dynamic-marks">
+  <h3>dynamic marks</h3>
+  <p>The levels run from <i>ppp</i> to <i>fff</i>, with <i>mp</i> and <i>mf</i> in the middle. The letters are a stylized bold italic, the most conspicuous text in the music: the <i>f</i> is two and a half staff spaces high, the <i>p</i> two. Words that go with dynamics, such as <i>cresc.</i>, <i>dim.</i>, and <i>sempre</i>, are lowercase italic.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="levels" role="img" aria-label="Six notes marked pp, p, mp, mf, f, and ff below the staff."></svg></div>
+  </figure>
+  <h4>engraving</h4>
+  <p>Center each dynamic on its notehead, and keep it as close to the note as the other markings allow. Articulation, slurs, and octave signs go closer to the note, so add those first. A dynamic never sits on the staff. If a dynamic has to move for lack of room, move it to the left of the note, never to the right, since the note has already started by then.</p>
+  <h4>by instrument</h4>
+  <dl class="fam">
+    <dt>a single staff</dt>
+    <dd>Dynamics go below the staff. Every part on that staff takes them unless you show otherwise. When two parts sharing a staff need different dynamics, give them separate stems and put the up-stem part's dynamics above.</dd>
+    <dt>keyboard and harp</dt>
+    <dd>Dynamics usually go between the two staves.</dd>
+    <dt>voices</dt>
+    <dd>Dynamics go above the staff, clear of the text.</dd>
+    <dt>woodwinds and brass</dt>
+    <dd>Not every level is available in every register. Sevsay's examples: the flute's lowest notes can hardly be played <i>ff</i>, the oboe's lowest notes can hardly be played <i>pp</i>, the trumpet's highest register can't play <i>pp</i>, and its lowest can't play <i>ff</i>. Sudden or frequent changes such as <i>f</i> &gt; <i>p</i> &lt; <i>ff</i> or <i>sfp</i> are very effective on winds, a little less so on the flutes.</dd>
+  </dl>
+  <p class="src">Gould, pp. 101–103. Sevsay, p. 120.</p>
+</article>
+
+<article class="mark" id="hairpins">
+  <h3>hairpins and words</h3>
+  <p>A hairpin (&lt; or &gt;) shows a crescendo or diminuendo over an exact length. Use hairpins for short changes, since they're quicker to read than words. A long hairpin runs almost parallel to the staff and confuses the eye, so for a long change write <i>cresc.</i> or <i>dim.</i>, with widely spaced dashes to show how far it lasts. <i>Poco a poco</i> asks for a gradual change over a long passage, <i>molto</i> for a sudden one.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="hairpins" role="img" aria-label="p, a crescendo hairpin to f, then a diminuendo hairpin back to p."></svg></div>
+  </figure>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="words" role="img" aria-label="p followed by cresc. poco a poco with dashes leading to f."></svg></div>
+    <figcaption>Words with dashes for a long crescendo.</figcaption>
+  </figure>
+  <h4>engraving</h4>
+  <p>A hairpin is the thickness of a staff line, and its open end is no more than two staff spaces wide. How wide it opens doesn't show how much the dynamic changes. Start it at the first notehead it applies to and end it at the next notehead, or at the first rest after it; where there's a dynamic at either end, the hairpin starts after it and stops before it. Never let a hairpin cross a staff line. Keep a series of dynamics and hairpins on one horizontal level so the eye can follow it.</p>
+  <p>Put qualifying words such as <i>poco</i> or <i>molto</i> above or below a hairpin, never inside it or just before or after it, where they seem to belong to the dynamic at its end. During a long crescendo or diminuendo, a dynamic in brackets, such as (<i>mp</i>), shows where the level should be along the way.</p>
+  <p class="src">Gould, pp. 103–107.</p>
+</article>
+
+<article class="mark" id="subito">
+  <h3>subito</h3>
+  <p><i>Subito</i> (<i>sub.</i>, suddenly) marks an abrupt change of dynamic. Use it where the new dynamic isn't where the hairpin before it was heading. Put the dynamic exactly under its note and fit <i>sub.</i> around it, usually to the right.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="subito" role="img" aria-label="p, a crescendo hairpin, then p sub. on the next note."></svg></div>
+    <figcaption>A crescendo that drops back to <i>p</i> at once.</figcaption>
+  </figure>
+  <p>A horizontal line after a dynamic shows that the level stays put, for instance while another part changes. It makes <i>non cresc.</i> and <i>non dim.</i> unnecessary.</p>
+  <p class="src">Gould, pp. 107–108.</p>
+</article>
+
+<article class="mark" id="niente">
+  <h3>niente</h3>
+  <p><i>Niente</i> means nothing: <i>dim. al niente</i> asks the sound to fade away to nothing. A small circle at the closed end of a hairpin shows a sound growing from nothing or fading to it. Attach the circle to the hairpin, since a circle on its own is easy to miss. Not every performer knows this sign, so explain it in a performance note.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="niente" role="img" aria-label="A crescendo hairpin from a small circle to mp, then a diminuendo hairpin to a small circle."></svg></div>
+  </figure>
+  <p class="src">Gould, p. 108.</p>
+</article>
+
+<article class="mark" id="sforzando">
+  <h3>sforzando and the attack</h3>
+  <p><i>sf</i> and <i>sfz</i> ask for a sudden accent, and <i>rf</i> and <i>rfz</i> mean the same, sometimes for a part that should stand out. These are covered with the <a href="#accent">accent</a>.</p>
+  <p class="src">Gould, p. 115.</p>
+</article>
+
+<article class="mark" id="repeating-dynamics">
+  <h3>repeating dynamics</h3>
+  <p>Write a repeated pattern of dynamics out in full every time. Players forget a <i>simile</i> for dynamics. In ensemble music, repeat the dynamic after a rest so the player doesn't have to look back for it while preparing the next entry. A reminder in round brackets shows that the level hasn't changed. Don't repeat an unchanged dynamic constantly, though, or the part gets cluttered.</p>
+  <p class="src">Gould, pp. 108–109.</p>
+</article>
+
+<h2 id="technique">technique texts</h2>
+
+<article class="mark" id="writing-techniques">
+  <h3>writing a technique text</h3>
+  <p>A technique text is a short instruction that tells the player how to make the sound: <i>pizz.</i>, <i>con sord.</i>, <i>sul pont.</i>, <i>flz.</i> Technique texts go in roman type, above the staff, in lowercase. Make them large enough to see, but not bold, which is kept for tempos. Expression marks, which describe character (<i>dolce</i>, <i>espress.</i>), go in italic. A few playing-style words, such as <i>staccato</i>, <i>legato</i>, <i>glissando</i>, and <i>sons étouffés</i>, are traditionally italic too. Use whichever typeface sets an instruction apart most clearly; very technical instructions are usually roman.</p>
+  <p>Put an instruction over the note it applies to, not over the rests before it, where it's easy to overlook. When several instructions start together, stack them over the first note.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="techtext" role="img" aria-label="sul pont. with a dotted line over four notes, then pizz. and arco."></svg></div>
+    <figcaption>A dotted line shows how long a technique lasts, so nothing has to cancel it. <i>pizz.</i> is cancelled by <i>arco</i>.</figcaption>
+  </figure>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="transition" role="img" aria-label="senza vib. on a long note, then an arrow leading to molto vib."></svg></div>
+    <figcaption>A solid line with an arrow shows a gradual change from one technique to another.</figcaption>
+  </figure>
+  <h4>cancelling</h4>
+  <p>Cancel a technique with its opposite (<i>arco</i> after <i>pizz.</i>, <i>senza sord.</i> after <i>con sord.</i>) or with <i>ord.</i>, <i>nat.</i>, or <i>norm.</i> (ordinary, natural, normal). Put the cancellation at the next entry, never at the end of the passage before it, where it's easy to miss. After a long rest, it helps to repeat the current instruction in brackets, especially when neighboring players are doing different things. <i>Simile</i> (<i>sim.</i>), in italic, can replace a repeated instruction, though not at the start of a system, where the player would have to look back.</p>
+  <h4>instructions that need explaining</h4>
+  <p>Put anything that needs a long explanation, any unusual equipment (extra instruments, special mutes, a prepared piano), and general advice on interpretation in a performance note at the front of the score and parts. A short local instruction goes above the staff. A longer one goes in a footnote on the same page, marked with an asterisk, not a number, which could be mistaken for a fingering.</p>
+  <p class="src">Gould, pp. 427, 491–495.</p>
+</article>
+
+<article class="mark" id="strings-techniques">
+  <h3>strings</h3>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="strings" role="img" aria-label="Five notes with a down-bow sign, an up-bow sign, a snap pizzicato sign, a left-hand pizzicato plus sign, and a harmonic circle."></svg></div>
+    <figcaption>Down-bow, up-bow, snap pizzicato, left-hand pizzicato, and a natural harmonic.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>instruction</th><th>what it asks for</th><th>cancelled by</th></tr></thead>
+    <tbody>
+      <tr><td><i>pizz.</i></td><td>Pluck the string. Give plucked notes note values that are easy to read, without trying to show how short they ring.</td><td><i>arco</i></td></tr>
+      <tr><td><i>con sord.</i></td><td>Put on the mute. It goes first among the instructions, since the player needs time.</td><td><i>senza sord.</i>, before the first unmuted note</td></tr>
+      <tr><td><i>sul pont.</i></td><td>Bow close to the bridge, though not on it. Sevsay describes the sound as metallic and glassy, with the high overtones brought out. <i>poco sul pont.</i> and <i>molto sul pont.</i> set how close.</td><td><i>ord.</i></td></tr>
+      <tr><td><i>sul tasto</i></td><td>Bow over the fingerboard. Sevsay describes the sound as quiet and covered. Since the bow has to move off the fingerboard for anything louder than very soft, the instruction doesn't always need cancelling.</td><td><i>ord.</i></td></tr>
+      <tr><td><i>col legno batt.</i></td><td>Strike the string with the wood of the bow, usually with staccato dots or wedges.</td><td><i>arco ord.</i></td></tr>
+      <tr><td><i>col legno tratto</i></td><td>Draw the wood of the bow across the string.</td><td><i>arco ord.</i></td></tr>
+      <tr><td>snap pizzicato</td><td>Pull the string away from the fingerboard so it snaps back against it. Bartók's sign goes above each note.</td><td><i>pizz. ord.</i></td></tr>
+      <tr><td>+ (left-hand pizzicato)</td><td>Pluck with the left hand. The plus sign goes above each note; no <i>pizz.</i> or <i>arco</i> is needed around it.</td><td>a note without the sign</td></tr>
+      <tr><td>o (harmonic)</td><td>A natural harmonic, written at sounding pitch with a small circle above it. Write artificial harmonics as the player fingers them.</td><td><i>non arm.</i></td></tr>
+      <tr><td><i>trem.</i></td><td>Bowed tremolo (see <a href="#tremolos">tremolos</a>).</td><td><i>non trem.</i></td></tr>
+      <tr><td><i>spiccato</i>, <i>jeté</i></td><td>Off-the-string strokes (see <a href="#staccato">staccato</a>).</td><td><i>sulla corda</i> or <i>ord.</i></td></tr>
+      <tr><td><i>alla punta</i>, <i>al tallone</i></td><td>Play at the tip or at the heel of the bow. Use these only for an effect that needs an unusual part of the bow; otherwise the player finds the part that works.</td><td><i>pos. ord.</i></td></tr>
+      <tr><td><i>senza vib.</i></td><td>Without vibrato (see <a href="#vibrato">vibrato</a>).</td><td><i>vib.</i> or <i>vib. ord.</i></td></tr>
+    </tbody>
+  </table>
+  <h4>engraving</h4>
+  <p>Leave bow directions to the player, except in teaching music or where the bowing goes against what the player would normally do; a down-bow or up-bow sign goes above the staff over the first note of the stroke, above every other mark. Specify a string (<i>sul G</i>, or a roman numeral, I for the highest) only for a particular color or a hard passage. Above a note, the order from the note outward is articulation, then the harmonic circle or open-string zero, then the string, then the bowing sign. Technique texts go furthest out.</p>
+  <p class="src">Gould, pp. 394, 405–414, 426–427. Sevsay, pp. 36–40.</p>
+</article>
+
+<article class="mark" id="winds-techniques">
+  <h3>woodwinds and brass</h3>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="flz" role="img" aria-label="A half note with tremolo strokes and flz. above it, then ord. on the next note."></svg></div>
+    <figcaption>Flutter-tonguing, written as a tremolo with <i>flz.</i>, then <i>ord.</i></figcaption>
+  </figure>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="horn" role="img" aria-label="Three notes with plus signs for hand-stopping, then a note with a small circle for open."></svg></div>
+    <figcaption>Horn: hand-stopped notes, then open.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>instruction</th><th>what it asks for</th><th>cancelled by</th></tr></thead>
+    <tbody>
+      <tr><td><i>flz.</i> (or <i>frull.</i>, <i>Flz.</i>)</td><td>Flutter-tonguing, written as a tremolo. The word matters, or the tremolo can be read as very fast tonguing. Sevsay notes it works best on flutes, clarinets, saxophones, and brass; double reeds can only approximate it.</td><td><i>ord.</i>, needed only where a tied note changes back</td></tr>
+      <tr><td><i>bend</i>, <i>lip</i></td><td>Bend the pitch with the embouchure and not with the fingers, written as a line after the notehead.</td><td></td></tr>
+      <tr><td><i>gliss.</i></td><td>A slide, played as smoothly as the instrument allows (see <a href="#glissandos">glissandos</a>).</td><td></td></tr>
+      <tr><td><i>con sord.</i>, <i>mute</i></td><td>Brass mute. A mute instruction means a straight mute unless you name another; give a change of mute as far ahead as possible.</td><td><i>senza sord.</i> or <i>open</i></td></tr>
+      <tr><td>+ (horn)</td><td>Hand-stopping, above each stopped note. On the horn the plus sign means hand-stopping only.</td><td>o over the next open note (not <i>open</i>, which means removing a mute)</td></tr>
+      <tr><td><i>cuivré</i></td><td>Horn: the sizzling sound of a stopped note overblown.</td><td></td></tr>
+      <tr><td>+ and o (trumpet, trombone)</td><td>Hand or plunger over the bell (+) and away from it (o), with a plunger or harmon mute.</td><td></td></tr>
+      <tr><td><i>valve trem.</i></td><td>A tremolo between two fingerings of the same pitch.</td><td></td></tr>
+      <tr><td><i>half-valve gliss.</i></td><td>A glissando with the valves partly down, which blurs the pitches in between.</td><td></td></tr>
+    </tbody>
+  </table>
+  <p>For other sounds, such as key slaps, breath through the instrument, or multiphonics, describe the technique in words above the staff. Gould's advice for wind parts: be exact about the sound you want and not too prescriptive about how to make it, since instruments keep changing and the player will find a way.</p>
+  <p class="src">Gould, pp. 245–249, 263–265. Sevsay, p. 121.</p>
+</article>
+
+<article class="mark" id="percussion-techniques">
+  <h3>percussion</h3>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="perc" role="img" aria-label="A half note with an open tie and l.v., then two notes with staccato dots under secco."></svg></div>
+    <figcaption>Let ring, then damped at once.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>instruction</th><th>what it asks for</th></tr></thead>
+    <tbody>
+      <tr><td><i>l.v.</i> (laissez vibrer)</td><td>Don't damp: let the instrument ring. Write the note as a single value with <i>l.v.</i> after it, with or without a short open tie. <i>l.v. sempre</i> covers a passage. Without it, a ringing instrument is damped at the first written rest.</td></tr>
+      <tr><td><i>secco</i>, <i>étouffez</i></td><td>Damp at once. Staccato dots can be added; they're easier to read than very short note values.</td></tr>
+      <tr><td>sticks and mallets</td><td>Name a stick only for a special effect; otherwise the player chooses. The stick instruction goes above the staff, after the instrument label. Return with <i>norm.</i>, <i>nat.</i>, or <i>ord.</i></td></tr>
+      <tr><td><i>trem.</i></td><td>An unmeasured roll. Write a measured roll out in full at first. In drum parts a trill sign also means a roll, though percussionists prefer the trill sign kept for two-note trills on tuned instruments.</td></tr>
+    </tbody>
+  </table>
+  <p>Leave the distribution between the hands to the player; it's rarely necessary or helpful to mark it.</p>
+  <p class="src">Gould, pp. 72, 289, 291–293.</p>
+</article>
+
+<article class="mark" id="piano-techniques">
+  <h3>piano</h3>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="pedal" role="img" aria-label="Four notes with the Ped. sign under the first and the release sign under the fourth."></svg></div>
+    <figcaption>Damper pedal down at the first note, up at the fourth.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>pedal</th><th>down</th><th>up</th></tr></thead>
+    <tbody>
+      <tr><td>damper</td><td><i>Ped.</i></td><td>the release sign, or the end of a bracket line</td></tr>
+      <tr><td>sostenuto (middle)</td><td><i>Sost. Ped.</i>, always with a line for its length</td><td>the end of the line</td></tr>
+      <tr><td>una corda (soft)</td><td><i>una corda</i></td><td><i>tre corde</i></td></tr>
+    </tbody>
+  </table>
+  <p>Pedal markings go below the lowest staff, under all other notation, aligned exactly with the notes. The pedal goes down at the start of its sign. Never write <i>sust. pedal</i>, which can be mistaken for the sostenuto pedal. Mark detailed pedaling only where it's essential; elsewhere a general instruction is clearer, such as <i>pedal every chord</i>. Mark a passage that must have no pedal <i>senza pedale</i>, and cancel it with <i>con pedale</i>.</p>
+  <p class="src">Gould, pp. 332–336.</p>
+</article>
+
+<article class="mark" id="harp-techniques">
+  <h3>harp</h3>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="harp" role="img" aria-label="Two notes under près de la table, then ord., then two harmonics with small circles."></svg></div>
+    <figcaption>Plucking near the soundboard, then ordinary, then harmonics.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>instruction</th><th>what it asks for</th><th>cancelled by</th></tr></thead>
+    <tbody>
+      <tr><td><i>près de la table</i> (<i>p.d.l.t.</i>)</td><td>Pluck close to the soundboard.</td><td><i>ord.</i>, <i>nat.</i>, or <i>norm.</i></td></tr>
+      <tr><td><i>près des chevilles</i></td><td>Pluck near the top of the string.</td><td><i>ord.</i>, <i>nat.</i>, or <i>norm.</i></td></tr>
+      <tr><td>o (harmonic)</td><td>An octave harmonic, written an octave below where it sounds, since that's the string plucked, with a small circle above. Say in a note that harmonics sound an octave higher.</td><td>a note without a circle</td></tr>
+      <tr><td><i>bisbigl.</i></td><td>Bisbigliando: a rapid tremolo, not measured in rhythm.</td><td></td></tr>
+      <tr><td><i>sons étouffés</i></td><td>Damp every note (see <a href="#wedge">wedge</a>).</td><td><i>ord.</i> or <i>nat.</i></td></tr>
+    </tbody>
+  </table>
+  <p class="src">Gould, pp. 360, 363, 366–367.</p>
+</article>
+
+<article class="mark" id="vibrato">
+  <h3>vibrato</h3>
+  <p>String players, wind players, and singers use vibrato by default. Ask for something else in words: <i>molto vib.</i>, slow, fast, or wide vibrato, or <i>senza vib.</i> (<i>non vib.</i>) to take it away. Return with <i>vib. ord.</i> or <i>ord.</i></p>
+  <p class="src">Gould, pp. 146–147.</p>
+</article>
+
+<h2 id="other">other markings</h2>
+
+<article class="mark" id="pauses">
+  <h3>pauses and breaths</h3>
+  <p>A pause (fermata) holds a note, rest, or barline for an unspecified time. The comma asks for a short break in the sound after the note is held its full value; the caesura (//) asks for a slightly longer one, shorter than a pause, usually at the end of a section. The comma is now more common. Both go just before the next note or barline, and either can take a pause sign as well.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="pauses" role="img" aria-label="A note with a pause sign, a comma before the third note, a caesura before the fifth, and a pause over the final barline."></svg></div>
+    <figcaption>A pause on a note, a comma, a caesura, and a pause over the barline.</figcaption>
+  </figure>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="pausetypes" role="img" aria-label="Three notes with the standard, short, and long pause signs."></svg></div>
+    <figcaption>Standard, short, and long pauses. The short and long signs have no standard meaning, so define them in a performance note.</figcaption>
+  </figure>
+  <h4>engraving</h4>
+  <p>The pause sign is about one staff space high and two wide. Center its arc on the notehead whatever the stem direction, above the staff (in double-stemmed writing, the lower part's pause goes below), further out than any other marks. You can write a pause's length in seconds above it. After a pause, a tempo marking is needed only where the tempo changes. <i>ten.</i> (tenuto) asks for a note held its full value, often with a slight emphasis or a brief pause, and needs no tempo instruction afterward.</p>
+  <h4>by instrument</h4>
+  <dl class="fam">
+    <dt>woodwinds and brass</dt>
+    <dd>Use the breath mark only for a real break in the sound; otherwise leave breathing to the player. A phrase mark doesn't mean one breath, and a rest isn't a breath mark. The time for a breath comes out of the note before it.</dd>
+  </dl>
+  <p class="src">Gould, pp. 187–189, 245–246.</p>
+</article>
+
+<article class="mark" id="trills">
+  <h3>trills</h3>
+  <p>A trill alternates the written note with the note above it in the scale, a whole step or half step away, as the key signature sets it. The <i>tr</i> sign goes above the staff (for the lower of two parts sharing a staff, below), flush with the left edge of the notehead, further out than any articulation. A wavy trill line after it shows how long the trill lasts; it's optional for a single note and required over tied notes.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="trills" role="img" aria-label="Two half notes with trill signs and wavy lines lasting the length of each note."></svg></div>
+  </figure>
+  <p>An accidental for the upper note goes after the <i>tr</i> or above it. For any other trilling note, write it as a small notehead in brackets after the main note. Write starting and finishing notes as grace notes.</p>
+  <p class="src">Gould, pp. 134–139.</p>
+</article>
+
+<article class="mark" id="arpeggios">
+  <h3>arpeggiated chords</h3>
+  <p>A wavy vertical line before a chord spreads it from the bottom note up. A downward arrow on the line reverses it. The line covers all the notes of the chord, goes before any accidentals, and comes after a barline. A chord is spread before the beat unless you say otherwise in words. A slow or unusual spread is best written out as grace notes or in rhythm. For harp, <i>arpegg.</i> is the usual instruction for a whole passage, and a square bracket before a chord marks it <i>non arpegg.</i></p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="arpeggio" role="img" aria-label="A chord with a wavy arpeggio line, then a chord with an arpeggio line and a downward arrow."></svg></div>
+    <figcaption>Spread upward, then downward.</figcaption>
+  </figure>
+  <p class="src">Gould, pp. 131–133.</p>
+</article>
+
+<article class="mark" id="glissandos">
+  <h3>glissandos</h3>
+  <p>A thin straight line from notehead to notehead, with <i>gliss.</i>, marks a slide. Gould uses glissando for both a chromatic scale between two notes and a continuous slide through every pitch in between. Some musicians keep <i>glissando</i> for the chromatic version (on a keyboard or harp) and use <i>portamento</i> (<i>port.</i>) for a smooth slide, or for an expressive one. Since readings differ, say which you mean. For instruments that can do both, write out the chromatic notes and add <i>chromatic gliss.</i> when you want only semitones.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="gliss" role="img" aria-label="A glissando line rising between two notes, then one falling."></svg></div>
+  </figure>
+  <h4>engraving</h4>
+  <p>Angle the line between the noteheads so that it doesn't seem to start above the first note or go past the last, and so its slope matches the interval. Keep it clear of accidentals. Avoid changing clef during a glissando; ledger lines show the interval better. For a slide to the highest or lowest note available, end the line on a triangular notehead and say how fast in words.</p>
+  <p class="src">Gould, pp. 140–143.</p>
+</article>
+
+<article class="mark" id="octave-signs">
+  <h3>octave signs</h3>
+  <p><i>8va</i> above the notes raises them an octave; <i>8va bassa</i> (or <i>8ba</i>) below the notes lowers them. <i>15ma</i> moves them two octaves. The numeral goes just left of the first note, and a line of dashes runs to the last, ending with a short hook.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="ottava" role="img" aria-label="Four notes under an 8va sign with a dashed line ending in a hook."></svg></div>
+    <figcaption>These notes sound an octave higher than written.</figcaption>
+  </figure>
+  <p>The octave sign usually sits outside all other notation and must never cut through it. Over a whole system, only tempo markings and piano pedaling go outside it. In string parts, use the octave sign only in the treble clef, for notes five or more ledger lines up.</p>
+  <p class="src">Gould, pp. 28–29, 393.</p>
+</article>
+
+<article class="mark" id="tremolos">
+  <h3>tremolos</h3>
+  <p>Strokes through a note's stem repeat the note. Three strokes are the standard sign for an unmeasured tremolo, too fast to count; if the notes could still be counted at the tempo, add a fourth. A measured tremolo, repeated at an exact rhythm, should be written out in full the first time. In a moderate or slow tempo, especially for percussion, write <i>trem.</i> over the first note of an unmeasured tremolo so it isn't counted. A two-note tremolo alternates two pitches, with beams drawn between the stems of the two notes.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="tremolo" role="img" aria-label="A half note and a quarter note with three tremolo strokes, then a two-note tremolo between two half notes."></svg></div>
+    <figcaption>Single-note tremolos, then a two-note tremolo.</figcaption>
+  </figure>
+  <p class="src">Gould, pp. 223–225, 293.</p>
+</article>
+
+<article class="mark" id="tempo-expression">
+  <h3>tempo and expression text</h3>
+  <p>Tempo indications are bold roman type, larger than the other text, above the top staff and above every other instruction. A new tempo starts with a capital (<i>Allegro</i>); a temporary change such as <i>accel.</i> or <i>rit.</i> is lowercase. A metronome mark follows the tempo word, and needs brackets only to confirm a current or earlier tempo. Write tempos in Italian or in your own language, not a mixture.</p>
+  <p>Expression marks (<i>dolce</i>, <i>espress.</i>, <i>con eleganza</i>) are italic. Where there's room, they go below the staff, after the dynamic. In a keyboard or harp part, expression marks for both hands go between the staves.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="tempo" role="img" aria-label="Allegro in bold above the first note, rit. above the fifth, and p dolce below the first note."></svg></div>
+  </figure>
+  <p class="src">Gould, pp. 182–183, 492, 495.</p>
+</article>
+
+<h2>sources</h2>
+<ul>
+  <li>Elaine Gould, <em>Behind Bars: The Definitive Guide to Music Notation</em> (Faber Music, 2011): the meaning, design, and placement of each marking, and how it's written for each instrument family and for voices.</li>
+  <li>Ertuğrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (Cambridge University Press, 2013): string bowings and bowing positions, wind tonguing and flutter-tonguing, and dynamics by register for winds.</li>
+</ul>
+
+<footer class="handout-footer">
+  <span>composition studio | inés thiebaut</span>
+  <span><a href="https://www.csueastbay.edu/music/index.html" target="_blank" rel="noopener">CSU East Bay</a></span>
+</footer>
+
+<!-- Clef, notehead, articulation, dynamic, and other notation outlines from the Bravura font, © Steinberg Media Technologies GmbH, under the SIL Open Font License 1.1 (text in assets/fonts/OFL.txt). -->
+<script>
+const GLYPH = {
+  gClef: { box: [0.0, -439.2, 268.4, 263.2], adv: 268.4, d: "M150.4 -166C149.6 -170.8 150.4 -171.2 152.8 -173.6C159.2 -179.6 167.6 -188 175.2 -196.4C208.8 -233.2 228.8 -280.8 228.8 -326C228.8 -360.8 219.2 -395.2 202.8 -419.2C196.8 -428 186.4 -439.2 182 -439.2C176.4 -439.2 164 -428.8 156 -420C126.4 -387.2 116.8 -337.2 116.8 -295.6C116.8 -272.4 119.6 -246.4 122.4 -230C123.2 -225.2 123.6 -224.4 118.8 -220.4C93.2 -199.2 65.6 -174.8 44.8 -149.2C17.2 -114.8 0 -77.6 0 -34.8C0 34.8 47.6 100.8 145.6 100.8C154.8 100.8 165.2 100 173.2 98.4C177.6 97.6 178.4 97.2 179.2 102C184 128.8 190 163.6 190 182.4C190 241.6 150 248.8 126.4 248.8C104.8 248.8 94.4 242.4 94.4 237.2C94.4 234.4 98 233.2 107.2 230.4C119.6 226.8 134 216 134 192.8C134 170.8 120 152 95.6 152C68.8 152 52.8 173.2 52.8 198C52.8 224 68.4 263.2 128.8 263.2C155.6 263.2 207.6 251.2 207.6 183.2C207.6 160.4 200.4 122.4 196 97.6C195.2 92.8 195.6 93.2 201.2 90.8C241.6 74.8 268.4 40.8 268.4 -4.4C268.4 -55.6 230.8 -100.8 172 -100.8C161.6 -100.8 161.6 -100.8 160.4 -108ZM188 -377.2C201.2 -377.2 212 -366.4 212 -344.4C212 -316.8 198.8 -291.2 167.6 -260C161.2 -253.6 151.6 -244.4 142.4 -236.4C139.6 -234 138 -234.4 137.2 -239.6C135.6 -250 134.8 -263.6 134.8 -276.4C134.8 -338.8 163.6 -377.2 188 -377.2ZM144.4 -104.8C145.6 -97.2 145.6 -97.6 138.4 -95.2C103.2 -83.2 80.4 -51.6 80.4 -17.6C80.4 18.4 99.2 44 126.4 53.2C129.6 54.4 134.4 55.6 137.2 55.6C140.4 55.6 142 53.6 142 51.2C142 48.4 138.8 47.2 136 46C119.2 38.8 107.2 21.6 107.2 3.2C107.2 -19.6 122.8 -36.8 147.2 -43.6C153.6 -45.2 154.4 -44.8 155.2 -40.4L175.2 78.8C176 83.2 175.6 83.2 169.6 84.4C163.2 85.6 155.2 86.4 147.2 86.4C77.2 86.4 32 47.6 32 -8C32 -31.6 36 -63.2 69.2 -100.8C93.2 -127.6 111.6 -142.4 130.4 -157.6C134.4 -160.8 135.2 -160.4 136 -156ZM172 -41.2C171.2 -46 171.6 -47.2 176.4 -46.8C208.8 -44 235.6 -16.8 235.6 18.4C235.6 43.6 220.4 64 198 75.2C193.2 77.6 192.4 77.6 191.6 72.8Z" },
+  noteheadBlack: { box: [0.0, -50.0, 118.0, 50.0], adv: 118.0, d: "M38.8 50C74.4 50 118 17.2 118 -16.8C118 -37.2 102 -50 79.2 -50C35.2 -50 0 -17.6 0 16.8C0 37.6 17.2 50 38.8 50Z" },
+  noteheadHalf: { box: [0.0, -50.0, 118.0, 50.0], adv: 118.0, d: "M38.8 50C104.8 50 118 -3.6 118 -16.8C118 -37.2 101.6 -50 78.4 -50C18.8 -50 0 -4 0 16.8C0 38 16.8 50 38.8 50ZM69.2 18.4C51.2 30.4 38.8 34.8 30 34.8C21.6 34.8 16.8 30.4 14 25.6C12.8 23.2 11.6 20.4 11.6 17.6C11.6 8.8 20.4 -2 48 -18C68 -29.6 80.4 -33.6 88.4 -33.6C96 -33.6 100.4 -30 103.2 -25.2C104.4 -22.8 105.6 -20.4 105.6 -17.6C105.6 -9.6 97.2 0 69.2 18.4Z" },
+  articAccentAbove: { box: [0.0, -98.0, 135.6, -0.4], adv: 135.6, d: "M130.4 -42C135.6 -43.2 135.6 -46 135.6 -49.2C135.6 -52.4 135.6 -54.8 130.4 -56.4L10.4 -97.2C8.8 -97.6 7.2 -98 6.8 -98C3.2 -98 2 -95.6 0.8 -92.4C0.4 -90.8 0 -89.6 0 -88.4C0 -86.4 1.2 -84.4 5.6 -82.8C5.6 -82.8 92 -53.6 96 -52C98 -51.6 98.8 -50.4 98.8 -49.2C98.8 -48 98 -47.2 95.6 -46.4C91.2 -45.2 5.6 -16 5.6 -16C1.2 -14 0 -12 0 -10C0 -8.8 0.4 -7.6 0.8 -6.4C2 -3.6 3.6 -0.4 6.4 -0.4C6.8 -0.4 7.6 -0.4 8 -0.8Z" },
+  articAccentBelow: { box: [0.0, 0.0, 135.6, 97.6], adv: 135.6, d: "M130.4 56C135.6 54.8 135.6 52 135.6 48.8C135.6 45.6 135.6 43.2 130.4 41.6L10.4 0.8C8.8 0.4 7.2 0 6.8 0C3.2 0 2 2.4 0.8 5.6C0.4 7.2 0 8.4 0 9.6C0 11.6 1.2 13.6 5.6 15.2C5.6 15.2 92 44.4 96 46C98 46.4 98.8 47.6 98.8 48.8C98.8 50 98 50.8 95.6 51.6C91.2 52.8 5.6 82 5.6 82C1.2 84 0 86 0 88C0 89.2 0.4 90.4 0.8 91.6C2 94.4 3.6 97.6 6.4 97.6C6.8 97.6 7.6 97.6 8 97.2Z" },
+  articStaccatoAbove: { box: [0.0, -33.6, 33.6, 0.0], adv: 33.6, d: "M33.6 -16.8C33.6 -26 26 -33.6 16.8 -33.6C7.6 -33.6 0 -26 0 -16.8C0 -7.6 7.6 0 16.8 0C26 0 33.6 -7.6 33.6 -16.8Z" },
+  articStaccatoBelow: { box: [0.0, 0.0, 33.6, 33.6], adv: 33.6, d: "M33.6 16.8C33.6 7.6 26 0 16.8 0C7.6 0 0 7.6 0 16.8C0 26 7.6 33.6 16.8 33.6C26 33.6 33.6 26 33.6 16.8Z" },
+  articTenutoAbove: { box: [-0.4, -19.2, 135.2, 0.0], adv: 135.2, d: "M125.6 0C134.8 0 135.2 -4.4 135.2 -9.6C135.2 -14.8 135.2 -19.2 125.6 -19.2H9.2C-0.4 -19.2 -0.4 -14.8 -0.4 -9.6C-0.4 -4.4 -0.4 0 9.2 0Z" },
+  articTenutoBelow: { box: [-0.4, 0.0, 135.2, 19.2], adv: 135.2, d: "M125.6 19.2C134.8 19.2 135.2 14.8 135.2 9.6C135.2 4.4 135.2 0 125.6 0H9.2C-0.4 0 -0.4 4.4 -0.4 9.6C-0.4 14.8 -0.4 19.2 9.2 19.2Z" },
+  articStaccatissimoWedgeAbove: { box: [0.4, -116.0, 35.6, 0.0], adv: 35.6, d: "M0.4 -114.8C7.2 -98 14.4 -40.8 15.2 -1.2C15.2 0 17.6 0 18 0C18.4 0 20.8 0 20.8 -1.2C21.6 -40.4 28.8 -97.6 35.6 -114.8C35.6 -115.2 35.6 -116 34.8 -116C34.4 -116 26 -114.4 18 -114.4C9.6 -114.4 1.6 -116 1.2 -116C0.4 -116 0.4 -115.6 0.4 -114.8Z" },
+  articStaccatissimoWedgeBelow: { box: [0.4, 0.0, 35.6, 116.0], adv: 35.6, d: "M0.4 114.8C0.4 115.6 0.4 116 1.2 116C1.6 116 9.6 114.4 18 114.4C26 114.4 34.4 116 34.8 116C35.6 116 35.6 115.2 35.6 114.8C28.8 97.6 21.6 40.4 20.8 1.2C20.8 0 18.4 0 18 0C17.6 0 15.2 0 15.2 1.2C14.4 40.8 7.2 98 0.4 114.8Z" },
+  articMarcatoAbove: { box: [-0.4, -101.2, 94.0, 0.4], adv: 94.4, d: "M50.4 -98.8C49.2 -100.4 48 -101.2 46.4 -101.2C43.6 -101.2 42.4 -98.8 42.4 -98.8L0 -6.4C-0.4 -5.6 -0.4 -5.2 -0.4 -4.4C-0.4 -2.4 0.4 -0.4 2.4 0C2.8 0.4 4 0.4 4.4 0.4C6 0.4 8 -0.4 8.8 -2.4C8.8 -2.4 30.4 -50 31.2 -51.6C31.6 -52.4 32 -52.8 32.8 -52.8C33.6 -52.8 34.4 -52.4 35.2 -51.6C35.6 -50 58 -2.4 58 -2.4C59.2 -0.8 60.8 0 62.4 0H89.6C92.4 -0.4 94 -2 94 -4.4C94 -5.2 94 -6 93.6 -6.4Z" },
+  articStressAbove: { box: [0.0, -94.8, 93.2, -2.0], adv: 94.0, d: "M84 -85.6C78.4 -91.2 72 -94.8 67.6 -94.8C66 -94.8 64.8 -94 63.6 -93.2C59.6 -89.2 0 -16 0 -3.6C0 -3.2 0.4 -2.4 0.4 -2.4C0.8 -2 1.2 -2 2 -2C15.6 -2 88 -61.2 91.6 -65.2C92.8 -66.4 93.2 -67.6 93.2 -69.2C93.2 -73.6 89.2 -80.4 84 -85.6Z" },
+  articUnstressAbove: { box: [0.0, -82.8, 152.8, 0.0], adv: 152.8, d: "M0 -82.8V-76.4C0 -34.4 34.4 0 76.4 0C118.8 0 152.8 -34.4 152.8 -76.4V-82.8H140V-76.4C140 -41.2 111.6 -12.8 76.4 -12.8C41.6 -12.8 12.8 -41.2 12.8 -76.4V-82.8Z" },
+  dynamicPiano: { box: [-35.6, -109.6, 146.4, 56.8], adv: 146.0, d: "M109.6 -109.6C97.2 -109.6 88.4 -105.6 81.2 -99.2C75.6 -94.4 74.4 -91.2 72.8 -91.2C70.8 -91.2 72 -94 68.4 -100.8C65.6 -105.6 59.6 -109.2 49.2 -109.2C25.6 -109.2 12.8 -92.4 0.4 -69.6C-1.6 -66 -2.4 -64 -2.4 -62C-2.4 -59.2 -0.4 -57.6 2 -57.6C4.8 -57.6 6.4 -60 8.4 -63.6C20 -83.6 28 -94 35.2 -94C38.4 -94 39.6 -92 39.6 -89.2C39.6 -86 38.4 -82 37.2 -79.2L-12 42.8C-13.2 46 -14 46.8 -18 46.8H-30.4C-34 46.8 -35.6 48.4 -35.6 52C-35.6 55.2 -34 56.8 -30.8 56.8H46.4C50 56.8 51.6 55.2 51.6 51.6C51.6 48.4 50 46.8 46.8 46.8H30.8C28.4 46.8 27.2 46.8 27.2 45.6C27.2 45.2 27.6 44 28 42.8L46 -2C46.8 -4 47.6 -6.8 49.6 -6.8C51.6 -6.8 52.8 -2.8 59.2 0.4C64.8 3.2 70 4 76.8 4C115.2 4 146.4 -36 146.4 -74C146.4 -97.2 132 -109.6 109.6 -109.6ZM98.8 -94.8C105.6 -94.8 108 -88.8 108 -80C108 -60.4 86.8 -9.6 67.6 -9.6C60.8 -9.6 57.6 -14 57.6 -22.4C57.6 -30.8 60.8 -38.8 65.2 -50L73.2 -69.6C78.8 -83.2 89.2 -94.8 98.8 -94.8Z" },
+  dynamicMezzo: { box: [-8.0, -109.6, 178.4, 4.0], adv: 174.8, d: "M146.8 -109.6C135.2 -109.6 126 -104 119.6 -97.2C115.6 -93.2 115.2 -91.6 113.6 -91.6C111.6 -91.6 112.8 -94.8 110.4 -100C108 -105.2 102.8 -109.6 92.8 -109.6C81.2 -109.6 72 -104 65.6 -97.2C61.6 -93.2 61.2 -91.6 59.6 -91.6C57.6 -91.6 58.8 -94.4 56.4 -100C54 -105.2 48.4 -109.2 40.8 -109.2C19.6 -109.2 7.2 -92 -5.2 -69.6C-7.2 -66 -8 -64 -8 -62C-8 -59.2 -6 -57.6 -3.6 -57.6C-0.8 -57.6 0.4 -59.6 2.4 -62.8C14.4 -83.2 22.4 -94 29.6 -94C32.8 -94 34 -92 34 -89.2C34 -86 32.8 -82 31.6 -79.2L2.4 -6.8C1.6 -4.8 1.2 -3.6 1.2 -2.4C1.2 -0.8 2.4 0 5.6 0H25.2C28.8 0 30 -0.8 31.6 -4.8L57.6 -69.6C62.4 -81.2 70.8 -89.6 79.6 -89.6C84.4 -89.6 85.6 -87.2 85.6 -84C85.6 -79.2 84 -74.8 81.6 -69.2C81.6 -68.8 81.2 -68.8 56.4 -6.8C55.6 -4.8 55.2 -3.6 55.2 -2.4C55.2 -0.8 56.4 0 59.6 0H79.2C82.8 0 84 -0.8 85.6 -4.8L111.6 -69.6C116.4 -81.2 124.8 -89.6 133.6 -89.6C138.4 -89.6 139.6 -87.2 139.6 -84C139.6 -70 114.8 -28.8 114.8 -12C114.8 -1.6 121.2 4 132.8 4C148 4 162 -7.2 174.8 -28.4C177.2 -32.4 178.4 -34.8 178.4 -36.8C178.4 -39.2 176.8 -40.4 174.8 -40.4C172 -40.4 170.8 -38.4 168.8 -35.2C161.2 -23.2 153.6 -13.6 148.4 -13.6C146 -13.6 145.2 -14.8 145.2 -17.2C145.2 -31.2 168.4 -66 168.4 -88C168.4 -98 163.2 -109.6 146.8 -109.6Z" },
+  dynamicForte: { box: [-56.4, -177.6, 145.6, 60.8], adv: 145.6, d: "M6.4 -105.6C2 -105.6 0 -103.6 0 -99.2C0 -95.2 2 -93.2 6 -93.2H29.2C31.6 -93.2 32.4 -93.2 32.4 -91.6C32.4 -90.8 32 -89.6 31.6 -87.6L6.4 0C-4.8 39.2 -12 52 -28 52C-33.2 52 -35.2 50.4 -35.2 48.4C-35.2 45.2 -31.6 47.2 -25.6 43.2C-20.8 40 -17.6 34.8 -17.6 28.4C-17.6 18 -24.8 12 -35.6 12C-47.6 12 -56.4 21.6 -56.4 34C-56.4 51.6 -43.2 60.8 -26.4 60.8C4 60.8 22.8 40.4 44.8 -4.8C56.4 -29.2 65.2 -54 74.8 -87.6C74.8 -88 75.2 -88.4 75.2 -88.8C75.2 -89.6 78.4 -93.2 80.4 -93.2H106.4C110.8 -93.2 112.8 -95.2 112.8 -99.6C112.8 -103.6 110.8 -105.6 106.8 -105.6H82.8C80 -105.6 78.8 -105.6 78.8 -107.6C78.8 -108.8 79.2 -110 79.6 -112.4C87.6 -147.2 96.4 -168.4 116.4 -168.4C119.6 -168.4 122.8 -167.6 122.8 -165.2C122.8 -162.8 120.8 -163.2 116.4 -161.2C111.2 -158.8 108 -153.2 108 -146C108 -134.8 116 -129.2 126 -129.2C136.4 -129.2 145.6 -136 145.6 -150.8C145.6 -165.6 136.4 -177.6 111.2 -177.6C72.4 -177.6 50.8 -150 37.6 -111.6C35.6 -105.6 35.2 -105.6 29.6 -105.6Z" },
+  dynamicRinforzando: { box: [-8.0, -109.6, 110.8, 0.0], adv: 110.8, d: "M90 -109.6C79.6 -109.6 71.2 -104 65.2 -97.2C61.6 -93.2 61.2 -91.6 59.6 -91.6C57.6 -91.6 59.2 -93.6 56.4 -100C54 -105.2 48.4 -109.2 40.4 -109.2C20.8 -109.2 7.6 -93.6 -5.2 -69.6C-7.2 -66 -8 -64 -8 -62C-8 -59.2 -6 -57.6 -3.6 -57.6C-0.8 -57.6 0.8 -59.6 2.4 -62.8C14.4 -83.6 22.4 -94 29.6 -94C32.8 -94 34 -92 34 -89.2C34 -86 32.8 -82 31.6 -79.2L2.4 -6.8C1.6 -4.8 1.2 -3.6 1.2 -2.4C1.2 -0.8 2.4 0 5.6 0H25.2C28.8 0 30 -0.8 31.6 -4.8L57.6 -69.6C62.8 -82.8 75.6 -97.6 84.4 -97.6C86.8 -97.6 88.4 -96.8 88.4 -95.2C88.4 -91.6 79.6 -90.4 79.6 -79.2C79.6 -71.2 85.6 -66.4 94 -66.4C103.6 -66.4 110.8 -74.4 110.8 -88.4C110.8 -100 104.8 -109.6 90 -109.6Z" },
+  dynamicSforzando: { box: [0.0, -109.2, 91.6, 4.0], adv: 91.6, d: "M58.8 -109.2C35.2 -109.2 18.8 -97.2 18.8 -76C18.8 -62 26.4 -54.4 40.4 -44.8C52 -36.8 55.6 -31.6 55.6 -23.6C55.6 -14.8 48 -5.6 35.2 -5.6C25.2 -5.6 18.4 -8.8 18.4 -11.6C18.4 -13.6 20.8 -12.8 25.2 -15.6C28.8 -18 30.8 -22 30.8 -27.2C30.8 -35.2 24 -40.4 16.4 -40.4C6.8 -40.4 0 -32.4 0 -21.6C0 -8.4 13.6 4 34.8 4C60.8 4 80.8 -10 80.8 -33.2C80.8 -44.4 76.8 -52.8 61.2 -64.4C46.8 -75.2 42 -79.6 42 -87.2C42 -93.6 46.8 -100.4 59.2 -100.4C66 -100.4 71.6 -98.8 71.6 -96C71.6 -94.4 69.6 -94.4 66.8 -92.4C64.4 -90.4 62.8 -87.2 62.8 -82.8C62.8 -74.8 68.8 -70 76.8 -70C86.4 -70 91.6 -77.6 91.6 -85.2C91.6 -100 79.2 -109.2 58.8 -109.2Z" },
+  dynamicZ: { box: [-12.0, -107.2, 97.6, 4.0], adv: 97.6, d: "M92.4 -107.2C89.2 -107.2 87.2 -106 82.8 -104.8C78.4 -103.6 72 -102.8 66.4 -102.8C42.4 -102.8 30.8 -106.4 26 -106.4C22 -106.4 20 -104.8 18.8 -101.2L9.2 -73.2C8.4 -70.8 8 -68.8 8 -67.2C8 -64.4 10 -63.2 12.4 -63.2C15.2 -63.2 16.8 -65.6 18.4 -69.2L22.4 -77.6C23.6 -80 24.4 -82.4 26.8 -82.4C28.4 -82.4 35.2 -81.2 46.8 -81.2C54 -81.2 59.6 -84 62 -84C62 -82.4 54.8 -75.2 54.4 -74.8L-7.2 -12.4C-10.4 -9.2 -12 -7.6 -12 -4.4C-12 -1.6 -10 0.4 -6.8 0.4C-3.2 0.4 -0.8 -2.8 1.2 -4.4C4.4 -6.8 7.6 -8.4 10.8 -8.4C22 -8.4 30 4 49.6 4C72 4 82.4 -12 82.4 -28.4C82.4 -40.8 75.2 -46 68 -46C60.8 -46 54.8 -40.4 54.8 -32C54.8 -24.4 60 -20 65.6 -20C69.6 -20 70.8 -22 72 -22C72.8 -22 73.2 -21.6 73.2 -20.8C73.2 -20 72.4 -18.4 71.6 -16.8C70 -14 67.2 -12.4 63.6 -12.4C51.6 -12.4 48 -26.4 32.4 -26.4C27.2 -26.4 24.8 -24 23.6 -24C23.6 -24 26.4 -28.8 28.4 -30.8L92.4 -94C95.6 -97.2 97.6 -99.6 97.6 -102.8C97.6 -105.6 95.2 -107.2 92.4 -107.2Z" },
+  dynamicNiente: { box: [-9.2, -109.6, 123.2, 4.0], adv: 123.2, d: "M91.6 -109.6C80 -109.6 70.8 -104 64.4 -97.2C60.4 -93.2 60 -91.6 58.4 -91.6C56.4 -91.6 57.6 -94.4 55.2 -100C52.8 -105.2 47.2 -109.2 39.6 -109.2C18.4 -109.2 6 -92 -6.4 -69.6C-8.4 -66 -9.2 -64 -9.2 -62C-9.2 -59.2 -7.2 -57.6 -4.8 -57.6C-2 -57.6 -0.8 -59.6 1.2 -62.8C13.2 -83.2 21.2 -94 28.4 -94C31.6 -94 32.8 -92 32.8 -89.2C32.8 -86 31.6 -82 30.4 -79.2L1.2 -6.8C0.4 -4.8 0 -3.6 0 -2.4C0 -0.8 1.2 0 4.4 0H24C27.6 0 28.8 -0.8 30.4 -4.8L56.4 -69.6C61.2 -81.2 69.6 -89.6 78.4 -89.6C83.2 -89.6 84.4 -87.2 84.4 -84C84.4 -70 59.6 -28.8 59.6 -12C59.6 -1.6 66 4 77.6 4C92.8 4 106.8 -7.2 119.6 -28.4C122 -32.4 123.2 -34.8 123.2 -36.8C123.2 -39.2 121.6 -40.4 119.6 -40.4C116.8 -40.4 115.6 -38.4 113.6 -35.2C106 -23.2 98.4 -13.6 93.2 -13.6C90.8 -13.6 90 -14.8 90 -17.2C90 -31.2 113.2 -66 113.2 -88C113.2 -98 108 -109.6 91.6 -109.6Z" },
+  fermataAbove: { box: [1.2, -131.6, 242.0, 1.2], adv: 242.0, d: "M120.8 -88.4C206 -88.4 223.2 -25.2 227.2 -10C227.6 -8.8 227.6 -7.6 228 -7.2C230.8 -1.6 232.4 1.2 236.4 1.2C240 1.2 242 -0.4 242 -4.4C242 -5.6 242 -6.8 241.6 -8.4C216.8 -130.8 133.2 -131.6 121.6 -131.6C108.8 -131.6 26 -130.8 1.6 -8.4C1.2 -6.8 1.2 -5.2 1.2 -4C1.2 0 3.2 1.2 6.4 1.2C10 1.2 12 -1.6 14.4 -7.2C14.8 -7.6 15.2 -9.2 15.6 -10.8C20.4 -27.2 38.4 -88.4 120.8 -88.4ZM143.2 -20.8C143.2 -32.4 133.2 -42.4 121.2 -42.4C109.6 -42.4 99.6 -32.4 99.6 -20.8C99.6 -8.8 109.6 1.2 121.2 1.2C133.2 1.2 143.2 -8.8 143.2 -20.8Z" },
+  fermataShortAbove: { box: [0.0, -136.4, 241.6, 0.0], adv: 241.2, d: "M21.6 0C22.4 0 22.8 -0.8 24.4 -1.6C37.2 -12.4 114.4 -91.2 120.8 -91.2C127.2 -91.2 206 -10.8 217.6 -0.8C218.4 -0.4 220.4 0 220.4 0H240.4C240.4 0 241.6 -0.4 241.6 -1.2C241.6 -1.6 241.2 -2.4 240.8 -2.8C223.6 -19.2 131.6 -136.4 120.8 -136.4C110.4 -136.4 19.2 -20.8 0.8 -2.8C0.4 -2.4 0 -1.6 0 -1.2C0 -0.4 1.2 0 1.2 0ZM142.4 -26C142.4 -37.6 132.4 -47.6 120.4 -47.6C108.4 -47.6 98.4 -37.6 98.4 -26C98.4 -13.6 108.4 -3.6 120.4 -3.6C132.4 -3.6 142.4 -13.6 142.4 -26Z" },
+  fermataLongAbove: { box: [0.0, -133.2, 241.2, 0.4], adv: 242.0, d: "M20 -133.2C8.8 -133.2 0 -128.4 0 -122.4V-5.2C0 -2.4 4.4 0 9.6 0C15.2 0 19.6 -2.4 19.6 -5.2V-80.4C19.6 -85.2 70 -87.6 120.4 -87.6C170.8 -87.6 221.6 -85.2 221.6 -80.4V-5.2C221.6 -2.4 226 0 231.2 0C236.8 0 241.2 -2.4 241.2 -5.2V-122.4C241.2 -128.4 232.4 -133.2 221.2 -133.2ZM142.4 -21.6C142.4 -33.6 132.8 -43.2 120.4 -43.2C108.4 -43.2 98.8 -33.6 98.8 -21.6C98.8 -9.6 108.4 0.4 120.4 0.4C132.8 0.4 142.4 -9.6 142.4 -21.6Z" },
+  breathMarkComma: { box: [0.4, -100.4, 60.8, -0.8], adv: 61.2, d: "M28.8 -100.4C11.6 -100.4 0.4 -89.2 0.4 -75.2C0.4 -61.6 9.6 -52.8 22.8 -52.8C32.8 -52.8 34 -44.4 34 -44.4C34.4 -42.8 34.8 -41.6 34.8 -40C34.8 -34.4 32 -29.2 28.4 -24.4C21.6 -15.6 11.2 -9.6 10.4 -8.8C8.8 -8 7.2 -7.2 7.2 -5.2C7.2 -4.8 7.6 -4.4 7.6 -4C8 -1.6 9.2 -0.8 10.4 -0.8C23.6 -0.8 44 -18.4 50.4 -28.4C58.4 -40.8 60.8 -54.8 60.8 -66.4V-69.2C60.8 -80.8 56 -88.8 49.6 -93.6C43.6 -98 36 -100.4 28.8 -100.4Z" },
+  caesura: { box: [0.0, -212.8, 153.6, 0.4], adv: 154.0, d: "M11.2 0.4C16 0.4 20 -2.4 21.6 -7.2L89.2 -198C89.6 -199.2 89.6 -200.4 89.6 -201.6C89.6 -206 86.8 -210.4 82.4 -212C81.2 -212.4 79.6 -212.8 78.4 -212.8C73.6 -212.8 69.6 -210 68 -205.2L0.8 -14.4C0.4 -13.2 0 -11.6 0 -10.4C0 -6 2.8 -2 7.6 -0.4C8.8 0.4 10 0.4 11.2 0.4ZM85.6 -7.2 153.2 -198C153.6 -199.2 153.6 -200.4 153.6 -201.6C153.6 -206 150.8 -210.4 146.4 -212C145.2 -212.4 143.6 -212.8 142.4 -212.8C137.6 -212.8 133.6 -210 132 -205.2L64.4 -14.4C64 -13.2 64 -12 64 -10.8C64 -6.4 66.8 -2 71.6 -0.4C72.8 0.4 74 0.4 75.2 0.4C79.6 0.4 84 -2.4 85.6 -7.2Z" },
+  ornamentTrill: { box: [0.0, -156.0, 208.4, 4.0], adv: 208.4, d: "M106.4 -156C104.8 -156 102.4 -155.2 101.2 -154.8L81.6 -148.4C78 -147.2 76.4 -146 74.8 -142L60.4 -106.8C58.8 -102.8 58.4 -102 57.2 -102C55.6 -102 53.2 -104 49.6 -105.6C44 -108 38.8 -109.2 32.8 -109.2C14 -109.2 0 -98 0 -81.2C0 -68.8 8.4 -58.4 26.4 -58.4C31.2 -58.4 36.4 -59.2 38.8 -59.2C39.6 -59.2 40 -58.8 40 -58C40 -57.2 39.6 -56 38.8 -54L34.4 -43.2C30 -32.4 26.8 -24.4 26.8 -16C26.8 -4.8 34.4 4 49.6 4C70.4 4 90.4 -12.8 90.4 -42.4C90.4 -52 88.8 -60.8 85.2 -69.6C84.4 -71.6 84 -72.4 84 -73.6C84 -76 86.4 -78 92.8 -81.6L95.2 -82.8C109.2 -91.2 118.8 -96.8 126.4 -96.8C130 -96.8 131.6 -95.6 131.6 -90.8C131.6 -86.8 130.4 -82 129.2 -79.2L100 -6.8C99.2 -4.8 98.8 -3.6 98.8 -2.4C98.8 -0.8 100 0 103.2 0H122.8C126.4 0 127.6 -0.8 129.2 -4.8L155.2 -69.6C160.4 -82.8 173.2 -97.6 182 -97.6C184.4 -97.6 186 -96.8 186 -95.2C186 -91.6 177.2 -90.4 177.2 -79.2C177.2 -71.2 183.2 -66.4 191.6 -66.4C201.2 -66.4 208.4 -74.4 208.4 -88.4C208.4 -100 202.4 -109.6 187.6 -109.6C177.2 -109.6 168.8 -104 162.8 -97.2C159.2 -93.2 158.8 -91.6 157.2 -91.6C155.2 -91.6 156.8 -94.4 153.6 -100.4C150.8 -105.6 144.8 -109.2 136 -109.2C120 -109.2 104.8 -101.2 96.4 -96.8C91.2 -94 88.8 -92.4 86.8 -92.4C86 -92.4 85.6 -92.8 85.6 -93.6C85.6 -95.2 86.8 -97.6 87.6 -99.6L107.6 -149.2C108.4 -151.2 108.8 -152.4 108.8 -153.6C108.8 -155.2 108 -156 106.4 -156ZM32.8 -100C37.6 -100 43.6 -98.4 48 -96C51.6 -94 53.2 -92.4 53.2 -90.4C53.2 -89.2 52.4 -87.2 51.6 -85.2L50 -81.2C48 -76 46.4 -74.8 41.2 -73.6C36 -72.4 31.2 -71.6 27.2 -71.6C14 -71.6 10.8 -78 10.8 -83.6C10.8 -90.8 16.8 -100 32.8 -100ZM75.6 -66.8C76.8 -66.8 76.8 -65.6 77.6 -63.6C80.8 -56.4 81.2 -49.2 81.2 -42C81.2 -24.4 70.4 -8.4 58.8 -8.4C55.6 -8.4 54.4 -10.4 54.4 -13.2C54.4 -16.4 56 -21.6 57.6 -25.6C57.6 -26 58 -26 73.2 -64C74 -66 74.4 -66.8 75.6 -66.8Z" },
+  wiggleTrill: { box: [-14.4, -83.6, 108.0, -39.2], adv: 94.8, d: "M-12 -48.4C-5.6 -48.4 1.2 -54 5.2 -58C6.8 -59.2 10 -60.4 12.4 -60.4C33.2 -60.4 33.6 -39.2 62 -39.2C70.4 -39.2 84.8 -43.2 100 -56.8C104.8 -61.6 108 -66.4 108 -69.2C108 -70 107.6 -70.8 106.8 -71.2C106.4 -71.6 106 -71.6 105.2 -71.6C102 -71.6 96.8 -69.2 91.2 -64.8C89.6 -64 86 -62.4 82.8 -62.4C62 -62.4 61.6 -83.6 33.6 -83.6C24.8 -83.6 11.2 -77.6 -1.2 -67.6L-9.2 -60.4C-12.8 -56.4 -14.4 -53.2 -14.4 -50.8C-14.4 -49.2 -13.6 -48.4 -12 -48.4Z" },
+  wiggleArpeggiatoUp: { box: [-13.2, -47.6, 116.8, 0.0], adv: 102.0, d: "M36 -47.6C4.4 -47.6 -4 -25.2 -10.8 -18.8C-12.4 -17.2 -13.2 -16 -13.2 -14.8C-13.2 -12.8 -10.8 -11.6 -8 -11.6C-6.4 -11.6 -4.4 -12 -2.8 -12.8C3.2 -15.6 8 -17.6 15.6 -17.6C33.6 -17.6 37.6 0 68.8 0C100.4 0 114 -28.8 116.4 -35.2C116.8 -36 116.8 -36.4 116.8 -36.8C116.8 -38 115.6 -38.8 114.4 -38.8C112 -38.8 108.8 -37.2 107.2 -36C102 -32.4 98 -29.6 92.8 -29.6C91.6 -29.6 90 -29.6 88.4 -30C80.4 -31.2 73.6 -35.6 66.8 -38.4C58 -42.4 46.8 -47.6 36 -47.6Z" },
+  stringsDownBow: { box: [0.0, -127.2, 124.8, 0.0], adv: 124.8, d: "M10.4 -127.2C4.8 -127.2 0 -122.4 0 -116.8V-4.8C0 -2 2.4 0 4.8 0H10.4C12.8 0 15.2 -2 15.2 -4.8V-70.4C15.2 -74.8 38.8 -77.2 62.4 -77.2C86 -77.2 109.6 -74.8 109.6 -70.4V-4.8C109.6 -2 112 0 114.8 0H120C122.4 0 124.8 -2 124.8 -4.8V-116.8C124.8 -122.4 120 -127.2 114.4 -127.2Z" },
+  stringsUpBow: { box: [0.4, -198.0, 99.6, -0.4], adv: 100.0, d: "M50.4 -0.4C53.6 -0.4 56.4 -2.8 57.2 -6L99.6 -189.6V-191.2C99.6 -194.4 97.6 -197.2 94 -198H92.4C89.2 -198 86.4 -196 85.6 -192.8L50 -38.8L14.8 -192.8C13.6 -196 10.8 -198 7.6 -198H6C2.8 -197.2 0.4 -194.4 0.4 -191.6C0.4 -190.8 0.4 -190.4 0.8 -189.6L42.8 -6C43.6 -2.8 46.4 -0.4 50.4 -0.4Z" },
+  stringsHarmonic: { box: [0.0, -80.0, 80.0, 0.0], adv: 80.0, d: "M80 -40C80 -62.4 62 -80 40 -80C18 -80 0 -62.4 0 -40C0 -18 18 0 40 0C62 0 80 -18 80 -40ZM40 -69.2C56.4 -69.2 69.2 -56.4 69.2 -40C69.2 -24 56.4 -10.8 40 -10.8C24 -10.8 10.8 -24 10.8 -40C10.8 -56.4 24 -69.2 40 -69.2Z" },
+  pluckedSnapPizzicatoAbove: { box: [0.0, -120.0, 80.0, 0.0], adv: 80.0, d: "M0 -40C0 -17.6 18 0 40 0C62 0 80 -17.6 80 -40C80 -59.6 65.2 -76.4 46.4 -79.2V-120H33.6V-79.2C14.4 -76.4 0 -59.6 0 -40ZM33.6 -68.4V-40H46.4V-68.4C59.2 -65.6 69.2 -53.6 69.2 -40C69.2 -23.6 56 -10.8 40 -10.8C23.6 -10.8 10.8 -23.6 10.8 -40C10.8 -53.6 20.4 -65.6 33.6 -68.4Z" },
+  pluckedLeftHandPizzicato: { box: [0.0, -108.8, 108.8, 0.0], adv: 108.8, d: "M108.8 -60.8H60.8V-108.8H48V-60.8H0V-48H48V0H60.8V-48H108.8Z" },
+  brassMuteClosed: { box: [0.0, -108.8, 108.8, 0.0], adv: 108.8, d: "M108.8 -60.8H60.8V-108.8H48V-60.8H0V-48H48V0H60.8V-48H108.8Z" },
+  brassMuteOpen: { box: [0.0, -121.6, 121.6, 0.0], adv: 122.0, d: "M60.8 0C94.4 0 121.6 -27.2 121.6 -60.8C121.6 -94.4 94.4 -121.6 60.8 -121.6C27.2 -121.6 0 -94.4 0 -60.8C0 -27.2 27.2 0 60.8 0ZM60.8 -108.8C87.2 -108.8 108.8 -87.2 108.8 -60.8C108.8 -34.4 87.2 -12.8 60.8 -12.8C34.4 -12.8 12.8 -34.4 12.8 -60.8C12.8 -87.2 34.4 -108.8 60.8 -108.8Z" },
+  keyboardPedalPed: { box: [0.0, -222.0, 407.6, 3.2], adv: 407.6, d: "M114.8 -222C90.8 -221.6 72.4 -219.2 49.6 -208C29.6 -198 0 -175.6 0 -143.6C0 -126 10.4 -104.4 34 -104.4C52.4 -104.4 66.8 -125.6 66.8 -150C66.8 -160.8 64.8 -162.8 62.4 -162.8C59.2 -162.8 58.8 -159.2 56.8 -152.4C55.2 -146.4 50.4 -133.2 38.4 -133.2C26.8 -133.2 23.6 -143.6 23.6 -152.4V-154C24.8 -191.6 64 -211.6 98 -211.6C101.2 -211.6 103.6 -211.2 103.6 -208.8C103.6 -205.6 100 -200.8 97.6 -196.8C96 -194.4 84.8 -176 78.8 -162.8C76 -156.4 76 -153.6 76 -151.6C76 -141.2 92.4 -123.2 98 -115.6C103.2 -108.4 114.4 -97.6 114.4 -84.4C114.4 -76.4 112 -71.2 106 -63.2C100.8 -56 100.4 -55.6 92.8 -52.8C75.2 -46.4 40.8 -24.4 40.8 -8C40.8 -1.2 47.6 3.2 54.4 3.2C66.4 3.2 77.6 -9.2 95.2 -30L100.8 -36.8C102.8 -39.2 104.4 -41.6 107.6 -41.6C123.6 -41.6 129.6 1.2 150.8 1.2C157.6 1.2 162.8 0 175.2 -11.6L185.6 -21.6C187.2 -23.2 188.8 -24.8 190.4 -24.8C191.2 -24.8 191.6 -24 193.2 -20.8C199.2 -8 209.2 2.4 224.8 2.4C237.2 2.4 248.4 -3.6 262.8 -18.4C269.6 -25.6 272.4 -29.6 274.4 -29.6C276 -29.6 276.8 -27.6 278.4 -24.8C286 -10 299.2 1.2 320 1.2C344 1.2 369.2 -22.8 369.2 -68.8C369.2 -104.8 355.2 -144 307.2 -169.2C285.2 -180.8 263.2 -190.4 220 -199.2C218 -199.6 215.2 -200 212.8 -200C208.8 -200 207.6 -197.6 207.6 -195.2C207.6 -192.4 210 -190.4 216.8 -188.8C255.6 -179.6 282 -166 297.2 -154C330.8 -128 339.6 -96.8 339.6 -61.6C339.6 -34 334.8 -10.8 320 -10.8C306.8 -10.8 298 -36.8 298 -63.6C298 -87.2 301.6 -104.8 314.4 -117.6C316.8 -120 317.2 -121.2 317.2 -122.8C317.2 -125.2 315.6 -127.2 312.8 -127.2C310.8 -127.2 308 -126.4 303.6 -124C284 -113.2 270.8 -93.6 270.8 -60V-52.8C270.8 -44.4 270 -41.6 262 -33.6C249.6 -21.2 243.6 -19.2 236.8 -19.2C231.2 -19.2 225.6 -22.8 219.6 -32.8C218.4 -34.8 216.8 -37.6 215.6 -41.2C215.2 -42.8 214.8 -44 214.8 -45.2C214.8 -46.4 215.6 -47.2 218.4 -49.2L222.4 -52C240.8 -65.2 260.4 -78.8 260.4 -101.6C260.4 -117.2 250 -126 234.4 -126C220.4 -126 208.4 -120.4 200.8 -111.6C189.6 -98.8 184.8 -83.2 184.8 -60.4C184.8 -54.8 185.2 -48.8 186.4 -42.4V-40.8C186.4 -39.6 186 -38.8 184 -37.2C177.6 -32.8 173.6 -30.8 168 -30.8C158.8 -30.8 151.6 -37.6 144.8 -44.4C138 -51.2 131.6 -54.8 125.2 -56.4C120.8 -57.6 118.4 -57.2 118.4 -58.8C118.4 -60 119.2 -61.2 121.2 -64C127.2 -72.4 133.2 -82.8 137.6 -92C140 -97.2 141.6 -101.6 141.6 -108C141.6 -120.8 133.2 -128.4 119.2 -144.8C107.6 -158.4 102.4 -166.4 102.4 -174.8C102.4 -180 106.8 -192 111.6 -200C118 -210.8 124 -212 128.4 -212C141.6 -212 151.2 -208 160.4 -197.2C166.4 -190.4 169.6 -181.2 169.6 -173.2C169.6 -164.4 164 -159.6 156.8 -159.6C150 -159.6 144.4 -161.6 139.2 -167.2C136.8 -169.6 135.2 -172.8 131.6 -172.8C129.2 -172.8 127.6 -170.8 127.6 -167.6C127.6 -158.4 141.6 -130.8 167.6 -130.8C186 -130.8 197.6 -145.6 197.6 -163.2C197.6 -178 193.2 -188 185.6 -196.4C168.4 -215.2 146.4 -222 117.2 -222ZM226.4 -112C232.8 -112 235.6 -106.4 235.6 -95.2C235.6 -82 228.8 -72.4 216.8 -62.8C214.8 -61.2 213.2 -60.4 212.4 -60.4C211.6 -60.4 210.8 -61.2 210.8 -63.2C210.4 -68 210 -72.8 210 -78.4C210 -96 214.4 -112 226.4 -112ZM390.4 -34.4C380.4 -34.4 373.2 -27.2 373.2 -17.2C373.2 -7.2 380.4 0 390.4 0C400.4 0 407.6 -7.2 407.6 -17.2C407.6 -27.2 400.4 -34.4 390.4 -34.4Z" },
+  keyboardPedalUp: { box: [0.0, -180.0, 180.0, 0.0], adv: 180.0, d: "M161.6 -110C154 -110 148 -106.8 143.2 -102C137.6 -96.4 135.2 -94.4 129.2 -94.4H127.2C120 -94.4 118 -94.8 115.6 -100.4C114.8 -102.4 114.4 -103.6 114.4 -104.8C114.4 -107.6 116.4 -110 120 -113.6L121.6 -115.2C125.2 -118.8 128.8 -119.2 136 -119.2C143.6 -119.2 148.8 -120.4 154.4 -126C157.6 -129.2 159.6 -134 159.6 -139.2C159.6 -144 158 -149.2 153.6 -153.6C149.6 -157.6 144 -159.6 139.2 -159.6C134 -159.6 129.2 -157.6 126 -154.4C120.4 -148.8 119.2 -143.6 119.2 -136C119.2 -128.8 118.8 -125.2 115.2 -121.6L113.6 -120C110 -116.4 107.6 -114.4 104.8 -114.4C103.6 -114.4 102.4 -114.8 100.4 -115.6C95.2 -117.6 94.4 -120 94.4 -127.2V-129.2C94.4 -135.2 96.4 -137.6 102 -143.2C106.8 -148 110 -154 110 -161.6C110 -173.6 100.8 -180 90 -180C79.2 -180 70 -173.6 70 -161.6C70 -154 73.2 -148 78 -143.2C83.6 -137.6 85.6 -135.2 85.6 -129.2V-127.2C85.6 -120 84.8 -117.6 79.6 -115.6C77.6 -114.8 76.4 -114.4 75.2 -114.4C72.4 -114.4 70 -116.4 66.4 -120L64.8 -121.6C61.2 -125.2 60.8 -128.8 60.8 -136C60.8 -143.6 59.6 -148.8 54 -154.4C50.8 -157.6 46 -159.6 40.8 -159.6C36 -159.6 30.4 -157.6 26.4 -153.6C22 -149.2 20.4 -144 20.4 -139.2C20.4 -134 22.4 -129.2 25.6 -126C31.2 -120.4 36.4 -119.2 44 -119.2C51.2 -119.2 54.8 -118.8 58.4 -115.2L60 -113.6C63.6 -110 65.6 -107.6 65.6 -104.8C65.6 -103.6 65.2 -102.4 64.4 -100.4C62 -94.8 60 -94.4 52.8 -94.4H50.8C44.8 -94.4 42.4 -96.4 36.8 -102C32 -106.8 26 -110 18.4 -110C6.4 -110 0 -100.8 0 -90C0 -79.2 6.4 -70 18.4 -70C26 -70 32 -73.2 36.8 -78C42.4 -83.6 44.8 -85.6 50.8 -85.6H52.8C60 -85.6 62 -85.2 64.4 -79.6C65.2 -77.6 65.6 -76.4 65.6 -75.2C65.6 -72.4 63.6 -70 60 -66.4L58.4 -64.8C54.8 -61.2 51.2 -60.8 44 -60.8C36.4 -60.8 31.2 -59.6 25.6 -54C22.4 -50.8 20.4 -46 20.4 -40.8C20.4 -36 22 -30.8 26.4 -26.4C30.4 -22.4 36 -20.4 40.8 -20.4C46 -20.4 50.8 -22.4 54 -25.6C59.6 -31.2 60.8 -36.4 60.8 -44C60.8 -51.2 61.2 -54.8 64.8 -58.4L66.4 -60C70 -63.6 72.4 -65.6 75.2 -65.6C76.4 -65.6 77.6 -65.2 79.6 -64.4C84.8 -62.4 85.6 -60 85.6 -52.8V-50.8C85.6 -44.8 83.6 -42.4 78 -36.8C73.2 -32 70 -26 70 -18.4C70 -6.4 79.2 0 90 0C100.8 0 110 -6.4 110 -18.4C110 -26 106.8 -32 102 -36.8C96.4 -42.4 94.4 -44.8 94.4 -50.8V-52.8C94.4 -60 95.2 -62.4 100.4 -64.4C102.4 -65.2 103.6 -65.6 104.8 -65.6C107.6 -65.6 110 -63.6 113.6 -60L115.2 -58.4C118.8 -54.8 119.2 -51.2 119.2 -44C119.2 -36.4 120.4 -31.2 126 -25.6C129.2 -22.4 134 -20.4 139.2 -20.4C144 -20.4 149.6 -22.4 153.6 -26.4C158 -30.8 159.6 -36 159.6 -40.8C159.6 -46 157.6 -50.8 154.4 -54C148.8 -59.6 143.6 -60.8 136 -60.8C128.8 -60.8 125.2 -61.2 121.6 -64.8L120 -66.4C116.4 -70 114.4 -72.4 114.4 -75.2C114.4 -76.4 114.8 -77.6 115.6 -79.6C118 -85.2 120 -85.6 127.2 -85.6H129.2C135.2 -85.6 137.6 -83.6 143.2 -78C148 -73.2 154 -70 161.6 -70C173.6 -70 180 -79.2 180 -90C180 -100.8 173.6 -110 161.6 -110ZM90 -75.2C85.6 -75.2 82 -76.4 79.2 -79.2C76.8 -81.6 75.2 -85.6 75.2 -90C75.2 -94.4 76.8 -98.4 79.2 -100.8C82 -103.6 85.6 -104.8 90 -104.8C94.4 -104.8 98 -103.6 100.8 -100.8C103.2 -98.4 104.8 -94.4 104.8 -90C104.8 -85.6 103.2 -81.6 100.8 -79.2C98 -76.4 94.4 -75.2 90 -75.2Z" },
+  ottavaAlta: { box: [0.0, -185.2, 354.0, 4.0], adv: 354.0, d: "M99.2 -185.2C58.4 -185.2 30 -165.2 30 -131.2C30 -119.6 33.2 -109.6 39.6 -102C41.6 -99.6 42.8 -97.6 42.8 -96C42.8 -94 40.8 -92.8 35.6 -90.4C10 -80 0 -62.4 0 -43.2C0 -16.8 19.2 4 62.4 4C101.2 4 135.2 -16.4 135.2 -52.8C135.2 -67.6 131.6 -78 122.4 -88C119.6 -91.2 117.6 -93.2 117.6 -95.2C117.6 -97.2 119.6 -98.8 124.4 -101.2C146 -112.4 154.4 -128.8 154.4 -143.6C154.4 -166.4 138.4 -185.2 99.2 -185.2ZM345.2 -174C345.6 -175.6 346 -176.8 346 -177.6C346 -179.6 344.8 -180.4 341.6 -180.4H332C328.4 -180.4 327.2 -178.8 326.4 -175.6C325.2 -170.8 324.8 -169.2 323.6 -169.2C322.8 -169.2 321.6 -171.2 320 -173.6C316.8 -178.8 312.4 -181.2 305.2 -181.2C280 -181.2 257.2 -149.2 257.2 -118.8C257.2 -95.6 270 -86.4 281.2 -86.4C290 -86.4 297.6 -91.6 303.2 -99.6C303.6 -100 305.6 -104 307.6 -104C308.8 -104 309.2 -101.6 310 -98C311.6 -91.2 316 -86.8 324.8 -86.8C340.4 -86.8 348.8 -107.6 352 -115.2C352 -117.2 354 -120 354 -122.4C354 -125.2 351.6 -126.4 349.6 -126.4C347.2 -126.4 346 -124.8 345.2 -122.8C341.2 -112.8 335.2 -98 328 -98C324.8 -98 323.6 -100 323.6 -103.2C323.6 -104.8 324 -107.2 324.8 -109.2ZM194.4 -180.4C179.6 -180.4 171.6 -165.2 166 -149.6C164.8 -146.4 164.4 -144.4 164.4 -142.8C164.4 -140 166.8 -138.8 168.8 -138.8C170.8 -138.8 172.4 -140 173.2 -142.4C176.4 -152.8 182.4 -167.6 189.2 -167.6C191.6 -167.6 192.8 -166 192.8 -163.6C192.8 -149.6 175.6 -130 175.6 -110.4C175.6 -94.8 188 -86.4 202.4 -86.4C227.6 -86.4 250 -116.8 250 -155.6C250 -168.4 244.4 -179.6 234.4 -179.6C226.8 -179.6 221.2 -172.8 221.2 -165.6C221.2 -159.6 225.6 -155.6 229.6 -152.8C234 -149.6 236.8 -146.4 236.8 -139.6C236.8 -121.6 220.8 -98 207.2 -98C199.2 -98 196 -103.2 196 -108.8C196 -124 211.2 -140.4 211.2 -159.6C211.2 -171.2 204.8 -180.4 194.4 -180.4ZM98.4 -173.2C117.6 -173.2 124 -160.4 124 -147.2C124 -134 118 -120 104.8 -110.8C103.2 -109.6 101.6 -109.2 100 -109.2C98 -109.2 96 -110 92.8 -112.4C74 -126.4 68 -133.6 68 -145.2C68 -162.8 80.4 -173.2 98.4 -173.2ZM307.2 -169.2C313.6 -169.2 316 -163.2 316 -156.8C316 -139.2 298.8 -98.4 285.6 -98.4C280 -98.4 276.8 -104 276.8 -113.6C276.8 -132.8 290 -169.2 307.2 -169.2ZM53.6 -80C55.2 -80.8 56.4 -81.6 57.6 -81.6C59.6 -81.6 62 -80.4 65.2 -77.6C90.8 -57.6 97.2 -52 97.2 -40C97.2 -19.6 82 -8 63.2 -8C38.8 -8 31.2 -24.4 31.2 -38.8C31.2 -51.2 36.8 -69.6 53.6 -80Z" }
+};
+
+const SP = 10;            // staff space in px
+const U = SP / 100;       // glyph units (100 per staff space) to px
+const TOP = 0;            // y of the top staff line
+const DX = 34;            // distance between notes
+const X0 = 46;            // x of the first note
+const HEAD = GLYPH.noteheadBlack.box[2] * U;
+const STEM = 3.5 * SP;
+
+// staff positions count half-spaces up from the bottom line: 0 = E4, 8 = F5
+const y = p => TOP + (8 - p) * SP / 2;
+
+const SMALL = { stacc: 'articStaccato', ten: 'articTenuto' };
+const BIG = { acc: 'articAccent', wedge: 'articStaccatissimoWedge' };
+const ABOVE = {
+  marc: 'articMarcatoAbove', stress: 'articStressAbove', unstress: 'articUnstressAbove',
+  ferm: 'fermataAbove', fermS: 'fermataShortAbove', fermL: 'fermataLongAbove',
+  down: 'stringsDownBow', up: 'stringsUpBow', snap: 'pluckedSnapPizzicatoAbove',
+  lhpizz: 'pluckedLeftHandPizzicato', stopped: 'brassMuteClosed', open: 'brassMuteOpen', harm: 'stringsHarmonic'
+};
+const DYN = { p: 'dynamicPiano', m: 'dynamicMezzo', f: 'dynamicForte', r: 'dynamicRinforzando', s: 'dynamicSforzando', z: 'dynamicZ', n: 'dynamicNiente' };
+const DYNBASE = -6;       // baseline of dynamics below the staff
+const HAIR = -4.9;        // center line of hairpins
+
+function glyph(name, x, yy, cls = 'st-ink', k = 1) {
+  return `<path class="${cls}" transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) scale(${(U * k).toFixed(3)})" d="${GLYPH[name].d}"/>`;
+}
+// a glyph centered on (cx, cy)
+function centered(name, cx, cy, cls) {
+  const [x0, y0, x1, y1] = GLYPH[name].box;
+  return glyph(name, cx - (x0 + x1) / 2 * U, cy - (y0 + y1) / 2 * U, cls);
+}
+const inStaff = p => p > -1 && p < 9;
+const pitches = n => n.ps || [n.p];
+const stemUp = n => n.stem ? n.stem === 'up' : (Math.max(...pitches(n)) + Math.min(...pitches(n))) / 2 < 4;
+const textWidth = (t, size = 10) => t.length * size * 0.6;
+
+// place a note's marks on the notehead side, smallest first, each in its own space;
+// signs that always go above the staff are stacked outside it
+function place(n) {
+  const up = stemUp(n), s = up ? -1 : 1;
+  const hi = Math.max(...pitches(n)), lo = Math.min(...pitches(n));
+  const base = up ? lo : hi;
+  const out = []; let cur = null;
+  for (const m of n.m || []) {
+    if (ABOVE[m]) continue;
+    let q;
+    if (SMALL[m]) {
+      q = cur === null ? base + (base % 2 ? 2 : 3) * s : cur + 2 * s;
+      if (!inStaff(q)) q = s > 0 ? Math.max(q, 9) : Math.min(q, -1);
+    } else {
+      q = cur === null ? base + 3 * s : cur + 2.4 * s;
+      if (s > 0 ? q < 10 : q > -2) q = s > 0 ? 10 : -2;
+    }
+    out.push({ m, q, s }); cur = q;
+  }
+  let top = Math.max(10, up ? hi + 9 : (cur !== null ? cur + 2.4 : hi + 3));
+  for (const m of n.m || []) if (ABOVE[m]) { out.push({ m, q: top, s: 1 }); top += 2.6; }
+  n.top = top;
+  return out;
+}
+
+function dynWidth(t) { return [...t].reduce((w, c) => w + GLYPH[DYN[c]].adv * U, 0); }
+function dynamic(t, cx, base) {
+  let x = cx - dynWidth(t) / 2, s = '';
+  for (const c of t) { s += glyph(DYN[c], x, base); x += GLYPH[DYN[c]].adv * U; }
+  return s;
+}
+
+function figure(spec) {
+  const notes = spec.notes;
+  let acc = 0;
+  notes.forEach((n, i) => { acc += n.gap || 0; n.x = X0 + i * DX + acc; });
+  const width = X0 + notes.length * DX + acc + (spec.tail || 0) + 8;
+  let hiP = 12, loP = -4;
+  const use = p => { hiP = Math.max(hiP, p); loP = Math.min(loP, p); };
+  let s = '';
+  // staff, clef, barlines
+  for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="4" x2="${width - 4}" y1="${y(l * 2)}" y2="${y(l * 2)}"/>`;
+  s += glyph('gClef', 10, y(2));
+  s += `<line class="st-line" x1="${width - 4}" x2="${width - 4}" y1="${y(8)}" y2="${y(0)}"/>`;
+  for (const b of spec.bars || []) {
+    const bx = (notes[b].x + HEAD + notes[b + 1].x) / 2;
+    s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${y(8)}" y2="${y(0)}"/>`;
+  }
+  const marks = [];
+  notes.forEach(n => {
+    const up = stemUp(n), ps = pitches(n), hi = Math.max(...ps), lo = Math.min(...ps);
+    for (const p of ps) s += glyph(n.h ? 'noteheadHalf' : 'noteheadBlack', n.x, y(p));
+    let sx, y1, y2;
+    if (up) { sx = n.x + HEAD - 0.6; y1 = y(lo) - 1; y2 = y(hi) - STEM; use(hi + 7); }
+    else { sx = n.x + 0.6; y1 = y(hi) + 1; y2 = y(lo) + STEM; use(lo - 7); }
+    s += `<line class="st-stem" x1="${sx}" x2="${sx}" y1="${y1}" y2="${y2}"/>`;
+    n.sx = sx; n.stemEnd = y2;
+    if (n.trem) {
+      const cy = up ? y(hi) - STEM * 0.6 : y(lo) + STEM * 0.6;
+      for (let k = 0; k < n.trem; k++) {
+        const c = cy + (k - (n.trem - 1) / 2) * 5;
+        s += `<path class="st-ink" d="M${sx - 4.5} ${c + 2.2} L${sx + 4.5} ${c - 1.8} L${sx + 4.5} ${c - 4} L${sx - 4.5} ${c} Z"/>`;
+      }
+    }
+    n.placed = place(n);
+    for (const pm of n.placed) {
+      const name = ABOVE[pm.m] || (SMALL[pm.m] || BIG[pm.m]) + (pm.s > 0 ? 'Above' : 'Below');
+      marks.push(centered(name, n.x + HEAD / 2, y(pm.q), 'st-mark'));
+      use(pm.q + 1.5 * pm.s);
+    }
+  });
+  s += marks.join('');
+  // slurs
+  for (const [a, b] of spec.slurs || []) {
+    const na = notes[a], nb = notes[b];
+    const up = !stemUp(na);
+    const edge = n => {
+      const qs = n.placed.filter(pm => !ABOVE[pm.m]).map(pm => up ? pm.q + 1.2 : pm.q - 1.2);
+      return up ? Math.max(Math.max(...pitches(n)) + 1, ...qs) : Math.min(Math.min(...pitches(n)) - 1, ...qs);
+    };
+    const span = notes.slice(a, b + 1).map(edge);
+    const ext = up ? Math.max(...span) + 2.6 : Math.min(...span) - 2.6;
+    use(ext);
+    const x1 = na.x + HEAD / 2, x2 = nb.x + HEAD / 2;
+    const y1 = y(up ? edge(na) + 0.6 : edge(na) - 0.6), y2 = y(up ? edge(nb) + 0.6 : edge(nb) - 0.6);
+    const yc = y(ext), t = up ? 2.2 : -2.2, dx = (x2 - x1) / 4;
+    s += `<path class="st-ink" d="M${x1} ${y1} C${x1 + dx} ${yc} ${x2 - dx} ${yc} ${x2} ${y2} C${x2 - dx} ${yc + t} ${x1 + dx} ${yc + t} ${x1} ${y1} Z"/>`;
+  }
+  // an open tie (laissez vibrer) on the notehead side
+  for (const i of spec.lv || []) {
+    const n = notes[i], p = pitches(n)[0], below = stemUp(n);
+    const x1 = n.x + HEAD * 0.7, x2 = n.x + HEAD + 18, yy = y(p) + (below ? 5 : -5), d = below ? 5 : -5;
+    s += `<path class="st-ink" d="M${x1} ${yy} C${x1 + 6} ${yy + d} ${x2 - 6} ${yy + d} ${x2} ${yy} C${x2 - 6} ${yy + d - (below ? 1.6 : -1.6)} ${x1 + 6} ${yy + d - (below ? 1.6 : -1.6)} ${x1} ${yy} Z"/>`;
+  }
+  // two-note tremolo beams, between the stems
+  for (const [a, b, count] of spec.beamTrem || []) {
+    const na = notes[a], nb = notes[b];
+    for (let k = 0; k < count; k++) {
+      const off = (stemUp(na) ? 1 : -1) * (6 + k * 6.5);
+      const ya = na.stemEnd + off, yb = nb.stemEnd + off;
+      const xa = na.sx + 5, xb = nb.sx - 5;
+      s += `<path class="st-ink" d="M${xa} ${ya} L${xb} ${yb} L${xb} ${yb - 4} L${xa} ${ya - 4} Z"/>`;
+    }
+  }
+  // trills: the sign flush with the notehead's left edge, then a wavy line for the length of the note
+  for (const tr of spec.trill || []) {
+    const n = notes[tr.at];
+    const q = Math.max(10.5, n.top);
+    const base = y(q) + 0.76 * SP;
+    s += glyph('ornamentTrill', n.x, base, 'st-mark');
+    const x0 = n.x + GLYPH.ornamentTrill.adv * U + 2;
+    const xEnd = tr.to === 'end' ? width - 10 : notes[tr.to].x - 4;
+    const tile = GLYPH.wiggleTrill.adv * U;
+    for (let x = x0; x + tile <= xEnd; x += tile) s += glyph('wiggleTrill', x, base, 'st-mark');
+    use(q + 2);
+  }
+  // arpeggio lines before chords
+  for (const a of spec.arp || []) {
+    const n = notes[a.at], ps = pitches(n);
+    const yb = y(Math.min(...ps) - 1), yt = y(Math.max(...ps) + 1.2), xx = n.x - 6;
+    const tile = GLYPH.wiggleArpeggiatoUp.adv * U;
+    for (let yy = yb; yy - tile >= yt - 0.5; yy -= tile)
+      s += `<path class="st-mark" transform="translate(${xx.toFixed(1)} ${yy.toFixed(1)}) rotate(-90) scale(${U})" d="${GLYPH.wiggleArpeggiatoUp.d}"/>`;
+    if (a.down) s += `<path class="st-mark" d="M${xx - 6} ${yb + 2} L${xx} ${yb + 9} L${xx + 6} ${yb + 2} Z"/><line class="st-thin" x1="${xx}" x2="${xx}" y1="${yb - 2}" y2="${yb + 4}"/>`;
+  }
+  // glissando lines with the word along them
+  for (const [a, b] of spec.gliss || []) {
+    const na = notes[a], nb = notes[b];
+    const x1 = na.x + HEAD + 2, y1 = y(pitches(na)[0]), x2 = nb.x - 2, y2 = y(pitches(nb)[0]);
+    s += `<line class="st-thin" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    s += `<text class="st-text it" font-size="9" transform="translate(${(x1 + x2) / 2} ${(y1 + y2) / 2 - 3}) rotate(${ang.toFixed(1)})" text-anchor="middle">gliss.</text>`;
+  }
+  // octave sign: 8va, then dashes to the last note, ending with a hook
+  for (const [a, b] of spec.ottava || []) {
+    const na = notes[a], nb = notes[b];
+    const base = y(12.5);
+    s += glyph('ottavaAlta', na.x - 4, base, 'st-mark', 0.8);
+    const x1 = na.x - 4 + GLYPH.ottavaAlta.adv * U * 0.8 + 3, x2 = nb.x + HEAD + 3, ly = base - 1.3 * SP;
+    s += `<line class="st-dash" x1="${x1}" x2="${x2}" y1="${ly}" y2="${ly}"/><line class="st-thin" x1="${x2}" x2="${x2}" y1="${ly}" y2="${ly + 6}"/>`;
+    use(16);
+  }
+  // breath marks and pauses between notes
+  for (const i of spec.comma || []) { s += glyph('breathMarkComma', notes[i].x - 12, y(9.2), 'st-mark'); }
+  for (const i of spec.caesura || []) { s += glyph('caesura', notes[i].x - 19, y(6), 'st-mark'); }
+  if (spec.barFerm) s += centered('fermataAbove', width - 4, y(10.6), 'st-mark');
+  // dynamics below the staff
+  const dynAt = {};
+  for (const d of spec.dyn || []) {
+    const n = notes[d.at], cx = n.x + HEAD / 2;
+    s += dynamic(d.t, cx, y(DYNBASE));
+    let right = cx + dynWidth(d.t) / 2;
+    if (d.after) { s += `<text class="st-text it" x="${right + 4}" y="${y(DYNBASE)}">${d.after}</text>`; right += 4 + textWidth(d.after); }
+    if (d.dashTo !== undefined) { const x2 = notes[d.dashTo].x - 6; s += `<line class="st-dash" x1="${right + 4}" x2="${x2}" y1="${y(DYNBASE) - 3}" y2="${y(DYNBASE) - 3}"/>`; }
+    dynAt[d.at] = { left: cx - dynWidth(d.t) / 2, right };
+    use(DYNBASE - 1.5);
+  }
+  for (const h of spec.hair || []) {
+    const na = notes[h.from], nb = notes[h.to];
+    let x1 = dynAt[h.from] ? dynAt[h.from].right + 3 : na.x, x2 = dynAt[h.to] ? dynAt[h.to].left - 3 : nb.x + HEAD;
+    if (h.end === 'next') x2 = nb.x - 4;
+    const cy = y(HAIR), w = SP * 0.55;
+    let r = 0;
+    if (h.niente) { r = 2.4; }
+    if (h.type === '<') {
+      const xs = x1 + (h.niente ? 2 * r : 0);
+      s += `<path class="st-thin" d="M${x2} ${cy - w} L${xs} ${cy} L${x2} ${cy + w}"/>`;
+      if (h.niente) s += `<circle class="st-thin" cx="${xs - r}" cy="${cy}" r="${r}"/>`;
+    } else {
+      const xe = x2 - (h.niente ? 2 * r : 0);
+      s += `<path class="st-thin" d="M${x1} ${cy - w} L${xe} ${cy} L${x1} ${cy + w}"/>`;
+      if (h.niente) s += `<circle class="st-thin" cx="${xe + r}" cy="${cy}" r="${r}"/>`;
+    }
+  }
+  // piano pedal: Ped. at the first note, the release sign at the last
+  for (const [a, b] of spec.ped || []) {
+    s += glyph('keyboardPedalPed', notes[a].x - 2, y(-7.5), 'st-mark', 0.75);
+    s += centered('keyboardPedalUp', notes[b].x + HEAD / 2, y(-7.5) - 0.7 * SP, 'st-mark');
+    use(-9);
+  }
+  // text: technique texts above, expression marks below; a dashed line for duration, an arrow for a change
+  for (const t of spec.text || []) {
+    const n = notes[t.at], cls = 'st-text' + (t.it ? ' it' : '') + (t.bold ? ' bold' : '');
+    const nx = n.x + (t.dx || 0);
+    s += `<text class="${cls}" x="${nx}" y="${y(t.p)}">${t.t}</text>`;
+    const tx = nx + textWidth(t.t, t.bold ? 12 : 10) + 4, ly = y(t.p) - 3.5;
+    if (t.dash !== undefined) {
+      const x2 = notes[t.dash].x + HEAD + 2;
+      s += `<line class="st-dash" x1="${tx}" x2="${x2}" y1="${ly}" y2="${ly}"/><line class="st-thin" x1="${x2}" x2="${x2}" y1="${ly}" y2="${ly + 5}"/>`;
+    }
+    if (t.arrow !== undefined) {
+      const x2 = notes[t.arrow].x - 6;
+      s += `<line class="st-thin" x1="${tx}" x2="${x2 - 4}" y1="${ly}" y2="${ly}"/><path class="st-mark" d="M${x2 - 6} ${ly - 3} L${x2} ${ly} L${x2 - 6} ${ly + 3} Z"/>`;
+    }
+    use(t.p + 2); use(t.p - 1);
+  }
+  const top = y(hiP) - 4, bottom = y(loP) + 4;
+  return { s, width: width + 16, top, height: bottom - top };
+}
+
+const FIGS = {
+  placement: { notes: [
+    { p: 1, m: ['stacc'] }, { p: 2, m: ['ten'] }, { p: 3, m: ['acc'] },
+    { p: 5, m: ['stacc'] }, { p: 6, m: ['ten'] }, { p: 7, m: ['acc'] }
+  ] },
+  staccato: { notes: [{ p: 1, m: ['stacc'] }, { p: 3, m: ['stacc'] }, { p: 5, m: ['stacc'] }, { p: 6, m: ['stacc'] }] },
+  wedge: { notes: [{ p: 2, m: ['wedge'] }, { p: 1, m: ['wedge'] }, { p: 3, m: ['wedge'] }, { p: 2, m: ['wedge'] }],
+    text: [{ t: 'martellato', at: 0, p: 11.5 }] },
+  tenuto: { notes: [
+    { p: 5, m: ['ten'] }, { p: 6, m: ['ten'] }, { p: 7, m: ['ten'] }, { p: 6, m: ['ten'] },
+    { p: 5, m: ['stacc', 'ten'], gap: 8 }, { p: 5, m: ['stacc', 'ten'] }
+  ], slurs: [[0, 3]], extra: 8 },
+  accent: { notes: [{ p: 5, m: ['acc'] }, { p: 5, m: ['acc'] }, { p: 6, m: ['acc'] }, { p: 7, m: ['acc'] }] },
+  strong: { notes: [{ p: 1, m: ['marc'] }, { p: 3, m: ['marc'] }, { p: 5, m: ['marc'] }, { p: 7, m: ['marc'] }] },
+  stress: { notes: [
+    { p: 4, m: ['stress'] }, { p: 5, m: ['unstress'] }, { p: 6, m: ['unstress'] },
+    { p: 4, m: ['stress'] }, { p: 5, m: ['unstress'] }, { p: 6, m: ['unstress'] }
+  ] },
+  slurs: { notes: [
+    { p: 5, m: ['stacc'] }, { p: 6, m: ['stacc'] }, { p: 7, m: ['stacc'] }, { p: 6, m: ['stacc'] },
+    { p: 5, m: ['ten'], gap: 10 }, { p: 5, m: ['ten'] }
+  ], slurs: [[0, 3], [4, 5]], extra: 10 },
+  several: { notes: [{ p: 5, m: ['stacc', 'ten'] }, { p: 5, m: ['stacc', 'acc'] }, { p: 5, m: ['ten', 'acc'] }] },
+  repeating: { notes: [
+    { p: 1, m: ['stacc'] }, { p: 2, m: ['stacc'] }, { p: 3, m: ['stacc'] }, { p: 2, m: ['stacc'] },
+    { p: 1 }, { p: 2 }, { p: 3 }, { p: 2 }
+  ], text: [{ t: 'stacc. sempre', at: 0, p: 11.5, it: true }] },
+
+  levels: { notes: [{ p: 1 }, { p: 2, gap: 6 }, { p: 3, gap: 6 }, { p: 2, gap: 6 }, { p: 1, gap: 6 }, { p: 3, gap: 6 }],
+    dyn: [{ at: 0, t: 'pp' }, { at: 1, t: 'p' }, { at: 2, t: 'mp' }, { at: 3, t: 'mf' }, { at: 4, t: 'f' }, { at: 5, t: 'ff' }] },
+  hairpins: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 3, gap: 4 }, { p: 2 }, { p: 1, gap: 4 }], extra: 8,
+    dyn: [{ at: 0, t: 'p' }, { at: 3, t: 'f' }, { at: 5, t: 'p' }],
+    hair: [{ from: 0, to: 3, type: '<' }, { from: 3, to: 5, type: '>' }] },
+  words: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 2 }, { p: 3 }, { p: 3, gap: 30 }, { p: 3 }], extra: 30,
+    dyn: [{ at: 0, t: 'p', after: 'cresc. poco a poco', dashTo: 5 }, { at: 5, t: 'f' }] },
+  subito: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 3, gap: 6 }, { p: 2 }], extra: 30,
+    dyn: [{ at: 0, t: 'p' }, { at: 3, t: 'p', after: 'sub.' }], tail: 10,
+    hair: [{ from: 0, to: 3, type: '<', end: 'next' }] },
+  niente: { notes: [{ p: 2, h: true }, { p: 2, h: true, gap: 30 }, { p: 2, h: true, gap: 30 }], extra: 70,
+    dyn: [{ at: 1, t: 'mp' }],
+    hair: [{ from: 0, to: 1, type: '<', niente: true }, { from: 1, to: 2, type: '>', niente: true }] },
+
+  techtext: { notes: [{ p: 2 }, { p: 3 }, { p: 1 }, { p: 2 }, { p: 1, gap: 8 }, { p: 3 }, { p: 2, gap: 8 }, { p: 1 }], bars: [3], extra: 16,
+    text: [{ t: 'sul pont.', at: 0, p: 12, dash: 3 }, { t: 'pizz.', at: 4, p: 12 }, { t: 'arco', at: 6, p: 12 }] },
+  transition: { notes: [{ p: 2, h: true }, { p: 2, h: true, gap: 60 }, { p: 2, h: true, gap: 70 }], extra: 130,
+    text: [{ t: 'senza vib.', at: 0, p: 12, arrow: 2 }, { t: 'molto vib.', at: 2, p: 12 }], tail: 40 },
+  strings: { notes: [{ p: 3, m: ['down'] }, { p: 2, m: ['up'] }, { p: 1, m: ['snap'] }, { p: 2, m: ['lhpizz'] }, { p: 7, h: true, m: ['harm'] }] },
+  flz: { notes: [{ p: 3, h: true, trem: 3, gap: 0 }, { p: 3, gap: 30 }, { p: 2 }], extra: 30,
+    text: [{ t: 'flz.', at: 0, p: 12 }, { t: 'ord.', at: 1, p: 12 }] },
+  horn: { notes: [{ p: 3, m: ['stopped'] }, { p: 2, m: ['stopped'] }, { p: 3, m: ['stopped'] }, { p: 2, m: ['open'] }] },
+  perc: { notes: [{ p: 1, h: true }, { p: 3, m: ['stacc'], gap: 40 }, { p: 3, m: ['stacc'] }], extra: 40,
+    lv: [0], text: [{ t: 'l.v.', at: 0, p: -2, dx: 34 }, { t: 'secco', at: 1, p: 12 }] },
+  pedal: { notes: [{ p: 1 }, { p: 3 }, { p: 2 }, { p: 1 }], ped: [[0, 3]] },
+  harp: { notes: [{ p: 2 }, { p: 3 }, { p: 2, gap: 54 }, { p: 1, m: ['harm'] }, { p: 2, m: ['harm'] }], extra: 54,
+    text: [{ t: 'près de la table', at: 0, p: 12 }, { t: 'ord.', at: 2, p: 12 }] },
+
+  pauses: { notes: [{ p: 2, m: ['ferm'] }, { p: 3 }, { p: 2, gap: 12 }, { p: 1 }, { p: 2, gap: 18 }], extra: 30, barFerm: true,
+    comma: [2], caesura: [4] },
+  pausetypes: { notes: [{ p: 3, m: ['ferm'] }, { p: 3, m: ['fermS'], gap: 10 }, { p: 3, m: ['fermL'], gap: 20 }], extra: 30 },
+  trills: { notes: [{ p: 3, h: true }, { p: 2, gap: 46 }, { p: 1, h: true }, { p: 2, gap: 46 }], extra: 92,
+    trill: [{ at: 0, to: 1 }, { at: 2, to: 3 }] },
+  arpeggio: { notes: [{ ps: [1, 3, 5], h: true, gap: 6 }, { ps: [1, 3, 5], h: true, gap: 20 }], extra: 40,
+    arp: [{ at: 0 }, { at: 1, down: true }] },
+  gliss: { notes: [{ p: 1, h: true }, { p: 7, h: true, gap: 30 }, { p: 8, h: true, gap: 14 }, { p: 2, h: true, gap: 44 }], extra: 88,
+    gliss: [[0, 1], [2, 3]] },
+  ottava: { notes: [{ p: 5 }, { p: 6 }, { p: 7 }, { p: 8 }], ottava: [[0, 3]] },
+  tremolo: { notes: [{ p: 2, h: true, trem: 3 }, { p: 3, trem: 3 }, { p: 5, h: true, gap: 10 }, { p: 7, h: true, gap: 16 }], extra: 26,
+    beamTrem: [[2, 3, 3]] },
+  tempo: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 2 }, { p: 1, gap: 30 }, { p: 2 }, { p: 1 }, { p: 0 }], extra: 30, bars: [3],
+    dyn: [{ at: 0, t: 'p', after: 'dolce' }], text: [{ t: 'Allegro', at: 0, p: 13, bold: true }, { t: 'rit.', at: 4, p: 13, bold: true }] }
+};
+
+function init() {
+  document.querySelectorAll('svg[data-fig]').forEach(svg => {
+    const f = figure(FIGS[svg.dataset.fig]);
+    svg.setAttribute('viewBox', `0 ${f.top.toFixed(1)} ${f.width} ${f.height.toFixed(1)}`);
+    svg.setAttribute('width', Math.round(f.width * 1.5));
+    svg.setAttribute('height', Math.round(f.height * 1.5));
+    svg.innerHTML = f.s;
+  });
+}
+init();
+</script>
+
+</body>
+</html>
