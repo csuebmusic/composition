@@ -407,23 +407,23 @@
 
 <article class="mark" id="tempo-marks">
   <h3>tempo marks</h3>
-  <p>Give each tempo as a metronome mark, a note value and a number (♩ = 132), with a word or two in English for the feel of the music: <i>Restless</i>, <i>Floating</i>, <i>With urgency</i>. The number tells the player the speed, and the word tells them the character, which a number can't. Italian tempo words aren't required. Gould accepts tempos in the composer's own language, as long as one piece doesn't mix the two.</p>
-  <p>Use the beat for the note value: in 6/8, a dotted quarter. Tempo marks are bold roman type, larger than the other text, above the top staff and above every other instruction. A new tempo starts with a capital, and the metronome mark follows the word.</p>
+  <p>Give each tempo as a metronome mark, a note value and a number, followed by a word or two in English for the feel of the music: ♩ = 132 <i>Restless</i>, ♩ = 60 <i>Floating</i>, ♩. = 88 <i>With urgency</i>. The number tells the player the speed, and the word tells them the character, which a number can't. Italian tempo words aren't required. Gould accepts tempos in the composer's own language, as long as one piece doesn't mix the two.</p>
+  <p>Use the beat for the note value: in 6/8, a dotted quarter. Tempo marks are bold roman type, larger than the other text, above the top staff and above every other instruction. The metronome mark comes first and the descriptor after it, starting with a capital.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="tempo" role="img" aria-label="Restless, quarter note equals 132, in bold above the first note."></svg></div>
-    <figcaption>A tempo word for the feel, with the metronome mark for the speed.</figcaption>
+    <div class="staffwrap"><svg data-fig="tempo" role="img" aria-label="Quarter note equals 132, Restless, in bold above the first note."></svg></div>
+    <figcaption>The metronome mark for the speed, then a word for the feel.</figcaption>
   </figure>
   <p class="src">Gould, pp. 182–183, 492.</p>
 </article>
 
 <article class="mark" id="tempo-changes">
   <h3>changes of tempo</h3>
-  <p>For a gradual change, write <i>rit.</i> or <i>accel.</i> in lowercase, in the same bold roman as a tempo mark, followed by a dashed line to the point where the change ends. Give the new tempo there as a metronome mark, with a word if the character changes too. The player then knows how long the change lasts and what speed it arrives at.</p>
+  <p>For a gradual change, write <i>rit.</i> or <i>accel.</i> in lowercase, in the same bold roman as a tempo mark, followed by a dashed line to the point where the change ends. Give the new tempo there as a metronome mark, followed by a word if the character changes too. The player then knows how long the change lasts and what speed it arrives at.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="tempochange" role="img" aria-label="rit. with a dashed line across the end of the first bar, arriving at Calmer, quarter note equals 96, at the start of the second bar."></svg></div>
+    <div class="staffwrap"><svg data-fig="tempochange" role="img" aria-label="rit. with a dashed line across the end of the first bar, arriving at quarter note equals 96, Calmer, at the start of the second bar."></svg></div>
     <figcaption>A <i>rit.</i> with a dashed line to its target tempo.</figcaption>
   </figure>
-  <p>For a return to an earlier speed, write its metronome mark again, with its word if that helps, in place of <i>a tempo</i> or <i>Tempo I</i>. The player then has the number in front of them and doesn't have to look back for it.</p>
+  <p>For a return to an earlier speed, write its metronome mark again, followed by its word if that helps, in place of <i>a tempo</i> or <i>Tempo I</i>. The player then has the number in front of them and doesn't have to look back for it.</p>
   <p>A change that applies to one line only, such as a soloist's <i>rit.</i> in an ensemble piece, isn't a tempo change for everyone, so it goes in small italic like an <a href="#expression">expression mark</a>.</p>
   <p class="src">Gould, pp. 182–183.</p>
 </article>
@@ -995,12 +995,13 @@ function figure(spec) {
     }
     use(t.p + 2); use(t.p - 1);
   }
+  // metronome mark first, then the descriptor
   for (const mm of spec.metro || []) {
     const n = notes[mm.at], base = y(13);
-    s += `<text class="st-text bold" x="${n.x}" y="${base}">${mm.tempo}</text>`;
-    const gx = mm.tempo ? n.x + textWidth(mm.tempo, 12) + 8 : n.x;
-    s += glyph('metNoteQuarterUp', gx, base, 'st-ink', 0.75);
-    s += `<text class="st-text" style="fill: var(--ink)" x="${gx + 13}" y="${base}">= ${mm.bpm}</text>`;
+    s += glyph('metNoteQuarterUp', n.x, base, 'st-ink', 0.75);
+    const num = `= ${mm.bpm}`;
+    s += `<text class="st-text" style="fill: var(--ink)" x="${n.x + 13}" y="${base}">${num}</text>`;
+    if (mm.tempo) s += `<text class="st-text bold" x="${n.x + 13 + textWidth(num) + 8}" y="${base}">${mm.tempo}</text>`;
     use(16);
   }
   const top = y(hiP) - 4, bottom = y(loP) + 4;
