@@ -8,7 +8,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/style.css?v=7">
   <style>
-    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+    body { max-width: none; padding-left: 1.5rem; padding-right: 2rem; }
+    .title-block, .handout-footer { max-width: calc(13rem + 2.5rem + 62rem); }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 62rem); gap: 2.5rem; align-items: start; }
     nav.index { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.8rem; line-height: 1.45; padding: 0.2rem 0.8rem 1rem 0; border-right: 1px solid var(--rule-soft); }
     nav.index .index-title { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 0.6rem; }
     nav.index a { text-decoration: none; color: var(--ink-soft); display: block; padding: 0.12rem 0 0.12rem 0.6rem; border-left: 2px solid transparent; }
@@ -154,11 +156,11 @@
   <h4>by instrument</h4>
   <dl class="fam">
     <dt>strings</dt>
-    <dd>Each dotted note takes its own bow stroke, on the string. Under a slur, the dots tell the player to stop the bow between notes within one stroke (slurred staccato). At a fast tempo the bow bounces off the string by itself: Sevsay calls this sautillé and says the dots are enough. At a slower tempo, write <i>spiccato</i> or <i>off the string</i> with the dots if you want the bow to leave the string. Gould recommends writing <i>off the string</i> and leaving the choice of stroke to the player, because string schools define spiccato and saltato differently.</dd>
+    <dd>Each dotted note takes its own bow stroke, on the string. Under a slur, the dots tell the player to stop the bow between notes within one stroke (slurred staccato; see <a href="#slurs">slurs</a>). At a fast tempo the bow bounces off the string by itself: Sevsay calls this sautillé and says the dots are enough. At a slower tempo, write <i>spiccato</i> or <i>off the string</i> with the dots if you want the bow to leave the string. Gould recommends writing <i>off the string</i> and leaving the choice of stroke to the player, because string schools define spiccato and saltato differently.</dd>
     <dt>woodwinds and brass</dt>
     <dd>Each note is tongued. The player chooses single, double, or triple tonguing to suit the tempo, so you don't need to ask for one. Sevsay notes that a fast enough passage is played detached without dots, but in a slow or moderate tempo the dots have to be written.</dd>
     <dt>percussion</dt>
-    <dd>A dry instrument such as a xylophone or wood block is short already. Write note values that are easy to read, and use a dot only where the player can make a note shorter. On a ringing instrument, add <i>secco</i> or <i>étouffez</i> (damp) to the dotted notes. Without the word, a player could take the dot as a matter of interpretation and not damp.</dd>
+    <dd>A dry instrument such as a xylophone or wood block is short already. Write note values that are easy to read, and use a dot only where the player can make a note shorter. On a ringing instrument, add <i>secco</i> or <i>étouffez</i> (damp) to the dotted notes (see <a href="#percussion-techniques">percussion</a>). Without the word, a player could take the dot as a matter of interpretation and not damp.</dd>
     <dt>harp</dt>
     <dd>For a ringing passage, <i>secco</i> describes the sound better than staccato does. The harpist will damp to shape the phrase, though not necessarily after every note.</dd>
     <dt>voices</dt>
@@ -169,7 +171,11 @@
 
 <article class="mark" id="tenuto">
   <h3>tenuto</h3>
-  <p>The tenuto line asks for the note's full length, a slight separation from the notes around it, or a slight stress, depending on the context.</p>
+  <p>The tenuto line asks for the note's full length, a slight separation from the notes around it, or a slight stress, depending on the context. On its own, each tenuto note takes its own attack and is held for its full value. Under a slur, the notes share one bow or one breath and are only slightly separated (see <a href="#slurs">slurs</a>). With a staccato dot, the tenuto lengthens the staccato (see <a href="#combined">combined marks</a>).</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="tenutoSep" role="img" aria-label="Four notes, each with a tenuto and no slur."></svg></div>
+    <figcaption>Tenutos without a slur: each note separately, held its full length.</figcaption>
+  </figure>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="tenuto" role="img" aria-label="Four notes with tenutos under one slur."></svg></div>
     <figcaption>Tenutos under a slur (louré, for strings).</figcaption>
@@ -179,18 +185,22 @@
   <h4>by instrument</h4>
   <dl class="fam">
     <dt>strings</dt>
-    <dd>Tenutos under a slur ask for louré, also called portato: several notes in one bow, each with a slight lean of the bow at its start. Sevsay gives two to six notes per bow as the usual limit, with more possible at softer dynamics and faster tempos.</dd>
+    <dd>Separate tenutos ask for full-length strokes with the bow kept on the string; Sevsay calls this alla corda, each note played exactly to its full value up to the start of the next. Tenutos under a slur ask for louré, also called portato: several notes in one bow, each with a slight lean of the bow at its start. Sevsay gives two to six notes per bow as the usual limit, with more possible at softer dynamics and faster tempos.</dd>
     <dt>woodwinds</dt>
     <dd>A slur over a repeated pitch needs tenutos or dots under it, because each repeated note has to be tongued. A bare slur over a repeated pitch is a notational error in a woodwind part.</dd>
     <dt>voices</dt>
     <dd>Tenutos under a syllabic slur ask for non-legato singing on one syllable.</dd>
   </dl>
-  <p class="src">Gould, pp. 115–116, 119, 121, 245, 403, 435. Sevsay, p. 13.</p>
+  <p class="src">Gould, pp. 115–116, 119, 121, 245, 403, 435. Sevsay, pp. 13–14, 16.</p>
 </article>
 
 <article class="mark" id="accent">
   <h3>accent</h3>
-  <p>The standard accent: a stressed attack. The words <i>sforzando</i> (<i>sf</i>, <i>sfz</i>) ask for a sudden accent. <i>Rinforzando</i> (<i>rf</i>, <i>rfz</i>) means the same, and some composers use it for a part or passage that should stand out. Both change with the dynamic level: at fortissimo, sfz becomes sffz.</p>
+  <p>The standard accent: a stressed attack. An accent works inside the dynamic around it. In a <i>p</i> passage it's a stress at <i>p</i>, not a jump to <i>f</i>, and the level after the accented note stays where it was. For a sudden accent written in letters (<i>sf</i>, <i>sfz</i>, <i>rf</i>), see <a href="#sforzando">sforzando</a>; for an accent with a staccato dot or a tenuto, see <a href="#combined">combined marks</a>.</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="accentdyn" role="img" aria-label="A bar marked p with accents on the first and third notes, then a bar marked f with accents on the second and fourth."></svg></div>
+    <figcaption>Accents inside <i>p</i>, then inside <i>f</i>: each is a stress at the level around it.</figcaption>
+  </figure>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="accent" role="img" aria-label="Four down-stem notes with accents above the staff."></svg></div>
   </figure>
@@ -208,13 +218,13 @@
 
 <article class="mark" id="strong-accent">
   <h3>strong accent</h3>
-  <p>A heavier accent than the standard one, often called marcato.</p>
+  <p>A heavier accent than the standard one, often called marcato. Like the <a href="#accent">accent</a>, it works inside the dynamic around it. With a staccato dot, see <a href="#combined">combined marks</a>.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="strong" role="img" aria-label="Two up-stem and two down-stem notes, all with the strong accent above the staff."></svg></div>
     <figcaption>The strong accent goes above the staff for up-stem and down-stem notes alike.</figcaption>
   </figure>
   <h4>engraving</h4>
-  <p>The strong accent is thicker on one side than the other. The up-bow sign, made of two thin strokes, isn't a substitute. Put the strong accent above the staff whatever the stem direction: it takes up room, and upside down it can look like an up-bow sign in a string part. On the staff, its top should cross a staff line, leaving the white space at the peak visible.</p>
+  <p>The strong accent is thicker on one side than the other. The up-bow sign, made of two thin strokes, isn't a substitute. Put the strong accent above the staff whatever the stem direction: it takes up room, and upside down it can look like an up-bow sign in a string part (see <a href="#strings-techniques">strings</a>). On the staff, its top should cross a staff line, leaving the white space at the peak visible.</p>
   <p class="src">Gould, pp. 115–117, 120.</p>
 </article>
 
@@ -228,9 +238,9 @@
   <table>
     <thead><tr><th>marks</th><th>what they ask for</th></tr></thead>
     <tbody>
-      <tr><td>tenuto and dot</td><td>A staccato held longer: still detached, with more length than the dot alone. Stone calls it non legato, a brief tenuto, and gives staccato dots under a slur as another way to write it. Under a slur, the notes share one bow (strings) or one breath with gentle tonguing (winds).</td></tr>
-      <tr><td>accent and dot</td><td>An accented short note. For strings, Adler lists it as one of the signs for martelé: a fast, heavy, separate stroke on the string, each note starting with a heavy accent and a stop between notes.</td></tr>
-      <tr><td>strong accent and dot</td><td>A heavier version of the accent and dot. Adler lists it among the martelé signs too.</td></tr>
+      <tr><td>tenuto and dot</td><td>A <a href="#staccato">staccato</a> held longer: still detached, with more length than the dot alone. Stone calls it non legato, a brief tenuto, and gives staccato dots under a slur as another way to write it. Under a slur, the notes share one bow (strings) or one breath with gentle tonguing (winds).</td></tr>
+      <tr><td>accent and dot</td><td>An <a href="#accent">accented</a> short note. For strings, Adler lists it as one of the signs for martelé: a fast, heavy, separate stroke on the string, each note starting with a heavy accent and a stop between notes.</td></tr>
+      <tr><td>strong accent and dot</td><td>A heavier version of the accent and dot, with the <a href="#strong-accent">strong accent</a>. Adler lists it among the martelé signs too.</td></tr>
       <tr><td>accent and tenuto</td><td>Stone's accented tenuto: an accented note held its full length.</td></tr>
     </tbody>
   </table>
@@ -269,13 +279,13 @@
     <dt>strings</dt>
     <dd>One slur is one bow stroke. Phrase marks in a string part get confused with bowing slurs, so leave them out, and write <i>legato</i> where you want the bow kept on the string between strokes.</dd>
     <dt>woodwinds</dt>
-    <dd>Notes under a slur are played legato with no new tonguing. Marks inside a slur give each note its own attack, and the slur softens the separation. A slur over a repeated pitch needs tenutos or dots under it.</dd>
+    <dd>Notes under a slur are played legato with no new tonguing. Marks inside a slur give each note its own attack, and the slur softens the separation. A slur over a repeated pitch needs <a href="#tenuto">tenutos</a> or <a href="#staccato">dots</a> under it. How much separation each gives is under <a href="#combined">combined marks</a>.</dd>
     <dt>brass</dt>
     <dd>A slur over repeated notes asks for legato tonguing.</dd>
     <dt>woodwinds and brass</dt>
     <dd>Gould advises leaving phrase marks out of wind parts and keeping the slur for legato. With two sets of slurs, the player has to guess which is which.</dd>
     <dt>voices</dt>
-    <dd>A syllabic slur joins the notes sung to one syllable. Leave it out where a rest or a phrase break falls inside the syllable.</dd>
+    <dd>A syllabic slur joins the notes sung to one syllable. Dots or tenutos under it ask for non-legato singing on that syllable. Leave it out where a rest or a phrase break falls inside the syllable.</dd>
   </dl>
   <p class="src">Gould, pp. 122, 245–246, 401–402, 435.</p>
 </article>
@@ -324,7 +334,7 @@
 
 <article class="mark" id="hairpins">
   <h3>hairpins and words</h3>
-  <p>A hairpin (&lt; or &gt;) shows a crescendo or diminuendo over an exact length. Use hairpins for short changes, since they're quicker to read than words. A long hairpin runs almost parallel to the staff and confuses the eye, so for a long change write <i>cresc.</i> or <i>dim.</i>, with widely spaced dashes to show how far it lasts. <i>Poco a poco</i> asks for a gradual change over a long passage, <i>molto</i> for a sudden one.</p>
+  <p>A hairpin (&lt; or &gt;) shows a crescendo or diminuendo over an exact length. Use hairpins for short changes, since they're quicker to read than words. A long hairpin runs almost parallel to the staff and confuses the eye, so for a long change write <i>cresc.</i> or <i>dim.</i>, with widely spaced dashes to show how far it lasts. <i>Poco a poco</i> asks for a gradual change over a long passage, <i>molto</i> for a sudden one. For an abrupt change, see <a href="#subito">subito</a>; for a change from or to silence, <a href="#niente">niente</a>.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="hairpins" role="img" aria-label="p, a crescendo hairpin to f, then a diminuendo hairpin back to p."></svg></div>
   </figure>
@@ -348,7 +358,7 @@
 
 <article class="mark" id="subito">
   <h3>subito</h3>
-  <p><i>Subito</i> (<i>sub.</i>, suddenly) marks an abrupt change of dynamic. Use it where the new dynamic isn't where the hairpin before it was heading. Put the dynamic exactly under its note and fit <i>sub.</i> around it, usually to the right.</p>
+  <p><i>Subito</i> (<i>sub.</i>, suddenly) marks an abrupt change of dynamic. Use it where the new dynamic isn't where the <a href="#hairpins">hairpin</a> before it was heading. Put the dynamic exactly under its note and fit <i>sub.</i> around it, usually to the right.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="subito" role="img" aria-label="p, a crescendo hairpin, then p sub. on the next note."></svg></div>
     <figcaption>A crescendo that drops back to <i>p</i> at once.</figcaption>
@@ -371,13 +381,13 @@
 </article>
 
 <article class="mark" id="sforzando">
-  <h3>sforzando and the attack</h3>
-  <p><i>sf</i> and <i>sfz</i> ask for a sudden accent, and <i>rf</i> and <i>rfz</i> mean the same, sometimes for a part that should stand out. These are covered with the <a href="#accent">accent</a>.</p>
+  <h3>sforzando</h3>
+  <p>The words <i>sforzando</i> (<i>sf</i>, <i>sfz</i>) ask for a sudden accent. <i>Rinforzando</i> (<i>rf</i>, <i>rfz</i>, <i>rinf.</i>) means the same, and some composers use it for a part or passage that should stand out. Both take on the dynamic level: at <i>ff</i>, <i>sf</i> and <i>sfz</i> become <i>sff</i> and <i>sffz</i>; at <i>fff</i>, <i>sfff</i> and <i>sfffz</i>. Unlike the <a href="#accent">accent sign</a>, which stresses a note inside the current level, these are written as dynamics, below the staff. <i>sfp</i>, a sudden accent dropping at once to <i>p</i>, is very effective on winds, a little less so on flutes.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="sforz" role="img" aria-label="Five notes marked sf, sfz, sffz, rfz, and sfp."></svg></div>
     <figcaption><i>sf</i>, <i>sfz</i>, <i>sffz</i> (at fortissimo), <i>rfz</i>, and <i>sfp</i>, a sudden accent dropping at once to piano.</figcaption>
   </figure>
-  <p class="src">Gould, p. 115.</p>
+  <p class="src">Gould, p. 115. Sevsay, p. 120.</p>
 </article>
 
 <article class="mark" id="repeating-dynamics">
@@ -428,7 +438,7 @@
       <tr><td><i>con sord.</i></td><td>Put on the mute. It goes first among the instructions, since the player needs time.</td><td><i>senza sord.</i>, before the first unmuted note</td></tr>
       <tr><td><i>sul pont.</i></td><td>Bow close to the bridge, though not on it. Sevsay describes the sound as metallic and glassy, with the high overtones brought out. <i>poco sul pont.</i> and <i>molto sul pont.</i> set how close.</td><td><i>ord.</i></td></tr>
       <tr><td><i>sul tasto</i></td><td>Bow over the fingerboard. Sevsay describes the sound as quiet and covered. Since the bow has to move off the fingerboard for anything louder than very soft, the instruction doesn't always need cancelling.</td><td><i>ord.</i></td></tr>
-      <tr><td><i>col legno batt.</i></td><td>Strike the string with the wood of the bow, usually with staccato dots.</td><td><i>arco ord.</i></td></tr>
+      <tr><td><i>col legno batt.</i></td><td>Strike the string with the wood of the bow, usually with <a href="#staccato">staccato</a> dots.</td><td><i>arco ord.</i></td></tr>
       <tr><td><i>col legno tratto</i></td><td>Draw the wood of the bow across the string.</td><td><i>arco ord.</i></td></tr>
       <tr><td>snap pizzicato</td><td>Pull the string away from the fingerboard so it snaps back against it. Bartók's sign goes above each note.</td><td><i>pizz. ord.</i></td></tr>
       <tr><td>+ (left-hand pizzicato)</td><td>Pluck with the left hand. The plus sign goes above each note; no <i>pizz.</i> or <i>arco</i> is needed around it.</td><td>a note without the sign</td></tr>
@@ -486,9 +496,9 @@
     <thead><tr><th>instruction</th><th>what it asks for</th></tr></thead>
     <tbody>
       <tr><td><i>l.v.</i> (laissez vibrer)</td><td>Don't damp: let the instrument ring. Write the note as a single value with <i>l.v.</i> after it, with or without a short open tie. <i>l.v. sempre</i> covers a passage. Without it, a ringing instrument is damped at the first written rest.</td></tr>
-      <tr><td><i>secco</i>, <i>étouffez</i></td><td>Damp at once. Staccato dots can be added; they're easier to read than very short note values.</td></tr>
+      <tr><td><i>secco</i>, <i>étouffez</i></td><td>Damp at once. <a href="#staccato">Staccato</a> dots can be added; they're easier to read than very short note values.</td></tr>
       <tr><td>sticks and mallets</td><td>Name a stick only for a special effect; otherwise the player chooses. The stick instruction goes above the staff, after the instrument label. Return with <i>norm.</i>, <i>nat.</i>, or <i>ord.</i></td></tr>
-      <tr><td><i>trem.</i></td><td>An unmeasured roll. Write a measured roll out in full at first. In drum parts a trill sign also means a roll, though percussionists prefer the trill sign kept for two-note trills on tuned instruments.</td></tr>
+      <tr><td><i>trem.</i></td><td>An unmeasured roll. Write a measured roll out in full at first. In drum parts a <a href="#trills">trill</a> sign also means a roll (see <a href="#tremolos">tremolos</a>), though percussionists prefer the trill sign kept for two-note trills on tuned instruments.</td></tr>
     </tbody>
   </table>
   <p>Leave the distribution between the hands to the player; it's rarely necessary or helpful to mark it.</p>
@@ -538,7 +548,7 @@
 
 <article class="mark" id="vibrato">
   <h3>vibrato</h3>
-  <p>String players, wind players, and singers use vibrato by default. Ask for something else in words: <i>molto vib.</i>, slow, fast, or wide vibrato, or <i>senza vib.</i> (<i>non vib.</i>) to take it away. Return with <i>vib. ord.</i> or <i>ord.</i></p>
+  <p>String players, wind players, and singers use vibrato by default. Ask for something else in words, and show a gradual change with an arrow (see <a href="#writing-techniques">writing a technique text</a>): <i>molto vib.</i>, slow, fast, or wide vibrato, or <i>senza vib.</i> (<i>non vib.</i>) to take it away. Return with <i>vib. ord.</i> or <i>ord.</i></p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="vib" role="img" aria-label="Three long notes marked molto vib., senza vib., and vib. ord."></svg></div>
   </figure>
@@ -559,11 +569,11 @@
     <figcaption>Standard, short, and long pauses. The short and long signs have no standard meaning, so define them in a performance note.</figcaption>
   </figure>
   <h4>engraving</h4>
-  <p>The pause sign is about one staff space high and two wide. Center its arc on the notehead whatever the stem direction, above the staff (in double-stemmed writing, the lower part's pause goes below), further out than any other marks. You can write a pause's length in seconds above it. After a pause, a tempo marking is needed only where the tempo changes. <i>ten.</i> (tenuto) asks for a note held its full value, often with a slight emphasis or a brief pause, and needs no tempo instruction afterward.</p>
+  <p>The pause sign is about one staff space high and two wide. Gould centers its arc on the notehead whatever the stem direction; some editions center marks at the stem end of an up-stem note on the stem, as the examples on this page do. It goes above the staff (in double-stemmed writing, the lower part's pause goes below), further out than any other marks. You can write a pause's length in seconds above it. After a pause, a tempo marking is needed only where the tempo changes. <i>ten.</i> (<a href="#tenuto">tenuto</a>) asks for a note held its full value, often with a slight emphasis or a brief pause, and needs no tempo instruction afterward.</p>
   <h4>by instrument</h4>
   <dl class="fam">
     <dt>woodwinds and brass</dt>
-    <dd>Use the breath mark only for a real break in the sound; otherwise leave breathing to the player. A phrase mark doesn't mean one breath, and a rest isn't a breath mark. The time for a breath comes out of the note before it.</dd>
+    <dd>Use the breath mark only for a real break in the sound; otherwise leave breathing to the player. A phrase mark doesn't mean one breath (see <a href="#slurs">slurs</a>), and a rest isn't a breath mark. The time for a breath comes out of the note before it.</dd>
   </dl>
   <p class="src">Gould, pp. 187–189, 245–246.</p>
 </article>
@@ -623,7 +633,7 @@
 <article class="mark" id="tempo-expression">
   <h3>tempo and expression text</h3>
   <p>Tempo indications are bold roman type, larger than the other text, above the top staff and above every other instruction. A new tempo starts with a capital (<i>Allegro</i>); a temporary change such as <i>accel.</i> or <i>rit.</i> is lowercase. A metronome mark follows the tempo word, and needs brackets only to confirm a current or earlier tempo. Write tempos in Italian or in your own language, not a mixture.</p>
-  <p>Expression marks (<i>dolce</i>, <i>espress.</i>, <i>con eleganza</i>) are italic. Where there's room, they go below the staff, after the dynamic. In a keyboard or harp part, expression marks for both hands go between the staves.</p>
+  <p>Expression marks (<i>dolce</i>, <i>espress.</i>, <i>con eleganza</i>) are italic, like the words that go with <a href="#dynamic-marks">dynamics</a>; technique texts are roman (see <a href="#writing-techniques">writing a technique text</a>). Where there's room, they go below the staff, after the dynamic. In a keyboard or harp part, expression marks for both hands go between the staves.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="tempo" role="img" aria-label="Allegro with a metronome mark of quarter note equals 120 above the first note, rit. above the fifth, and p dolce below the first note."></svg></div>
     <figcaption>A tempo with its metronome mark, a temporary change, and an expression mark after the dynamic.</figcaption>
@@ -765,6 +775,7 @@ function dynamic(t, cx, base) {
 
 function figure(spec) {
   const notes = spec.notes;
+  const DB = spec.dynBase !== undefined ? spec.dynBase : DYNBASE;
   let acc = 0;
   notes.forEach((n, i) => { acc += n.gap || 0; n.x = X0 + i * DX + acc; });
   const width = X0 + notes.length * DX + acc + (spec.tail || 0) + 8;
@@ -798,7 +809,8 @@ function figure(spec) {
     n.placed = place(n);
     for (const pm of n.placed) {
       const name = ABOVE[pm.m] || (SMALL[pm.m] || BIG[pm.m]) + (pm.s > 0 ? 'Above' : 'Below');
-      marks.push(centered(name, n.x + HEAD / 2, y(pm.q), 'st-mark'));
+      const atStem = up && pm.s > 0;
+      marks.push(centered(name, atStem ? n.sx : n.x + HEAD / 2, y(pm.q), 'st-mark'));
       use(pm.q + 1.5 * pm.s);
     }
   });
@@ -881,23 +893,23 @@ function figure(spec) {
   const dynAt = {};
   for (const d of spec.dyn || []) {
     const n = notes[d.at], cx = n.x + HEAD / 2;
-    s += dynamic(d.t, cx, y(DYNBASE));
+    s += dynamic(d.t, cx, y(DB));
     let right = cx + dynWidth(d.t) / 2;
     if (d.paren) {
-      s += `<text class="st-text it" style="font-size: 19px" x="${cx - dynWidth(d.t) / 2 - 9}" y="${y(DYNBASE) + 3}">(</text><text class="st-text it" style="font-size: 19px" x="${right + 1}" y="${y(DYNBASE) + 3}">)</text>`;
+      s += `<text class="st-text it" style="font-size: 19px" x="${cx - dynWidth(d.t) / 2 - 9}" y="${y(DB) + 3}">(</text><text class="st-text it" style="font-size: 19px" x="${right + 1}" y="${y(DB) + 3}">)</text>`;
       right += 9;
     }
-    if (d.line !== undefined) { const x2 = notes[d.line].x + HEAD; s += `<line class="st-thin" x1="${right + 3}" x2="${x2}" y1="${y(DYNBASE) - 3}" y2="${y(DYNBASE) - 3}"/>`; }
-    if (d.after) { s += `<text class="st-text it" x="${right + 4}" y="${y(DYNBASE)}">${d.after}</text>`; right += 4 + textWidth(d.after); }
-    if (d.dashTo !== undefined) { const x2 = notes[d.dashTo].x - 6; s += `<line class="st-dash" x1="${right + 4}" x2="${x2}" y1="${y(DYNBASE) - 3}" y2="${y(DYNBASE) - 3}"/>`; }
+    if (d.line !== undefined) { const x2 = notes[d.line].x + HEAD; s += `<line class="st-thin" x1="${right + 3}" x2="${x2}" y1="${y(DB) - 3}" y2="${y(DB) - 3}"/>`; }
+    if (d.after) { s += `<text class="st-text it" x="${right + 4}" y="${y(DB)}">${d.after}</text>`; right += 4 + textWidth(d.after); }
+    if (d.dashTo !== undefined) { const x2 = notes[d.dashTo].x - 6; s += `<line class="st-dash" x1="${right + 4}" x2="${x2}" y1="${y(DB) - 3}" y2="${y(DB) - 3}"/>`; }
     dynAt[d.at] = { left: cx - dynWidth(d.t) / 2, right };
-    use(DYNBASE - 1.5);
+    use(DB - 1.5);
   }
   for (const h of spec.hair || []) {
     const na = notes[h.from], nb = notes[h.to];
     let x1 = dynAt[h.from] ? dynAt[h.from].right + 3 : na.x, x2 = dynAt[h.to] ? dynAt[h.to].left - 3 : nb.x + HEAD;
     if (h.end === 'next') x2 = nb.x - 4;
-    const cy = y(HAIR), w = SP * 0.55;
+    const cy = y(DB + 1.1), w = SP * 0.55;
     let r = 0;
     if (h.niente) { r = 2.4; }
     if (h.type === '<') {
@@ -946,9 +958,12 @@ function figure(spec) {
 
 const FIGS = {
   staccato: { notes: [{ p: 1, m: ['stacc'] }, { p: 3, m: ['stacc'] }, { p: 5, m: ['stacc'] }, { p: 6, m: ['stacc'] }] },
+  tenutoSep: { notes: [{ p: 1, m: ['ten'] }, { p: 3, m: ['ten'] }, { p: 5, m: ['ten'] }, { p: 6, m: ['ten'] }] },
   tenuto: { notes: [
     { p: 5, m: ['ten'] }, { p: 6, m: ['ten'] }, { p: 7, m: ['ten'] }, { p: 6, m: ['ten'] }
   ], slurs: [[0, 3]] },
+  accentdyn: { notes: [{ p: 1, m: ['acc'] }, { p: 2 }, { p: 3, m: ['acc'] }, { p: 2 }, { p: 1, gap: 6 }, { p: 2, m: ['acc'] }, { p: 3 }, { p: 2, m: ['acc'] }],
+    bars: [3], dynBase: -8.5, dyn: [{ at: 0, t: 'p' }, { at: 4, t: 'f' }] },
   accent: { notes: [{ p: 5, m: ['acc'] }, { p: 5, m: ['acc'] }, { p: 6, m: ['acc'] }, { p: 7, m: ['acc'] }] },
   strong: { notes: [{ p: 1, m: ['marc'] }, { p: 3, m: ['marc'] }, { p: 5, m: ['marc'] }, { p: 7, m: ['marc'] }] },
   stress: { notes: [
