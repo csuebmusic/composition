@@ -35,6 +35,7 @@
       nav.index a.group[aria-current="true"] { font-weight: 700; color: var(--accent); }
     }
     article.mark { margin: 2.4rem 0 0; }
+    main h2[id], main h3[id], main h4[id], article.mark { scroll-margin-top: 1rem; }
     article.mark h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
     article.mark h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.2rem 0 0.2rem; }
     article.mark h4 + p { margin-top: 0.2rem; }
@@ -134,25 +135,6 @@
   <div class="callout-label">reading a marking in context</div>
   <p>Players read an articulation mark through the style and period of the music around it, and players trained in different schools can read the same mark differently. The meanings on this page are present-day practice as Elaine Gould gives it in <em>Behind Bars</em>, with Ertuğrul Sevsay's <em>Cambridge Guide to Orchestration</em>, Samuel Adler's <em>Study of Orchestration</em>, and Kurt Stone's <em>Music Notation in the Twentieth Century</em>. If you want a marking played another way, explain it in a performance note at the start of the score.</p>
 </div>
-
-<dl class="vocab">
-  <dt>articulation</dt>
-  <dd>How a note starts, how long it lasts, and how it's joined to or separated from the next note.</dd>
-  <dt>notehead side and stem side</dt>
-  <dd>The two ends of a note. The notehead side is the end away from the stem: below a note whose stem goes up, above a note whose stem goes down.</dd>
-  <dt>slur</dt>
-  <dd>A curved line over or under a group of notes. It asks for one bow stroke on a string instrument, no new tonguing on a wind instrument, and one syllable from a singer.</dd>
-  <dt>hairpin</dt>
-  <dd>The wedge-shaped sign for a crescendo (&lt;) or diminuendo (&gt;).</dd>
-  <dt>technique text</dt>
-  <dd>A short instruction above the staff that says how to make the sound, such as <i>pizz.</i> or <i>con sord.</i></dd>
-  <dt>tonguing</dt>
-  <dd>How a wind or brass player starts a note: the tongue releases the air.</dd>
-  <dt>bow stroke</dt>
-  <dd>One movement of the bow in one direction, down-bow or up-bow.</dd>
-  <dt>damping</dt>
-  <dd>Stopping a ringing instrument's sound with a hand, a mallet, or a pedal.</dd>
-</dl>
 
 
 
@@ -1083,7 +1065,8 @@ function trackIndex() {
   const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
   const update = () => {
     let cur = 0;
-    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 120) cur = i; });
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 40) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = targets.length - 1;
     links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
   };
   let queued = false;
