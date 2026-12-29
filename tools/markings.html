@@ -619,23 +619,30 @@
 
 <article class="mark" id="piano-techniques">
   <h3>piano</h3>
+  <p>Show pedaling with lines under the lowest staff. A line starts where the pedal goes down and ends with a short upward stroke where it comes up. A notch in the line is a quick change: the pedal comes up and goes straight back down, usually as a new harmony is struck. Label each line with its pedal: sus for the damper (sustain) pedal, sos for the sostenuto (middle) pedal. A line shows exactly where a pedal goes down, changes, and comes up, which signs placed under single notes can't show as precisely. Say what the labels mean in your performance note.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="pedal" role="img" aria-label="Four notes with the Ped. sign under the first and the release sign under the fourth."></svg></div>
-    <figcaption>Damper pedal down at the first note, up at the fourth.</figcaption>
+    <div class="staffwrap"><svg data-fig="pedline" role="img" aria-label="Two bars over a damper pedal line labeled sus, with a notch at the third, fifth, and seventh notes and an upward stroke at the end."></svg></div>
+    <figcaption>The damper pedal, changed with each new harmony and lifted at the end.</figcaption>
   </figure>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="pedtwo" role="img" aria-label="A sus line with a notch at the start of the second bar, and below it a sos line held across both bars."></svg></div>
+    <figcaption>The sostenuto pedal holds the notes caught at its start across both bars, while the damper pedal changes above it.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>pedal</th><th>label</th><th>how it's shown</th></tr></thead>
+    <tbody>
+      <tr><td>damper (sustain)</td><td>sus</td><td>a line, with a notch for each change</td></tr>
+      <tr><td>sostenuto (middle)</td><td>sos</td><td>a line, always, for its whole length</td></tr>
+      <tr><td>una corda (soft)</td><td><i>una corda</i></td><td>the words, until <i>tre corde</i> lifts it</td></tr>
+    </tbody>
+  </table>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="corda" role="img" aria-label="una corda under the first bar, tre corde under the second."></svg></div>
     <figcaption>The soft pedal down, then up.</figcaption>
   </figure>
-  <table>
-    <thead><tr><th>pedal</th><th>down</th><th>up</th></tr></thead>
-    <tbody>
-      <tr><td>damper</td><td><i>Ped.</i></td><td>the release sign, or the end of a bracket line</td></tr>
-      <tr><td>sostenuto (middle)</td><td><i>Sost. Ped.</i>, always with a line for its length</td><td>the end of the line</td></tr>
-      <tr><td>una corda (soft)</td><td><i>una corda</i></td><td><i>tre corde</i></td></tr>
-    </tbody>
-  </table>
-  <p>Pedal markings go below the lowest staff, under all other notation, aligned exactly with the notes. The pedal goes down at the start of its sign. Never write <i>sust. pedal</i>, which can be mistaken for the sostenuto pedal. Mark detailed pedaling only where it's essential; elsewhere a general instruction is clearer, such as <i>pedal every chord</i>. Mark a passage that must have no pedal <i>senza pedale</i>, and cancel it with <i>con pedale</i>.</p>
+  <h4>engraving</h4>
+  <p>Pedal lines go below the lowest staff, under all other notation, aligned exactly with the notes. When two pedals overlap, the damper line goes closest to the staff, since it changes most often, and the sostenuto line goes below it. A pedal pressed or lifted gradually takes a diagonal line. At the start of a new system, repeat the label in brackets to confirm that a pedal is still down.</p>
+  <p>Mark detailed pedaling only where it's essential. Elsewhere a general instruction is clearer, such as <i>pedal every chord</i>. Mark a passage that must have no pedal <i>senza pedale</i>, and cancel it with <i>con pedale</i>.</p>
   <p class="src">Gould, pp. 332–336.</p>
 </article>
 
@@ -939,6 +946,16 @@ function figure(spec) {
       if (h.niente) s += `<circle class="st-thin" cx="${xe + r}" cy="${cy}" r="${r}"/>`;
     }
   }
+  // piano pedal lines: the label, then a line from pedal down to pedal up, with a notch for each change
+  for (const pl of spec.pedline || []) {
+    const ly = y(-7.5 - (pl.row || 0) * 3.2), x1 = notes[pl.from].x, x2 = notes[pl.to].x + HEAD + 3;
+    s += `<text class="st-text" text-anchor="end" x="${x1 - 4}" y="${ly + 1}">${pl.label}</text>`;
+    let d = `M${x1} ${ly - 7} L${x1} ${ly}`;
+    for (const i of pl.retake || []) { const xr = notes[i].x - 1; d += ` L${xr - 4} ${ly} L${xr} ${ly - 6} L${xr + 4} ${ly}`; }
+    d += ` L${x2} ${ly} L${x2} ${ly - 7}`;
+    s += `<path class="st-thin" d="${d}"/>`;
+    use(-8.5 - (pl.row || 0) * 3.2);
+  }
   // piano pedal: Ped. at the first note, the release sign at the last
   for (const [a, b] of spec.ped || []) {
     s += glyph('keyboardPedalPed', notes[a].x - 2, y(-7.5), 'st-mark', 0.75);
@@ -1031,7 +1048,10 @@ const FIGS = {
   horn: { notes: [{ p: 3, m: ['stopped'] }, { p: 2, m: ['stopped'] }, { p: 3, m: ['stopped'] }, { p: 2, m: ['open'] }] },
   perc: { notes: [{ p: 1, h: true }, { p: 3, m: ['stacc'], gap: 40 }, { p: 3, m: ['stacc'] }], extra: 40,
     lv: [0], text: [{ t: 'l.v.', at: 0, p: -2, dx: 34 }, { t: 'secco', at: 1, p: 12 }] },
-  pedal: { notes: [{ p: 1 }, { p: 3 }, { p: 2 }, { p: 1 }], ped: [[0, 3]] },
+  pedline: { notes: [{ p: 1, gap: 10 }, { p: 3 }, { p: 2 }, { p: 3 }, { p: 1, gap: 6 }, { p: 2 }, { p: 3 }, { p: 1 }], bars: [3], tail: 6,
+    pedline: [{ label: 'sus', from: 0, to: 7, retake: [2, 4, 6] }] },
+  pedtwo: { notes: [{ p: 1, h: true, gap: 10 }, { p: 3 }, { p: 2 }, { p: 1, gap: 6, h: true }, { p: 3 }, { p: 2 }], bars: [2], tail: 6,
+    pedline: [{ label: 'sus', from: 0, to: 5, retake: [3] }, { label: 'sos', from: 0, to: 5, row: 1 }] },
   corda: { notes: [{ p: 1, h: true }, { p: 3, h: true }, { p: 2, h: true, gap: 20 }, { p: 1, h: true }], bars: [1], tail: 10,
     text: [{ t: 'una corda', at: 0, p: -7.5 }, { t: 'tre corde', at: 2, p: -7.5 }] },
   vib: { notes: [{ p: 3, h: true }, { p: 3, h: true, gap: 40 }, { p: 3, h: true, gap: 40 }], tail: 40,
