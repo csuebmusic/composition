@@ -407,22 +407,25 @@
 
 <article class="mark" id="tempo-marks">
   <h3>tempo marks</h3>
-  <p>Tempo indications are bold roman type, larger than the other text, above the top staff and above every other instruction. A new tempo starts with a capital (<i>Allegro</i>); a temporary change such as <i>accel.</i> or <i>rit.</i> is lowercase. A metronome mark follows the tempo word, and needs brackets only to confirm a current or earlier tempo. Write tempos in Italian or in your own language, not a mixture.</p>
+  <p>Give each tempo as a metronome mark, a note value and a number (♩ = 132), with a word or two in English for the feel of the music: <i>Restless</i>, <i>Floating</i>, <i>With urgency</i>. The number tells the player the speed, and the word tells them the character, which a number can't. Italian tempo words aren't required. Gould accepts tempos in the composer's own language, as long as one piece doesn't mix the two.</p>
+  <p>Use the beat for the note value: in 6/8, a dotted quarter. Tempo marks are bold roman type, larger than the other text, above the top staff and above every other instruction. A new tempo starts with a capital, and the metronome mark follows the word.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="tempo" role="img" aria-label="Allegro with a metronome mark of quarter note equals 120 above the first note, and rit. above the fifth."></svg></div>
-    <figcaption>A tempo with its metronome mark, then a temporary change.</figcaption>
+    <div class="staffwrap"><svg data-fig="tempo" role="img" aria-label="Restless, quarter note equals 132, in bold above the first note."></svg></div>
+    <figcaption>A tempo word for the feel, with the metronome mark for the speed.</figcaption>
   </figure>
   <p class="src">Gould, pp. 182–183, 492.</p>
 </article>
 
 <article class="mark" id="tempo-changes">
   <h3>changes of tempo</h3>
-  <p>A gradual change (<i>accel.</i>, <i>rit.</i>, <i>rall.</i>, <i>allarg.</i>) or a temporary one is lowercase, in the same bold roman as a tempo mark. A return takes a tempo word of its own, such as <i>a tempo</i> or <i>Tempo I</i>; a metronome mark after it goes in brackets, since it confirms a tempo already given. A change that applies to one line only, such as a soloist's <i>rit.</i> in an ensemble piece, isn't a tempo change for everyone, so it goes in small italic like an <a href="#expression">expression mark</a>.</p>
+  <p>For a gradual change, write <i>rit.</i> or <i>accel.</i> in lowercase, in the same bold roman as a tempo mark, followed by a dashed line to the point where the change ends. Give the new tempo there as a metronome mark, with a word if the character changes too. The player then knows how long the change lasts and what speed it arrives at.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="tempochange" role="img" aria-label="rit. over the end of the first bar, then a tempo at the start of the second."></svg></div>
-    <figcaption>A <i>rit.</i>, then the return to tempo.</figcaption>
+    <div class="staffwrap"><svg data-fig="tempochange" role="img" aria-label="rit. with a dashed line across the end of the first bar, arriving at Calmer, quarter note equals 96, at the start of the second bar."></svg></div>
+    <figcaption>A <i>rit.</i> with a dashed line to its target tempo.</figcaption>
   </figure>
-  <p class="src">Gould, pp. 182–183, 188.</p>
+  <p>For a return to an earlier speed, write its metronome mark again, with its word if that helps, in place of <i>a tempo</i> or <i>Tempo I</i>. The player then has the number in front of them and doesn't have to look back for it.</p>
+  <p>A change that applies to one line only, such as a soloist's <i>rit.</i> in an ensemble piece, isn't a tempo change for everyone, so it goes in small italic like an <a href="#expression">expression mark</a>.</p>
+  <p class="src">Gould, pp. 182–183.</p>
 </article>
 
 <article class="mark" id="pauses">
@@ -983,8 +986,8 @@ function figure(spec) {
     s += `<text class="${cls}" x="${nx}" y="${y(t.p)}">${t.t}</text>`;
     const tx = nx + textWidth(t.t, t.bold ? 12 : 10) + 4, ly = y(t.p) - 3.5;
     if (t.dash !== undefined) {
-      const x2 = notes[t.dash].x + HEAD + 2;
-      s += `<line class="st-dash" x1="${tx}" x2="${x2}" y1="${ly}" y2="${ly}"/><line class="st-thin" x1="${x2}" x2="${x2}" y1="${ly}" y2="${ly + 5}"/>`;
+      const x2 = t.dashBefore ? notes[t.dash].x - 8 : notes[t.dash].x + HEAD + 2;
+      s += `<line class="st-dash" x1="${tx}" x2="${x2}" y1="${ly}" y2="${ly}"/>` + (t.noHook ? '' : `<line class="st-thin" x1="${x2}" x2="${x2}" y1="${ly}" y2="${ly + 5}"/>`);
     }
     if (t.arrow !== undefined) {
       const x2 = notes[t.arrow].x - 6;
@@ -995,7 +998,7 @@ function figure(spec) {
   for (const mm of spec.metro || []) {
     const n = notes[mm.at], base = y(13);
     s += `<text class="st-text bold" x="${n.x}" y="${base}">${mm.tempo}</text>`;
-    const gx = n.x + textWidth(mm.tempo, 12) + 8;
+    const gx = mm.tempo ? n.x + textWidth(mm.tempo, 12) + 8 : n.x;
     s += glyph('metNoteQuarterUp', gx, base, 'st-ink', 0.75);
     s += `<text class="st-text" style="fill: var(--ink)" x="${gx + 13}" y="${base}">= ${mm.bpm}</text>`;
     use(16);
@@ -1086,10 +1089,10 @@ const FIGS = {
   ottava: { notes: [{ p: 5 }, { p: 6 }, { p: 7 }, { p: 8 }], ottava: [[0, 3]] },
   tremolo: { notes: [{ p: 2, h: true, trem: 3 }, { p: 3, trem: 3 }, { p: 5, h: true, gap: 10 }, { p: 7, h: true, gap: 16 }], extra: 26,
     beamTrem: [[2, 3, 3]] },
-  tempo: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 2 }, { p: 1, gap: 30 }, { p: 2 }, { p: 1 }, { p: 0 }], extra: 30, bars: [3],
-    metro: [{ at: 0, tempo: 'Allegro', bpm: 120 }], text: [{ t: 'rit.', at: 4, p: 13, bold: true }] },
-  tempochange: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 2, h: true }, { p: 3, gap: 8 }, { p: 2 }, { p: 1 }, { p: 2 }], bars: [3], tail: 10,
-    text: [{ t: 'rit.', at: 2, p: 13, bold: true }, { t: 'a tempo', at: 4, p: 13, bold: true }] },
+  tempo: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 2 }, { p: 1, gap: 6 }, { p: 2 }, { p: 1 }, { p: 0 }], bars: [3], tail: 10,
+    metro: [{ at: 0, tempo: 'Restless', bpm: 132 }] },
+  tempochange: { notes: [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 2, h: true }, { p: 3, gap: 8 }, { p: 2 }, { p: 1 }, { p: 2 }], bars: [3], tail: 40,
+    text: [{ t: 'rit.', at: 1, p: 13, bold: true, dash: 4, dashBefore: true, noHook: true }], metro: [{ at: 4, tempo: 'Calmer', bpm: 96 }] },
   expressionfig: { notes: [{ p: 1, h: true }, { p: 2 }, { p: 3 }, { p: 2, h: true, gap: 50 }, { p: 3 }, { p: 1 }], bars: [2], tail: 60,
     dyn: [{ at: 0, t: 'p', after: 'dolce' }, { at: 3, t: 'mf', after: 'espress.' }] }
 };
