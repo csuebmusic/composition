@@ -56,9 +56,6 @@
     .st-text.it { font-style: italic; }
     .st-text.bold { font-weight: 700; font-size: 12px; fill: var(--ink); }
 
-    dl.fam { margin: 0.4rem 0 0; }
-    dl.fam dt { font-weight: 700; font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.8rem; }
-    dl.fam dd { margin: 0.15rem 0 0; padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.55; }
 
     .formula { margin: 0.9rem 0 1rem; padding: 0.8rem 1rem; background: var(--bg); border: 1px solid var(--rule); font-size: 0.95rem; }
     .formula .row { display: grid; grid-template-columns: 9rem 1fr; gap: 0.3rem 1rem; align-items: baseline; padding: 0.25rem 0; }
@@ -148,19 +145,19 @@
 
 <article class="mark" id="string-divisions">
   <h3>the string and its nodes</h3>
-  <p>A natural harmonic is a partial of an open string. The string vibrates along its whole length and, at the same time, in halves, thirds, quarters, and smaller equal parts, and each division gives one partial: the whole length gives the fundamental (the 1st partial), the halves the 2nd partial, the thirds the 3rd, and so on. The points where the parts meet are nodes. A finger that touches a node lightly, without pressing the string to the fingerboard, stops every vibration that needs that point to move, so the fundamental dies away and the partial sounds on its own.</p>
+  <p>A natural harmonic is a partial of an open string. The string vibrates along its whole length and, at the same time, in halves, thirds, quarters, and smaller equal parts. Each division gives one partial: the whole length gives the fundamental (the 1st partial), the halves the 2nd partial, the thirds the 3rd, and so on. The points where the parts meet are nodes. A finger that touches a node lightly, without pressing the string to the fingerboard, damps every vibration that has motion at that point: the fundamental dies away, and the partial sounds on its own.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="series" role="img" aria-label="The violin G string: the open G3 and its partials 2 to 6, G4, D5, G5, B5, and D6, each with a circle, numbered below."></svg></div>
     <figcaption>The violin G string and its partials 1 to 6, at sounding pitch.</figcaption>
   </figure>
-  <p>A partial that divides the string into n parts has n − 1 nodes, and they all sound the same pitch. Some of them belong to lower partials as well: the middle node of the 4th partial is the node of the 2nd, so touching the middle of the string gives the octave. Only the nodes that belong to a partial alone, such as 1/4 and 3/4 for the 4th partial, sound it. Sevsay gives the 2nd to 6th partials as the ones most used.</p>
+  <p>A partial that divides the string into n parts has n − 1 nodes. Some of them are also nodes of lower partials: the middle node of the 4th partial is the node of the 2nd, so touching the middle of the string gives the octave. Touching any node that no lower partial shares, such as 1/4 or 3/4 for the 4th partial, sounds that partial, and all of those nodes sound the same pitch. Sevsay names the 2nd to 6th partials as the ones most used.</p>
   <p>Acoustics counts overtones from the first one above the fundamental, so the 1st overtone is the 2nd partial. This page counts partials, as Gould and Sevsay do, with the fundamental as the 1st.</p>
   <p class="src">Sevsay, pp. 48–51. Indiana University, <a href="https://isfee.music.indiana.edu/stringLengthChart" target="_blank" rel="noopener">String Length Chart: Animation</a>.</p>
 </article>
 
 <article class="mark" id="node-finder">
   <h3>node finder</h3>
-  <p>Choose an instrument and a string, then a node. The diagram follows the string from the nut to the bridge, divided into 2 to 6 equal parts; a filled dot is a node that belongs to that partial, and a small hollow circle is one shared with a lower partial. Below the diagram, the open string, the way to write the harmonic, and the pitch it sounds, each spelled at the nearest equal-tempered note.</p>
+  <p>Choose an instrument and a string, then a node. The diagram shows the string from the nut to the bridge, divided into 2 to 6 equal parts. A filled dot is a node of that partial alone, and a small hollow circle is a node shared with a lower partial. Below the diagram are the open string, the written harmonic, and the pitch it sounds, each spelled at the nearest equal-tempered note.</p>
   <div class="tool">
     <div class="controls">
       <div class="group-label">instrument</div>
@@ -189,17 +186,13 @@
 
 <article class="mark" id="natural-notation">
   <h3>near the bridge or near the nut</h3>
-  <p>Each partial from the 3rd to the 6th can be touched at the node nearest the bridge or at a node nearer the nut. Both sound the same pitch, and each is written its own way.</p>
+  <p>Each partial from the 3rd to the 6th can be touched at the node nearest the bridge or at a node nearer the nut. Both sound the same pitch, and the two are written differently.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="twoWays" role="img" aria-label="The violin G string divided in three. Touched a third of the way from the nut, the 3rd partial is written as a diamond on D4 with IV above, and sounds D5. Touched two thirds of the way, it is written as D5 with a circle. Both sound D5."></svg></div>
     <figcaption>The 3rd partial on the violin G string, touched at each of its two nodes.</figcaption>
   </figure>
-  <dl class="fam">
-    <dt>near the bridge: at pitch, with a circle</dt>
-    <dd>The node nearest the bridge is the one place where the pressed pitch and the harmonic are the same, so the harmonic is written where it sounds, with a small circle above the note. The 3rd partial on the G string is touched at D5, two thirds of the way from the nut, and written as D5. Name the string (IV, or <i>sul G</i>) wherever the pitch could also be found on another string.</dd>
-    <dt>near the nut: a diamond on the touched pitch</dt>
-    <dd>The nodes nearer the nut lie in the low positions, where the hand already is. Write a hollow diamond on the pitch the finger touches, which isn't the pitch that sounds, and name the string. The same 3rd partial touched a third of the way from the nut is a diamond on D4, and it still sounds D5. Gould recommends writing harmonics the way the player fingers them, and the diamond is how a fingering near the nut is written.</dd>
-  </dl>
+  <p>Touched at the node nearest the bridge, a harmonic is written at its sounding pitch, with a small circle above the note. That node is the one place where the pressed pitch and the harmonic are the same: the 3rd partial on the G string is touched at D5, two thirds of the way from the nut, and written as D5. Name the string (IV, or <i>sul G</i>) wherever the pitch could also be found on another string.</p>
+  <p>Touched at a node nearer the nut, in the low positions, a harmonic is written as a hollow diamond on the pitch the finger touches, with the string named. The diamond isn't the pitch that sounds: the same 3rd partial touched a third of the way from the nut is a diamond on D4, and it sounds D5. Gould recommends writing harmonics the way the player fingers them, and the diamond is the notation for a fingering near the nut.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="bothWays" role="img" aria-label="Violin G string, the 3rd to 6th partials. Upper staff, near the bridge: D5, G5, B5, and D6, each with a circle. Lower staff, near the nut: diamonds on D4, C4, B3, and B flat 3, each with IV above and its sounding pitch in brackets."></svg></div>
     <figcaption>Violin G string, the 3rd to 6th partials: above, touched near the bridge and written at pitch; below, touched near the nut and written as diamonds, with the sounding pitch in brackets.</figcaption>
@@ -213,14 +206,14 @@
       <tr><td>6th</td><td>5/6</td><td>1/6</td><td>a minor third above</td></tr>
     </tbody>
   </table>
-  <p>The diamond stays hollow whatever the note value, and it never takes a circle: Gould keeps the circle for a harmonic written at its sounding pitch, and Sevsay warns against using the two signs together on one harmonic. Since the diamond doesn't show the rhythm, Gould writes the note values as small notes in brackets above the staff where the context doesn't make them clear. Sevsay's alternative, for harmonics shorter than a half note, is to write the open string in the right rhythm under the diamond.</p>
-  <p>Where harmonics may be unfamiliar, add the sounding pitch to a diamond (see <a href="#sounding">writing the sounding pitch</a>).</p>
+  <p>The diamond is hollow whatever the note value, and it has no circle. In Gould, the circle marks only a harmonic written at its sounding pitch, and Sevsay warns against using both signs on one harmonic. The diamond doesn't show the rhythm: where the context doesn't make the note values clear, Gould writes them as small notes in brackets above the staff, and for harmonics shorter than a half note, Sevsay writes the open string in the right rhythm under the diamond.</p>
+  <p>Where harmonics may be unfamiliar, add the sounding pitch after a diamond (see <a href="#sounding">writing the sounding pitch</a>).</p>
   <p class="src">Gould, pp. 414–419. Sevsay, pp. 49–53.</p>
 </article>
 
 <article class="mark" id="octave-harmonic">
   <h3>the octave harmonic</h3>
-  <p>The 2nd partial is the one harmonic with a single fingering: it's touched exactly where it's written, at the middle of the string, so the pressed note and the harmonic are the same pitch. Write it as an ordinary note with a circle. Gould allows a diamond where it matches other diamonds around it, but then the string has to be named. A diamond a fourth above an open string, with no string named, reads as the 4th partial of the next string up.</p>
+  <p>The 2nd partial is the one harmonic with a single fingering: it's touched where it's written, at the middle of the string, so the pressed note and the harmonic are the same pitch. Write it as an ordinary note with a circle. Gould allows a diamond where the harmonics around it are diamonds, with the string named. A violinist reads a diamond a fourth above an open string, with no string named, as the 4th partial of the next string up.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="octave" role="img" aria-label="Violin: A5 with a circle on the A string; A5 as a diamond with II above, sounding A5; A5 as a diamond with no string, sounding E7."></svg></div>
     <figcaption>The octave harmonic on the A string, then the same diamond without a string named, which a violinist reads as the 4th partial on the E string.</figcaption>
@@ -230,18 +223,18 @@
 
 <article class="mark" id="circles">
   <h3>circles, zeros, and cancelling</h3>
-  <p>A zero above a note asks for the open string; a circle asks for a harmonic. Print them so they can't be confused. Every repeated harmonic takes its own circle, and repeating the circle on a tied note, or at the start of a new system in a score, confirms that it hasn't become a stopped note. To turn a harmonic back into a stopped note on the same pitch, write <i>non arm.</i></p>
+  <p>A zero above a note means the open string, and a circle means a harmonic; print them so they can't be confused. Every harmonic has its own circle, repeated notes included. Repeat the circle on a tied harmonic and at the start of each new system in a score. To change a harmonic to a stopped note on the same pitch, write <i>non arm.</i></p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="circles" role="img" aria-label="Violin: A4 and E5 with zeros for open strings, then A5 twice with circles, then A5 under non arm."></svg></div>
     <figcaption>Open strings, two harmonics, then the same pitch stopped.</figcaption>
   </figure>
-  <p>When only the lower note of a chord is a harmonic, its circle goes below the staff. A double-stopped harmonic needs a circle for each note.</p>
+  <p>When only the lower note of a chord is a harmonic, its circle is written below the staff. A double-stopped harmonic has a circle on each note.</p>
   <p class="src">Gould, pp. 414, 416.</p>
 </article>
 
 <article class="mark" id="tuning">
   <h3>partials and tuning</h3>
-  <p>A harmonic sounds the partial itself, so it's tuned to the harmonic series and not to equal temperament. The octaves and fifths, the 2nd, 3rd, 4th, and 6th partials, are in tune or nearly so. The 5th partial's major third is 14 cents flat, and a player can't adjust the pitch of a natural harmonic.</p>
+  <p>A harmonic sounds the partial itself, so it's tuned to the harmonic series, not to equal temperament. The octaves and fifths, the 2nd, 3rd, 4th, and 6th partials, are in tune or within 2 cents. The 5th partial's major third is 14 cents flat. A player can't adjust the pitch of a natural harmonic.</p>
   <table>
     <thead><tr><th>partial</th><th>above the open string</th><th>against equal temperament</th></tr></thead>
     <tbody>
@@ -252,8 +245,8 @@
       <tr><td>6</td><td>two octaves and a fifth</td><td>2 cents sharp</td></tr>
     </tbody>
   </table>
-  <p>Gould advises against microtonal accidentals for natural harmonics: the player can't change them, and the extra sign only confuses. Add a microtonal accidental only where the player is meant to adjust the pitch, which means playing an artificial harmonic. The deviations are worth knowing when harmonics sound against tempered instruments, or against each other: a 5th-partial major third is audibly lower than a piano's.</p>
-  <p class="src">Gould, p. 419. The cent values are the standard ones for the harmonic series.</p>
+  <p>Gould writes no microtonal accidentals on natural harmonics, since the player can't change the pitch. A microtonal accidental marks an artificial harmonic, where the player adjusts the pitch. The deviations are audible against tempered instruments and between harmonics: a 5th-partial major third is lower than a piano's.</p>
+  <p class="src">Gould, p. 419. The cent values are calculated from the harmonic series.</p>
 </article>
 
 <article class="mark" id="finder">
@@ -280,14 +273,9 @@
 
 <article class="mark" id="natural-by-instrument">
   <h3>by instrument</h3>
-  <dl class="fam">
-    <dt>violin and viola</dt>
-    <dd>The 2nd to 5th partials are reliable on every string. Sevsay notes that the 6th can't always be produced reliably on the violin.</dd>
-    <dt>cello</dt>
-    <dd>Thicker strings respond more readily to harmonics, and Sevsay finds the larger instruments better suited to them than the violin.</dd>
-    <dt>double bass</dt>
-    <dd>Written an octave above sounding, like everything else on the instrument, including harmonics in the treble clef. Sevsay finds the E string, and the C string of a five-string bass or extension, less responsive, though the first four overtones should be playable. Bass players often prefer to find a harmonic on another part of the string, so give the sounding pitch where it helps (see <a href="#bass-octave">the double bass octave</a>).</dd>
-  </dl>
+  <p>On the violin and viola, the 2nd to 5th partials are reliable on every string. Sevsay notes that the 6th isn't always reliable on the violin.</p>
+  <p>On the cello, the thicker strings respond more readily to harmonics, and Sevsay finds the larger instruments better suited to them than the violin.</p>
+  <p>On the double bass, harmonics are written an octave above where they sound (see <a href="#bass-octave">the double bass octave</a>). Sevsay finds the E string, and the C string of a five-string bass or extension, less responsive, though the 2nd to 5th partials should be playable on them. Bass players often find a harmonic on another part of the string, so give the sounding pitch.</p>
   <p class="src">Gould, pp. 415, 421. Sevsay, pp. 49, 51.</p>
 </article>
 
@@ -295,15 +283,15 @@
 
 <article class="mark" id="how-artificial">
   <h3>stopping and touching</h3>
-  <p>An artificial harmonic makes its own fundamental. One finger stops the string firmly, which makes a shorter string; another finger lightly touches a node of that shorter string. The stopped note acts as an open string, and everything about natural harmonics applies to it. The advantage is that the harmonic isn't tied to the open strings: any pitch the hand can reach can be the fundamental.</p>
-  <p>On the violin and viola, the first finger stops the string and the little finger touches. On the cello, the thumb stops and the third or fourth finger touches; the cello can't reach a fourth in the lower positions without the thumb. The double bass plays artificial harmonics with thumb fingerings in the upper positions only.</p>
-  <p>Artificial harmonics can take vibrato, which natural harmonics can't, and they're harder to play. Sevsay finds them used more rarely in the orchestra than natural harmonics.</p>
+  <p>In an artificial harmonic, a stopped note is the fundamental. One finger stops the string firmly, which shortens it, and another finger lightly touches a node of the shortened string. Everything about natural harmonics applies to the stopped note as it does to an open string, and any pitch the hand can stop can be a fundamental, so an artificial harmonic isn't limited to the partials of the open strings.</p>
+  <p>On the violin and viola, the first finger stops the string and the little finger touches. On the cello, the thumb stops and the third or fourth finger touches; without the thumb, the cellist's hand can't reach a fourth in the lower positions. On the double bass, artificial harmonics are played with thumb fingerings in the upper positions only.</p>
+  <p>Artificial harmonics can be played with vibrato, and they're harder to play than natural harmonics. Sevsay finds them less used in the orchestra.</p>
   <p class="src">Gould, p. 420. Sevsay, pp. 48, 55. Indiana University, <a href="https://isfee.music.indiana.edu/celloAH" target="_blank" rel="noopener">Cello: Artificial Harmonics</a>.</p>
 </article>
 
 <article class="mark" id="touches">
   <h3>the touch intervals</h3>
-  <p>The interval between the stopped note and the touched note chooses the partial. A smaller interval divides the stopped string into smaller parts, so the harmonic sounds higher.</p>
+  <p>The interval between the stopped note and the touched note determines the partial. A smaller interval divides the stopped string into more parts, so the harmonic sounds higher.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="touches" role="img" aria-label="Violin, stopped A4 in each case. Touching E5 sounds E6; touching D5 sounds A6; touching C sharp 5 sounds C sharp 7; touching C5 sounds E7."></svg></div>
     <figcaption>One stopped note, four touches: the smaller the interval, the higher the harmonic.</figcaption>
@@ -311,7 +299,7 @@
   <table>
     <thead><tr><th>touch above the stopped note</th><th>partial</th><th>sounds above the stopped note</th><th>in use</th></tr></thead>
     <tbody>
-      <tr><td>a fourth</td><td>4th</td><td>two octaves</td><td>By far the most common. Professional players know it, and Gould doesn't require its sounding pitch.</td></tr>
+      <tr><td>a fourth</td><td>4th</td><td>two octaves</td><td>By far the most common, and professional players know it.</td></tr>
       <tr><td>a fifth</td><td>3rd</td><td>an octave and a fifth</td><td>Possible, and used very seldom (Sevsay). The touch is light, so the hand can stretch a fifth even where it couldn't stop one.</td></tr>
       <tr><td>a major third</td><td>5th</td><td>two octaves and a major third</td><td>Less stable than the fourth, and far less common.</td></tr>
       <tr><td>a minor third</td><td>6th</td><td>two octaves and a fifth</td><td>Less stable still. Gould calls it difficult to sound, particularly on the violin and viola.</td></tr>
@@ -339,7 +327,7 @@
     <div class="staffwrap"><svg data-fig="celloTouch" role="img" aria-label="Cello artificial harmonics in the bass clef: D3 and G3 sound D5; G3 and C4 sound G5; A3 and D4 sound A5; D4 and G4 sound D6."></svg></div>
     <figcaption>Touch-four harmonics on the cello, stopped with the thumb.</figcaption>
   </figure>
-  <p>The thumb stops every one of these. To move to another pitch on the same string, the cellist shifts the whole hand and finds the fourth again, since the fourth is always a quarter of the stopped length between the thumb and the bridge. In return, touch-four harmonics let the cello play securely above the treble staff, and they work on every string.</p>
+  <p>The thumb stops each of these. For another pitch on the same string, the cellist shifts the whole hand and sets the fourth again, a quarter of the way from the thumb to the bridge. Touch-four harmonics are secure above the treble staff on every string of the cello.</p>
   <h4>double bass</h4>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="bassTouch" role="img" aria-label="Double bass, written pitch, stopped E4 on the G string: touching A4 sounds E6, touching G sharp 4 sounds G sharp 6, touching G4 sounds B6, all written an octave above where they sound."></svg></div>
@@ -347,20 +335,20 @@
   </figure>
   <p>The G string is best for artificial harmonics; the D and A strings are less reliable, and the E string isn't used for them. From fifth position (written E4 on the G string), the 4th, 5th, and 6th partials are playable. Between seventh and tenth positions (written G4 to C5 on the G string), the 3rd partial is too.</p>
   <h4>upper limits</h4>
-  <p>Sevsay gives a practical upper limit for artificial harmonics on each instrument, while noting that higher ones are sometimes playable. For a harmonic near the top of the range, check it with a player.</p>
+  <p>Sevsay gives a practical upper limit for artificial harmonics on each instrument, and notes that higher ones are sometimes playable. Check a harmonic near the top of the range with a player.</p>
   <p class="src">Sevsay, pp. 55–57. Indiana University, <a href="https://isfee.music.indiana.edu/celloAH" target="_blank" rel="noopener">Cello: Artificial Harmonics</a>.</p>
 </article>
 
 <article class="mark" id="artificial-notation">
   <h3>writing them</h3>
-  <p>Write the stopped note as an ordinary note, with the touched note above it as a hollow diamond, both on the same stem. The stopped note shows the duration, and the diamond stays hollow. Both notes take ties and dots. The diamond takes no circle, since the circle means a harmonic written at its sounding pitch.</p>
+  <p>Write the stopped note as an ordinary note and the touched note above it as a hollow diamond, on the same stem. The stopped note shows the duration, and the diamond is hollow whatever the duration. Ties and dots are written on both notes. The diamond has no circle (see <a href="#natural-notation">near the bridge or near the nut</a>).</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="durations" role="img" aria-label="Violin: D5 with a diamond on G5 as two quarter notes, then a dotted half note, then C5 with a diamond on F5 as a whole note."></svg></div>
-    <figcaption>The stopped note carries the rhythm; the diamond stays hollow.</figcaption>
+    <figcaption>The stopped note shows the rhythm, and the diamond is hollow throughout.</figcaption>
   </figure>
-  <p>An artificial harmonic can be played on any string where both fingerings lie comfortably, so Sevsay doesn't name the string.</p>
+  <p>An artificial harmonic can be played on any string where the hand reaches both fingerings, and Sevsay doesn't name the string.</p>
   <h4>writing only the sounding pitch</h4>
-  <p>Gould describes another approach: every harmonic written at sounding pitch with a circle, natural or artificial, leaving the player to find the most secure fingering. It needs a statement in the score, since a circle usually suggests a natural harmonic, and it suits music with rehearsal time to work out the fingerings better than orchestral music. Sevsay considers it unprofessional to leave the decision to the player this way. Writing the fingering is the approach both of them recommend.</p>
+  <p>Gould describes another approach: every harmonic, natural or artificial, written at sounding pitch with a circle, and the player chooses the fingering. It needs a statement in the score, since a circle usually means a natural harmonic, and it suits music with rehearsal time for working out fingerings more than orchestral music. Sevsay considers it unprofessional to leave the fingering to the player. Both recommend writing the fingering.</p>
   <p class="src">Gould, pp. 413–414, 420. Sevsay, p. 56.</p>
 </article>
 
@@ -368,7 +356,7 @@
 
 <article class="mark" id="sounding">
   <h3>writing the sounding pitch</h3>
-  <p>Where harmonics may be unfamiliar, show the sounding pitch of any harmonic not written at pitch, so the player knows what you want and can choose another fingering if it suits the instrument better. Players know the natural harmonics and the touch-four artificial harmonics, and those don't need it.</p>
+  <p>Where harmonics may be unfamiliar, show the sounding pitch of any harmonic not written at pitch. The player then knows the intended pitch and can choose another fingering. Players know the natural harmonics and the touch-four artificial harmonics without it.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="soundBrackets" role="img" aria-label="Violin: G4 with a diamond on C5, followed by a small bracketed G6 under 8va; A4 with a diamond on D5, followed by a small bracketed A6 under 8va; a diamond on E5 on the A string, followed by a small bracketed E6."></svg></div>
     <figcaption>Sounding pitches as small bracketed notes after the fingerings, with the octave sign on the small note only.</figcaption>
@@ -376,9 +364,9 @@
   <ul>
     <li>Write the sounding pitch as a small notehead in brackets, directly above or after the fingered notes. Don't join it to their stem, or it reads as another note to play.</li>
     <li>A harmonic circle over the sounding pitch is possible but not needed.</li>
-    <li>Where a sounding pitch needs an octave sign, put it after the fingering, so the octave sign clearly doesn't apply to the fingered notes.</li>
+    <li>Where a sounding pitch needs an octave sign, put it after the fingering, so the octave sign doesn't cover the fingered notes.</li>
     <li>Keep the same clef for the fingering and the sounding pitch where possible. Where the sounding pitch needs another clef, give it a small clef in brackets, which doesn't affect the notes after it.</li>
-    <li>In a passage with many sounding pitches, put them on a small cue staff above the part, so they don't distort the spacing. Recurring ones can go in a footnote.</li>
+    <li>In a passage with many sounding pitches, write them on a small cue staff above the part, so they don't distort the spacing. Recurring ones can be given in a footnote.</li>
     <li>Gould also describes the reverse: the sounding pitches as the main notes, with the fingerings as small bracketed notes below or beside them, which leaves the player free to find other fingerings.</li>
   </ul>
   <p class="src">Gould, pp. 421–422. Sevsay, p. 56.</p>
@@ -386,18 +374,18 @@
 
 <article class="mark" id="double-stops">
   <h3>double-stopped harmonics</h3>
-  <p>Two artificial harmonics at once need the first finger to stop a fifth across two strings, with the other fingers touching the nodes. Sevsay's other way is to pair a natural harmonic with an artificial one. On the cello, double-stopped harmonics lie most easily on the D and A strings, with the thumb stopping both notes.</p>
+  <p>Two artificial harmonics at once need the first finger to stop a fifth across two strings, with the other fingers touching the nodes. Sevsay also pairs a natural harmonic with an artificial one. On the cello, double-stopped harmonics are easiest on the D and A strings, with the thumb stopping both notes.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="doubleStop" role="img" aria-label="Violin: two touch-four harmonics at once, A4 and D5 with D4 and G4, sounding D6 and A6; then D5 and G5 with G4 and C5, sounding G6 and D7. Each harmonic has its own stem, and the lower one is set to the right."></svg></div>
     <figcaption>Two touch-four harmonics a fifth apart, each on its own stem.</figcaption>
   </figure>
-  <p>Align each stopped note vertically with its own diamond. Separate stems for the two harmonics are clearest, and where two notes would collide, set the lower harmonic to the right. Sevsay keeps harmonic double stops for soloists; in the orchestra, divide them between players.</p>
+  <p>Align each stopped note vertically with its own diamond. Separate stems for the two harmonics are clearest; where two notes would collide, set the lower harmonic to the right. Sevsay limits harmonic double stops to soloists and divides them between players in the orchestra.</p>
   <p class="src">Gould, p. 421. Sevsay, p. 57.</p>
 </article>
 
 <article class="mark" id="bass-octave">
   <h3>the double bass octave</h3>
-  <p>Double bass harmonics are written an octave above where they sound, like the rest of the part, natural harmonics in the treble clef and the sounding pitches of artificial harmonics included. Gould finds the alternative, harmonics at actual pitch marked <i>suono reale</i> or <i>s.r.</i>, extremely confusing to read, though it appears in many editions. Sevsay gives <i>nota reale</i>, <i>suono reale</i>, or <i>loco</i> as the instruction for that alternative, for anyone who uses it. Clarify the octave with a footnote on the page, or an 8 under the clef.</p>
+  <p>Double bass harmonics are written an octave above where they sound, like the rest of the part, natural harmonics in the treble clef and the sounding pitches of artificial harmonics included. Gould finds the alternative, harmonics at actual pitch marked <i>suono reale</i> or <i>s.r.</i>, extremely confusing to read, though it appears in many editions. Sevsay gives <i>nota reale</i>, <i>suono reale</i>, or <i>loco</i> as the instruction for that alternative. Show the octave with a footnote on the page or an 8 under the clef.</p>
   <p>Where the fourth string may have an extension and a natural harmonic is fingered in a low position, give the pitch of the open string as well, so it's clear which string is meant.</p>
   <p class="src">Gould, p. 423. Sevsay, p. 49.</p>
 </article>
@@ -406,7 +394,7 @@
 
 <article class="mark" id="harm-gliss">
   <h3>harmonic glissandos</h3>
-  <p>A finger sliding lightly along a bowed string picks up the harmonic series of that string, one partial after another. Name the string and write <i>harm. gliss.</i>; the pitches in between don't need to be written. To have the harmonics sound in a particular rhythm, write each one out.</p>
+  <p>A finger sliding lightly along a bowed string sounds the harmonics of that string, one partial after another. Name the string and write <i>harm. gliss.</i>; the pitches in between don't need to be written. For the harmonics to sound in a particular rhythm, write each one out.</p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="natGliss" role="img" aria-label="Violin D string: a glissando line marked harm. gliss. from D4 up to A6, which has a circle."></svg></div>
     <figcaption>A natural harmonic glissando on the D string, up to the 6th partial.</figcaption>
@@ -421,7 +409,7 @@
 
 <article class="mark" id="half-harmonics">
   <h3>half-harmonics</h3>
-  <p>A finger pressing less than a full stop and more than a harmonic touch gives an unstable sound, mostly overtones. Gould writes it with a half-filled diamond and explains it in words at its first appearance: <i>half-stop</i>, <i>half-harm.</i>, or <i>reduce normal pressure</i>. The sign is hard to read on the staff, so he confirms it by following it with an ordinary harmonic.</p>
+  <p>A finger pressing less than a full stop and more than a harmonic touch gives an unstable sound, mostly upper partials. Gould writes it with a half-filled diamond and explains it in words at its first appearance: <i>half-stop</i>, <i>half-harm.</i>, or <i>reduce normal pressure</i>. The sign is hard to read on the staff, and Gould marks the return to an ordinary harmonic with <i>ord. harm.</i></p>
   <figure class="notation">
     <div class="staffwrap"><svg data-fig="halfHarm" role="img" aria-label="Violin A string: E5 as a half-filled diamond under half-harm., then E5 as a hollow diamond under ord. harm."></svg></div>
     <figcaption>Gould's half-harmonic, then an ordinary harmonic.</figcaption>
@@ -440,9 +428,9 @@
     <thead><tr><th>technique</th><th>how it's played</th><th>what to know</th></tr></thead>
     <tbody>
       <tr><td>pizzicato harmonics</td><td>The left hand touches a node and the right hand plucks.</td><td>A quiet sound with little color. Weak on the violin; good on the viola's G and C strings, the cello, and the double bass, whose longer strings ring better.</td></tr>
-      <tr><td>harmonic and fundamental alternating</td><td>The touching finger lifts and touches again.</td><td>The harmonic rings on into the next note, so it can't be fast, and it's no substitute for a tremolo.</td></tr>
+      <tr><td>harmonic and fundamental alternating</td><td>The touching finger lifts and touches again.</td><td>The harmonic rings into the next note, so the alternation is slow, and it isn't a tremolo.</td></tr>
       <tr><td>timbre modulation</td><td>One pitch played with changing fingerings and positions, natural and artificial.</td><td>The pitch stays and the color changes. A favorite of double bass players. Not fast.</td></tr>
-      <tr><td>a harmonic on a harmonic</td><td>The first finger touches a node of the open string, and another finger touches, usually a fourth away, a node of that harmonic.</td><td>A very dull harmonic without brilliance. Written with two hollow diamonds; show the string with a note of the right value, since hollow diamonds hide the rhythm.</td></tr>
+      <tr><td>a harmonic on a harmonic</td><td>The first finger touches a node of the open string, and another finger touches, usually a fourth away, a node of that harmonic.</td><td>A dull harmonic. Written with two hollow diamonds; show the string with a note of the right value, since hollow diamonds don't show the rhythm.</td></tr>
       <tr><td>the highest harmonic</td><td>The player touches the highest node they can find on the instrument or string.</td><td>The pitch depends on the player; say so in words.</td></tr>
       <tr><td>bent harmonic</td><td>Cello or double bass: one finger touches a natural harmonic while another pulls the string to the side, bowed normally.</td><td>A harmonic with the distorted quality of a bent note.</td></tr>
     </tbody>
@@ -453,8 +441,8 @@
 
 <article class="mark" id="sound">
   <h3>sound and use</h3>
-  <p>Sevsay describes the sound of harmonics as isolated, thin, whistling, silvery, and flute-like. Bowing is usually in the upper or middle third of the bow; at the frog, harmonics sound raw, which can be a special effect. Pizzicato harmonics are possible, though rare.</p>
-  <p>Natural harmonics are played on an open string, so they can't take vibrato; the contrast between a stopped note with vibrato and the airy, vibrato-free harmonic at the same pitch is easy to hear. Artificial harmonics can be played with vibrato or without.</p>
+  <p>Sevsay describes the sound of harmonics as isolated, thin, whistling, silvery, and flute-like. Bowing is usually in the upper or middle third of the bow; at the frog, harmonics sound raw, which Sevsay lists as a special effect.</p>
+  <p>Natural harmonics are played on an open string, so they can't be played with vibrato. Against a stopped note with vibrato at the same pitch, the vibrato-free harmonic is easy to hear.</p>
   <p>The open strings of the four instruments are on the <a href="instruments.html">instruments page</a>, and the signs for harmonics, string names, and other string techniques are on the <a href="markings.html#strings-techniques">notation markings page</a>.</p>
   <p class="src">Sevsay, p. 48. Indiana University, <a href="https://isfee.music.indiana.edu/celloNH" target="_blank" rel="noopener">Cello: Natural Harmonics</a>.</p>
 </article>
@@ -953,7 +941,7 @@ function update() {
   const frac = `${state.k}/${state.n}`, back = `${state.n - state.k}/${state.n}`;
   const bassNote = ins.written ? ' Double bass pitches here are written, an octave above where they sound.' : '';
   let how;
-  if (state.n === 2) how = 'Write the sounding pitch with a small circle above it. The octave harmonic is the one harmonic that sounds where it is fingered, so it needs no diamond.';
+  if (state.n === 2) how = "Write the sounding pitch with a small circle above it. The octave harmonic sounds where it's fingered, so it needs no diamond.";
   else if (nd.atPitch) how = `Write the sounding pitch with a small circle above it, and name the string (${roman}) if the pitch could be found on another one.`;
   else how = `Write a hollow diamond on ${pname(wTouch)}, the pitch the finger would stop at that point, and name the string (${roman}). Add the sounding pitch in brackets where players may not know the harmonic.`;
   const touchInt = intervalName(nd.touch.semis);
