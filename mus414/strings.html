@@ -42,6 +42,23 @@
     article.mark table { font-size: 0.9rem; }
     article.mark td:first-child { white-space: nowrap; }
 
+    .fingerboards { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; margin: 1rem 0 1.6rem; }
+    figure.fingerboard { margin: 0; text-align: left; }
+    figure.fingerboard .staffwrap { overflow-x: auto; }
+    figure.fingerboard svg { display: block; max-width: none; height: auto; background: var(--bg); border: 1px solid var(--rule); }
+    figure.fingerboard figcaption { text-align: left; font-size: 0.8rem; color: var(--ink-faint); margin-top: 0.3rem; }
+    .fb-string { stroke: var(--ink); stroke-width: 1.2; }
+    .fb-edge { stroke: var(--ink-soft); stroke-width: 1; }
+    .fb-nut { fill: var(--ink); }
+    .fb-dot { fill: var(--ink); }
+    .fb-row { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; }
+    .fb-row.alt { stroke: var(--ink-faint); }
+    .fb-row.faint { stroke: var(--rule); stroke-dasharray: none; }
+    .fb-note { fill: var(--ink-soft); font-family: var(--mono); font-size: 10.5px; }
+    .fb-open { fill: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 700; }
+    .fb-label { fill: var(--accent); font-family: var(--mono); font-size: 11px; }
+    .fb-label.alt { fill: var(--ink-faint); }
+    .fb-head { fill: var(--ink-faint); font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
     main table { font-size: 0.9rem; }
     main h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.4rem 0 0; }
     main dl.vocab { margin: 1rem 0 1.6rem; }
@@ -117,6 +134,513 @@
   <dt>string numbers</dt>
   <dd>Roman numerals name the strings from the highest down: on the violin, I is the E string and IV the G string. <i>sul G</i> (or IV) means play the passage on the G string.</dd>
 </dl>
+
+<h4 id="fingering-charts">fingering in the lower positions</h4>
+<p>Each chart reads down the fingerboard from the nut, one row per half step. The left column gives the finger for each row in first position, with the alternatives in grey. The right column marks the row of the first finger in each position. Fingering is the same on the violin and the viola, a fifth apart. On the cello the four fingers span a minor third in first position, and on the double bass a whole step, with the third finger used together with the fourth through the fifth position. Cello methods number the positions in different ways; the numbers here follow Adler.</p>
+<div class="fingerboards">
+  <figure class="fingerboard">
+    <div class="staffwrap">
+<svg class="fb" id="fb-violin" viewBox="0 0 430 428" width="430" height="428" role="img" aria-label="violin fingering, lower positions">
+<text class="fb-head" x="108" y="22" text-anchor="end">first position</text>
+<text class="fb-head" x="338" y="22">position</text>
+<text class="fb-open" x="142" y="40" text-anchor="middle">G</text>
+<text class="fb-open" x="196" y="40" text-anchor="middle">D</text>
+<text class="fb-open" x="250" y="40" text-anchor="middle">A</text>
+<text class="fb-open" x="304" y="40" text-anchor="middle">E</text>
+<line class="fb-edge" x1="120" y1="58" x2="112" y2="422"/>
+<line class="fb-edge" x1="326" y1="58" x2="334" y2="422"/>
+<rect class="fb-nut" x="116" y="52" width="214" height="6"/>
+<line class="fb-string" x1="142" y1="58" x2="142" y2="422"/>
+<line class="fb-string" x1="196" y1="58" x2="196" y2="422"/>
+<line class="fb-string" x1="250" y1="58" x2="250" y2="422"/>
+<line class="fb-string" x1="304" y1="58" x2="304" y2="422"/>
+<line class="fb-row alt" x1="112" y1="96" x2="128" y2="96"/>
+<text class="fb-label alt" x="108" y="100" text-anchor="end">1, half pos.</text>
+<line class="fb-row faint" x1="142" y1="96" x2="304" y2="96"/>
+<circle class="fb-dot" cx="142" cy="96" r="3.2"/>
+<text class="fb-note" x="136" y="91" text-anchor="end">A♭</text>
+<text class="fb-note" x="136" y="109" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="196" cy="96" r="3.2"/>
+<text class="fb-note" x="190" y="91" text-anchor="end">E♭</text>
+<text class="fb-note" x="190" y="109" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="250" cy="96" r="3.2"/>
+<text class="fb-note" x="244" y="91" text-anchor="end">B♭</text>
+<text class="fb-note" x="244" y="109" text-anchor="end">A♯</text>
+<circle class="fb-dot" cx="304" cy="96" r="3.2"/>
+<text class="fb-note" x="298" y="91" text-anchor="end">F</text>
+<line class="fb-row" x1="112" y1="134" x2="128" y2="134"/>
+<text class="fb-label" x="108" y="138" text-anchor="end">1</text>
+<line class="fb-row" x1="318" y1="134" x2="334" y2="134"/>
+<text class="fb-label" x="338" y="138">1st</text>
+<line class="fb-row faint" x1="142" y1="134" x2="304" y2="134"/>
+<circle class="fb-dot" cx="142" cy="134" r="3.2"/>
+<text class="fb-note" x="136" y="129" text-anchor="end">A</text>
+<circle class="fb-dot" cx="196" cy="134" r="3.2"/>
+<text class="fb-note" x="190" y="129" text-anchor="end">E</text>
+<circle class="fb-dot" cx="250" cy="134" r="3.2"/>
+<text class="fb-note" x="244" y="129" text-anchor="end">B</text>
+<circle class="fb-dot" cx="304" cy="134" r="3.2"/>
+<text class="fb-note" x="298" y="129" text-anchor="end">G♭</text>
+<text class="fb-note" x="298" y="147" text-anchor="end">F♯</text>
+<line class="fb-row alt" x1="112" y1="172" x2="128" y2="172"/>
+<text class="fb-label alt" x="108" y="176" text-anchor="end">2, low</text>
+<line class="fb-row faint" x1="142" y1="172" x2="304" y2="172"/>
+<circle class="fb-dot" cx="142" cy="172" r="3.2"/>
+<text class="fb-note" x="136" y="167" text-anchor="end">B♭</text>
+<text class="fb-note" x="136" y="185" text-anchor="end">A♯</text>
+<circle class="fb-dot" cx="196" cy="172" r="3.2"/>
+<text class="fb-note" x="190" y="167" text-anchor="end">F</text>
+<circle class="fb-dot" cx="250" cy="172" r="3.2"/>
+<text class="fb-note" x="244" y="167" text-anchor="end">C</text>
+<circle class="fb-dot" cx="304" cy="172" r="3.2"/>
+<text class="fb-note" x="298" y="167" text-anchor="end">G</text>
+<line class="fb-row" x1="112" y1="210" x2="128" y2="210"/>
+<text class="fb-label" x="108" y="214" text-anchor="end">2, high</text>
+<line class="fb-row" x1="318" y1="210" x2="334" y2="210"/>
+<text class="fb-label" x="338" y="214">2nd</text>
+<line class="fb-row faint" x1="142" y1="210" x2="304" y2="210"/>
+<circle class="fb-dot" cx="142" cy="210" r="3.2"/>
+<text class="fb-note" x="136" y="205" text-anchor="end">B</text>
+<circle class="fb-dot" cx="196" cy="210" r="3.2"/>
+<text class="fb-note" x="190" y="205" text-anchor="end">G♭</text>
+<text class="fb-note" x="190" y="223" text-anchor="end">F♯</text>
+<circle class="fb-dot" cx="250" cy="210" r="3.2"/>
+<text class="fb-note" x="244" y="205" text-anchor="end">D♭</text>
+<text class="fb-note" x="244" y="223" text-anchor="end">C♯</text>
+<circle class="fb-dot" cx="304" cy="210" r="3.2"/>
+<text class="fb-note" x="298" y="205" text-anchor="end">A♭</text>
+<text class="fb-note" x="298" y="223" text-anchor="end">G♯</text>
+<line class="fb-row" x1="112" y1="248" x2="128" y2="248"/>
+<text class="fb-label" x="108" y="252" text-anchor="end">3</text>
+<line class="fb-row" x1="318" y1="248" x2="334" y2="248"/>
+<text class="fb-label" x="338" y="252">3rd</text>
+<line class="fb-row faint" x1="142" y1="248" x2="304" y2="248"/>
+<circle class="fb-dot" cx="142" cy="248" r="3.2"/>
+<text class="fb-note" x="136" y="243" text-anchor="end">C</text>
+<circle class="fb-dot" cx="196" cy="248" r="3.2"/>
+<text class="fb-note" x="190" y="243" text-anchor="end">G</text>
+<circle class="fb-dot" cx="250" cy="248" r="3.2"/>
+<text class="fb-note" x="244" y="243" text-anchor="end">D</text>
+<circle class="fb-dot" cx="304" cy="248" r="3.2"/>
+<text class="fb-note" x="298" y="243" text-anchor="end">A</text>
+<line class="fb-row alt" x1="112" y1="286" x2="128" y2="286"/>
+<text class="fb-label alt" x="108" y="290" text-anchor="end">3, high</text>
+<line class="fb-row faint" x1="142" y1="286" x2="304" y2="286"/>
+<circle class="fb-dot" cx="142" cy="286" r="3.2"/>
+<text class="fb-note" x="136" y="281" text-anchor="end">D♭</text>
+<text class="fb-note" x="136" y="299" text-anchor="end">C♯</text>
+<circle class="fb-dot" cx="196" cy="286" r="3.2"/>
+<text class="fb-note" x="190" y="281" text-anchor="end">A♭</text>
+<text class="fb-note" x="190" y="299" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="250" cy="286" r="3.2"/>
+<text class="fb-note" x="244" y="281" text-anchor="end">E♭</text>
+<text class="fb-note" x="244" y="299" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="304" cy="286" r="3.2"/>
+<text class="fb-note" x="298" y="281" text-anchor="end">B♭</text>
+<text class="fb-note" x="298" y="299" text-anchor="end">A♯</text>
+<line class="fb-row" x1="112" y1="324" x2="128" y2="324"/>
+<text class="fb-label" x="108" y="328" text-anchor="end">4</text>
+<line class="fb-row" x1="318" y1="324" x2="334" y2="324"/>
+<text class="fb-label" x="338" y="328">4th</text>
+<line class="fb-row faint" x1="142" y1="324" x2="304" y2="324"/>
+<circle class="fb-dot" cx="142" cy="324" r="3.2"/>
+<text class="fb-note" x="136" y="319" text-anchor="end">D</text>
+<circle class="fb-dot" cx="196" cy="324" r="3.2"/>
+<text class="fb-note" x="190" y="319" text-anchor="end">A</text>
+<circle class="fb-dot" cx="250" cy="324" r="3.2"/>
+<text class="fb-note" x="244" y="319" text-anchor="end">E</text>
+<circle class="fb-dot" cx="304" cy="324" r="3.2"/>
+<text class="fb-note" x="298" y="319" text-anchor="end">B</text>
+<circle class="fb-dot" cx="142" cy="362" r="3.2"/>
+<text class="fb-note" x="136" y="357" text-anchor="end">E♭</text>
+<text class="fb-note" x="136" y="375" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="196" cy="362" r="3.2"/>
+<text class="fb-note" x="190" y="357" text-anchor="end">B♭</text>
+<text class="fb-note" x="190" y="375" text-anchor="end">A♯</text>
+<circle class="fb-dot" cx="250" cy="362" r="3.2"/>
+<text class="fb-note" x="244" y="357" text-anchor="end">F</text>
+<circle class="fb-dot" cx="304" cy="362" r="3.2"/>
+<text class="fb-note" x="298" y="357" text-anchor="end">C</text>
+<line class="fb-row" x1="318" y1="400" x2="334" y2="400"/>
+<text class="fb-label" x="338" y="404">5th</text>
+<line class="fb-row faint" x1="142" y1="400" x2="304" y2="400"/>
+<circle class="fb-dot" cx="142" cy="400" r="3.2"/>
+<text class="fb-note" x="136" y="395" text-anchor="end">E</text>
+<circle class="fb-dot" cx="196" cy="400" r="3.2"/>
+<text class="fb-note" x="190" y="395" text-anchor="end">B</text>
+<circle class="fb-dot" cx="250" cy="400" r="3.2"/>
+<text class="fb-note" x="244" y="395" text-anchor="end">G♭</text>
+<text class="fb-note" x="244" y="413" text-anchor="end">F♯</text>
+<circle class="fb-dot" cx="304" cy="400" r="3.2"/>
+<text class="fb-note" x="298" y="395" text-anchor="end">D♭</text>
+<text class="fb-note" x="298" y="413" text-anchor="end">C♯</text>
+</svg>
+    </div>
+    <figcaption>violin</figcaption>
+  </figure>
+  <figure class="fingerboard">
+    <div class="staffwrap">
+<svg class="fb" id="fb-viola" viewBox="0 0 430 428" width="430" height="428" role="img" aria-label="viola fingering, lower positions">
+<text class="fb-head" x="108" y="22" text-anchor="end">first position</text>
+<text class="fb-head" x="338" y="22">position</text>
+<text class="fb-open" x="142" y="40" text-anchor="middle">C</text>
+<text class="fb-open" x="196" y="40" text-anchor="middle">G</text>
+<text class="fb-open" x="250" y="40" text-anchor="middle">D</text>
+<text class="fb-open" x="304" y="40" text-anchor="middle">A</text>
+<line class="fb-edge" x1="120" y1="58" x2="112" y2="422"/>
+<line class="fb-edge" x1="326" y1="58" x2="334" y2="422"/>
+<rect class="fb-nut" x="116" y="52" width="214" height="6"/>
+<line class="fb-string" x1="142" y1="58" x2="142" y2="422"/>
+<line class="fb-string" x1="196" y1="58" x2="196" y2="422"/>
+<line class="fb-string" x1="250" y1="58" x2="250" y2="422"/>
+<line class="fb-string" x1="304" y1="58" x2="304" y2="422"/>
+<line class="fb-row alt" x1="112" y1="96" x2="128" y2="96"/>
+<text class="fb-label alt" x="108" y="100" text-anchor="end">1, half pos.</text>
+<line class="fb-row faint" x1="142" y1="96" x2="304" y2="96"/>
+<circle class="fb-dot" cx="142" cy="96" r="3.2"/>
+<text class="fb-note" x="136" y="91" text-anchor="end">D♭</text>
+<text class="fb-note" x="136" y="109" text-anchor="end">C♯</text>
+<circle class="fb-dot" cx="196" cy="96" r="3.2"/>
+<text class="fb-note" x="190" y="91" text-anchor="end">A♭</text>
+<text class="fb-note" x="190" y="109" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="250" cy="96" r="3.2"/>
+<text class="fb-note" x="244" y="91" text-anchor="end">E♭</text>
+<text class="fb-note" x="244" y="109" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="304" cy="96" r="3.2"/>
+<text class="fb-note" x="298" y="91" text-anchor="end">B♭</text>
+<text class="fb-note" x="298" y="109" text-anchor="end">A♯</text>
+<line class="fb-row" x1="112" y1="134" x2="128" y2="134"/>
+<text class="fb-label" x="108" y="138" text-anchor="end">1</text>
+<line class="fb-row" x1="318" y1="134" x2="334" y2="134"/>
+<text class="fb-label" x="338" y="138">1st</text>
+<line class="fb-row faint" x1="142" y1="134" x2="304" y2="134"/>
+<circle class="fb-dot" cx="142" cy="134" r="3.2"/>
+<text class="fb-note" x="136" y="129" text-anchor="end">D</text>
+<circle class="fb-dot" cx="196" cy="134" r="3.2"/>
+<text class="fb-note" x="190" y="129" text-anchor="end">A</text>
+<circle class="fb-dot" cx="250" cy="134" r="3.2"/>
+<text class="fb-note" x="244" y="129" text-anchor="end">E</text>
+<circle class="fb-dot" cx="304" cy="134" r="3.2"/>
+<text class="fb-note" x="298" y="129" text-anchor="end">B</text>
+<line class="fb-row alt" x1="112" y1="172" x2="128" y2="172"/>
+<text class="fb-label alt" x="108" y="176" text-anchor="end">2, low</text>
+<line class="fb-row faint" x1="142" y1="172" x2="304" y2="172"/>
+<circle class="fb-dot" cx="142" cy="172" r="3.2"/>
+<text class="fb-note" x="136" y="167" text-anchor="end">E♭</text>
+<text class="fb-note" x="136" y="185" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="196" cy="172" r="3.2"/>
+<text class="fb-note" x="190" y="167" text-anchor="end">B♭</text>
+<text class="fb-note" x="190" y="185" text-anchor="end">A♯</text>
+<circle class="fb-dot" cx="250" cy="172" r="3.2"/>
+<text class="fb-note" x="244" y="167" text-anchor="end">F</text>
+<circle class="fb-dot" cx="304" cy="172" r="3.2"/>
+<text class="fb-note" x="298" y="167" text-anchor="end">C</text>
+<line class="fb-row" x1="112" y1="210" x2="128" y2="210"/>
+<text class="fb-label" x="108" y="214" text-anchor="end">2, high</text>
+<line class="fb-row" x1="318" y1="210" x2="334" y2="210"/>
+<text class="fb-label" x="338" y="214">2nd</text>
+<line class="fb-row faint" x1="142" y1="210" x2="304" y2="210"/>
+<circle class="fb-dot" cx="142" cy="210" r="3.2"/>
+<text class="fb-note" x="136" y="205" text-anchor="end">E</text>
+<circle class="fb-dot" cx="196" cy="210" r="3.2"/>
+<text class="fb-note" x="190" y="205" text-anchor="end">B</text>
+<circle class="fb-dot" cx="250" cy="210" r="3.2"/>
+<text class="fb-note" x="244" y="205" text-anchor="end">G♭</text>
+<text class="fb-note" x="244" y="223" text-anchor="end">F♯</text>
+<circle class="fb-dot" cx="304" cy="210" r="3.2"/>
+<text class="fb-note" x="298" y="205" text-anchor="end">D♭</text>
+<text class="fb-note" x="298" y="223" text-anchor="end">C♯</text>
+<line class="fb-row" x1="112" y1="248" x2="128" y2="248"/>
+<text class="fb-label" x="108" y="252" text-anchor="end">3</text>
+<line class="fb-row" x1="318" y1="248" x2="334" y2="248"/>
+<text class="fb-label" x="338" y="252">3rd</text>
+<line class="fb-row faint" x1="142" y1="248" x2="304" y2="248"/>
+<circle class="fb-dot" cx="142" cy="248" r="3.2"/>
+<text class="fb-note" x="136" y="243" text-anchor="end">F</text>
+<circle class="fb-dot" cx="196" cy="248" r="3.2"/>
+<text class="fb-note" x="190" y="243" text-anchor="end">C</text>
+<circle class="fb-dot" cx="250" cy="248" r="3.2"/>
+<text class="fb-note" x="244" y="243" text-anchor="end">G</text>
+<circle class="fb-dot" cx="304" cy="248" r="3.2"/>
+<text class="fb-note" x="298" y="243" text-anchor="end">D</text>
+<line class="fb-row alt" x1="112" y1="286" x2="128" y2="286"/>
+<text class="fb-label alt" x="108" y="290" text-anchor="end">3, high</text>
+<line class="fb-row faint" x1="142" y1="286" x2="304" y2="286"/>
+<circle class="fb-dot" cx="142" cy="286" r="3.2"/>
+<text class="fb-note" x="136" y="281" text-anchor="end">G♭</text>
+<text class="fb-note" x="136" y="299" text-anchor="end">F♯</text>
+<circle class="fb-dot" cx="196" cy="286" r="3.2"/>
+<text class="fb-note" x="190" y="281" text-anchor="end">D♭</text>
+<text class="fb-note" x="190" y="299" text-anchor="end">C♯</text>
+<circle class="fb-dot" cx="250" cy="286" r="3.2"/>
+<text class="fb-note" x="244" y="281" text-anchor="end">A♭</text>
+<text class="fb-note" x="244" y="299" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="304" cy="286" r="3.2"/>
+<text class="fb-note" x="298" y="281" text-anchor="end">E♭</text>
+<text class="fb-note" x="298" y="299" text-anchor="end">D♯</text>
+<line class="fb-row" x1="112" y1="324" x2="128" y2="324"/>
+<text class="fb-label" x="108" y="328" text-anchor="end">4</text>
+<line class="fb-row" x1="318" y1="324" x2="334" y2="324"/>
+<text class="fb-label" x="338" y="328">4th</text>
+<line class="fb-row faint" x1="142" y1="324" x2="304" y2="324"/>
+<circle class="fb-dot" cx="142" cy="324" r="3.2"/>
+<text class="fb-note" x="136" y="319" text-anchor="end">G</text>
+<circle class="fb-dot" cx="196" cy="324" r="3.2"/>
+<text class="fb-note" x="190" y="319" text-anchor="end">D</text>
+<circle class="fb-dot" cx="250" cy="324" r="3.2"/>
+<text class="fb-note" x="244" y="319" text-anchor="end">A</text>
+<circle class="fb-dot" cx="304" cy="324" r="3.2"/>
+<text class="fb-note" x="298" y="319" text-anchor="end">E</text>
+<circle class="fb-dot" cx="142" cy="362" r="3.2"/>
+<text class="fb-note" x="136" y="357" text-anchor="end">A♭</text>
+<text class="fb-note" x="136" y="375" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="196" cy="362" r="3.2"/>
+<text class="fb-note" x="190" y="357" text-anchor="end">E♭</text>
+<text class="fb-note" x="190" y="375" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="250" cy="362" r="3.2"/>
+<text class="fb-note" x="244" y="357" text-anchor="end">B♭</text>
+<text class="fb-note" x="244" y="375" text-anchor="end">A♯</text>
+<circle class="fb-dot" cx="304" cy="362" r="3.2"/>
+<text class="fb-note" x="298" y="357" text-anchor="end">F</text>
+<line class="fb-row" x1="318" y1="400" x2="334" y2="400"/>
+<text class="fb-label" x="338" y="404">5th</text>
+<line class="fb-row faint" x1="142" y1="400" x2="304" y2="400"/>
+<circle class="fb-dot" cx="142" cy="400" r="3.2"/>
+<text class="fb-note" x="136" y="395" text-anchor="end">A</text>
+<circle class="fb-dot" cx="196" cy="400" r="3.2"/>
+<text class="fb-note" x="190" y="395" text-anchor="end">E</text>
+<circle class="fb-dot" cx="250" cy="400" r="3.2"/>
+<text class="fb-note" x="244" y="395" text-anchor="end">B</text>
+<circle class="fb-dot" cx="304" cy="400" r="3.2"/>
+<text class="fb-note" x="298" y="395" text-anchor="end">G♭</text>
+<text class="fb-note" x="298" y="413" text-anchor="end">F♯</text>
+</svg>
+    </div>
+    <figcaption>viola</figcaption>
+  </figure>
+  <figure class="fingerboard">
+    <div class="staffwrap">
+<svg class="fb" id="fb-cello" viewBox="0 0 430 428" width="430" height="428" role="img" aria-label="cello fingering, lower positions">
+<text class="fb-head" x="108" y="22" text-anchor="end">first position</text>
+<text class="fb-head" x="338" y="22">position</text>
+<text class="fb-open" x="142" y="40" text-anchor="middle">C</text>
+<text class="fb-open" x="196" y="40" text-anchor="middle">G</text>
+<text class="fb-open" x="250" y="40" text-anchor="middle">D</text>
+<text class="fb-open" x="304" y="40" text-anchor="middle">A</text>
+<line class="fb-edge" x1="120" y1="58" x2="112" y2="422"/>
+<line class="fb-edge" x1="326" y1="58" x2="334" y2="422"/>
+<rect class="fb-nut" x="116" y="52" width="214" height="6"/>
+<line class="fb-string" x1="142" y1="58" x2="142" y2="422"/>
+<line class="fb-string" x1="196" y1="58" x2="196" y2="422"/>
+<line class="fb-string" x1="250" y1="58" x2="250" y2="422"/>
+<line class="fb-string" x1="304" y1="58" x2="304" y2="422"/>
+<line class="fb-row alt" x1="112" y1="96" x2="128" y2="96"/>
+<text class="fb-label alt" x="108" y="100" text-anchor="end">1, half pos.</text>
+<line class="fb-row faint" x1="142" y1="96" x2="304" y2="96"/>
+<circle class="fb-dot" cx="142" cy="96" r="3.2"/>
+<text class="fb-note" x="136" y="91" text-anchor="end">D♭</text>
+<text class="fb-note" x="136" y="109" text-anchor="end">C♯</text>
+<circle class="fb-dot" cx="196" cy="96" r="3.2"/>
+<text class="fb-note" x="190" y="91" text-anchor="end">A♭</text>
+<text class="fb-note" x="190" y="109" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="250" cy="96" r="3.2"/>
+<text class="fb-note" x="244" y="91" text-anchor="end">E♭</text>
+<text class="fb-note" x="244" y="109" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="304" cy="96" r="3.2"/>
+<text class="fb-note" x="298" y="91" text-anchor="end">B♭</text>
+<text class="fb-note" x="298" y="109" text-anchor="end">A♯</text>
+<line class="fb-row" x1="112" y1="134" x2="128" y2="134"/>
+<text class="fb-label" x="108" y="138" text-anchor="end">1</text>
+<line class="fb-row" x1="318" y1="134" x2="334" y2="134"/>
+<text class="fb-label" x="338" y="138">1st</text>
+<line class="fb-row faint" x1="142" y1="134" x2="304" y2="134"/>
+<circle class="fb-dot" cx="142" cy="134" r="3.2"/>
+<text class="fb-note" x="136" y="129" text-anchor="end">D</text>
+<circle class="fb-dot" cx="196" cy="134" r="3.2"/>
+<text class="fb-note" x="190" y="129" text-anchor="end">A</text>
+<circle class="fb-dot" cx="250" cy="134" r="3.2"/>
+<text class="fb-note" x="244" y="129" text-anchor="end">E</text>
+<circle class="fb-dot" cx="304" cy="134" r="3.2"/>
+<text class="fb-note" x="298" y="129" text-anchor="end">B</text>
+<line class="fb-row" x1="112" y1="172" x2="128" y2="172"/>
+<text class="fb-label" x="108" y="176" text-anchor="end">2</text>
+<line class="fb-row faint" x1="142" y1="172" x2="304" y2="172"/>
+<circle class="fb-dot" cx="142" cy="172" r="3.2"/>
+<text class="fb-note" x="136" y="167" text-anchor="end">E♭</text>
+<text class="fb-note" x="136" y="185" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="196" cy="172" r="3.2"/>
+<text class="fb-note" x="190" y="167" text-anchor="end">B♭</text>
+<text class="fb-note" x="190" y="185" text-anchor="end">A♯</text>
+<circle class="fb-dot" cx="250" cy="172" r="3.2"/>
+<text class="fb-note" x="244" y="167" text-anchor="end">F</text>
+<circle class="fb-dot" cx="304" cy="172" r="3.2"/>
+<text class="fb-note" x="298" y="167" text-anchor="end">C</text>
+<line class="fb-row" x1="112" y1="210" x2="128" y2="210"/>
+<text class="fb-label" x="108" y="214" text-anchor="end">3</text>
+<line class="fb-row" x1="318" y1="210" x2="334" y2="210"/>
+<text class="fb-label" x="338" y="214">2nd</text>
+<line class="fb-row faint" x1="142" y1="210" x2="304" y2="210"/>
+<circle class="fb-dot" cx="142" cy="210" r="3.2"/>
+<text class="fb-note" x="136" y="205" text-anchor="end">E</text>
+<circle class="fb-dot" cx="196" cy="210" r="3.2"/>
+<text class="fb-note" x="190" y="205" text-anchor="end">B</text>
+<circle class="fb-dot" cx="250" cy="210" r="3.2"/>
+<text class="fb-note" x="244" y="205" text-anchor="end">G♭</text>
+<text class="fb-note" x="244" y="223" text-anchor="end">F♯</text>
+<circle class="fb-dot" cx="304" cy="210" r="3.2"/>
+<text class="fb-note" x="298" y="205" text-anchor="end">D♭</text>
+<text class="fb-note" x="298" y="223" text-anchor="end">C♯</text>
+<line class="fb-row" x1="112" y1="248" x2="128" y2="248"/>
+<text class="fb-label" x="108" y="252" text-anchor="end">4</text>
+<line class="fb-row" x1="318" y1="248" x2="334" y2="248"/>
+<text class="fb-label" x="338" y="252">3rd</text>
+<line class="fb-row faint" x1="142" y1="248" x2="304" y2="248"/>
+<circle class="fb-dot" cx="142" cy="248" r="3.2"/>
+<text class="fb-note" x="136" y="243" text-anchor="end">F</text>
+<circle class="fb-dot" cx="196" cy="248" r="3.2"/>
+<text class="fb-note" x="190" y="243" text-anchor="end">C</text>
+<circle class="fb-dot" cx="250" cy="248" r="3.2"/>
+<text class="fb-note" x="244" y="243" text-anchor="end">G</text>
+<circle class="fb-dot" cx="304" cy="248" r="3.2"/>
+<text class="fb-note" x="298" y="243" text-anchor="end">D</text>
+<line class="fb-row alt" x1="112" y1="286" x2="128" y2="286"/>
+<text class="fb-label alt" x="108" y="290" text-anchor="end">4, extended</text>
+<line class="fb-row faint" x1="142" y1="286" x2="304" y2="286"/>
+<circle class="fb-dot" cx="142" cy="286" r="3.2"/>
+<text class="fb-note" x="136" y="281" text-anchor="end">G♭</text>
+<text class="fb-note" x="136" y="299" text-anchor="end">F♯</text>
+<circle class="fb-dot" cx="196" cy="286" r="3.2"/>
+<text class="fb-note" x="190" y="281" text-anchor="end">D♭</text>
+<text class="fb-note" x="190" y="299" text-anchor="end">C♯</text>
+<circle class="fb-dot" cx="250" cy="286" r="3.2"/>
+<text class="fb-note" x="244" y="281" text-anchor="end">A♭</text>
+<text class="fb-note" x="244" y="299" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="304" cy="286" r="3.2"/>
+<text class="fb-note" x="298" y="281" text-anchor="end">E♭</text>
+<text class="fb-note" x="298" y="299" text-anchor="end">D♯</text>
+<line class="fb-row" x1="318" y1="324" x2="334" y2="324"/>
+<text class="fb-label" x="338" y="328">4th</text>
+<line class="fb-row faint" x1="142" y1="324" x2="304" y2="324"/>
+<circle class="fb-dot" cx="142" cy="324" r="3.2"/>
+<text class="fb-note" x="136" y="319" text-anchor="end">G</text>
+<circle class="fb-dot" cx="196" cy="324" r="3.2"/>
+<text class="fb-note" x="190" y="319" text-anchor="end">D</text>
+<circle class="fb-dot" cx="250" cy="324" r="3.2"/>
+<text class="fb-note" x="244" y="319" text-anchor="end">A</text>
+<circle class="fb-dot" cx="304" cy="324" r="3.2"/>
+<text class="fb-note" x="298" y="319" text-anchor="end">E</text>
+<circle class="fb-dot" cx="142" cy="362" r="3.2"/>
+<text class="fb-note" x="136" y="357" text-anchor="end">A♭</text>
+<text class="fb-note" x="136" y="375" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="196" cy="362" r="3.2"/>
+<text class="fb-note" x="190" y="357" text-anchor="end">E♭</text>
+<text class="fb-note" x="190" y="375" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="250" cy="362" r="3.2"/>
+<text class="fb-note" x="244" y="357" text-anchor="end">B♭</text>
+<text class="fb-note" x="244" y="375" text-anchor="end">A♯</text>
+<circle class="fb-dot" cx="304" cy="362" r="3.2"/>
+<text class="fb-note" x="298" y="357" text-anchor="end">F</text>
+<line class="fb-row" x1="318" y1="400" x2="334" y2="400"/>
+<text class="fb-label" x="338" y="404">5th</text>
+<line class="fb-row faint" x1="142" y1="400" x2="304" y2="400"/>
+<circle class="fb-dot" cx="142" cy="400" r="3.2"/>
+<text class="fb-note" x="136" y="395" text-anchor="end">A</text>
+<circle class="fb-dot" cx="196" cy="400" r="3.2"/>
+<text class="fb-note" x="190" y="395" text-anchor="end">E</text>
+<circle class="fb-dot" cx="250" cy="400" r="3.2"/>
+<text class="fb-note" x="244" y="395" text-anchor="end">B</text>
+<circle class="fb-dot" cx="304" cy="400" r="3.2"/>
+<text class="fb-note" x="298" y="395" text-anchor="end">G♭</text>
+<text class="fb-note" x="298" y="413" text-anchor="end">F♯</text>
+</svg>
+    </div>
+    <figcaption>cello</figcaption>
+  </figure>
+  <figure class="fingerboard">
+    <div class="staffwrap">
+<svg class="fb" id="fb-bass" viewBox="0 0 430 276" width="430" height="276" role="img" aria-label="double bass fingering, half and first positions">
+<text class="fb-head" x="108" y="22" text-anchor="end">half position</text>
+<text class="fb-head" x="338" y="22">first position</text>
+<text class="fb-open" x="142" y="40" text-anchor="middle">E</text>
+<text class="fb-open" x="196" y="40" text-anchor="middle">A</text>
+<text class="fb-open" x="250" y="40" text-anchor="middle">D</text>
+<text class="fb-open" x="304" y="40" text-anchor="middle">G</text>
+<line class="fb-edge" x1="120" y1="58" x2="112" y2="270"/>
+<line class="fb-edge" x1="326" y1="58" x2="334" y2="270"/>
+<rect class="fb-nut" x="116" y="52" width="214" height="6"/>
+<line class="fb-string" x1="142" y1="58" x2="142" y2="270"/>
+<line class="fb-string" x1="196" y1="58" x2="196" y2="270"/>
+<line class="fb-string" x1="250" y1="58" x2="250" y2="270"/>
+<line class="fb-string" x1="304" y1="58" x2="304" y2="270"/>
+<line class="fb-row" x1="112" y1="96" x2="128" y2="96"/>
+<text class="fb-label" x="108" y="100" text-anchor="end">1</text>
+<line class="fb-row faint" x1="142" y1="96" x2="304" y2="96"/>
+<circle class="fb-dot" cx="142" cy="96" r="3.2"/>
+<text class="fb-note" x="136" y="91" text-anchor="end">F</text>
+<circle class="fb-dot" cx="196" cy="96" r="3.2"/>
+<text class="fb-note" x="190" y="91" text-anchor="end">B♭</text>
+<text class="fb-note" x="190" y="109" text-anchor="end">A♯</text>
+<circle class="fb-dot" cx="250" cy="96" r="3.2"/>
+<text class="fb-note" x="244" y="91" text-anchor="end">E♭</text>
+<text class="fb-note" x="244" y="109" text-anchor="end">D♯</text>
+<circle class="fb-dot" cx="304" cy="96" r="3.2"/>
+<text class="fb-note" x="298" y="91" text-anchor="end">A♭</text>
+<text class="fb-note" x="298" y="109" text-anchor="end">G♯</text>
+<line class="fb-row" x1="112" y1="134" x2="128" y2="134"/>
+<text class="fb-label" x="108" y="138" text-anchor="end">2</text>
+<line class="fb-row" x1="318" y1="134" x2="334" y2="134"/>
+<text class="fb-label" x="338" y="138">1</text>
+<line class="fb-row faint" x1="142" y1="134" x2="304" y2="134"/>
+<circle class="fb-dot" cx="142" cy="134" r="3.2"/>
+<text class="fb-note" x="136" y="129" text-anchor="end">G♭</text>
+<text class="fb-note" x="136" y="147" text-anchor="end">F♯</text>
+<circle class="fb-dot" cx="196" cy="134" r="3.2"/>
+<text class="fb-note" x="190" y="129" text-anchor="end">B</text>
+<circle class="fb-dot" cx="250" cy="134" r="3.2"/>
+<text class="fb-note" x="244" y="129" text-anchor="end">E</text>
+<circle class="fb-dot" cx="304" cy="134" r="3.2"/>
+<text class="fb-note" x="298" y="129" text-anchor="end">A</text>
+<line class="fb-row" x1="112" y1="172" x2="128" y2="172"/>
+<text class="fb-label" x="108" y="176" text-anchor="end">4</text>
+<line class="fb-row" x1="318" y1="172" x2="334" y2="172"/>
+<text class="fb-label" x="338" y="176">2</text>
+<line class="fb-row faint" x1="142" y1="172" x2="304" y2="172"/>
+<circle class="fb-dot" cx="142" cy="172" r="3.2"/>
+<text class="fb-note" x="136" y="167" text-anchor="end">G</text>
+<circle class="fb-dot" cx="196" cy="172" r="3.2"/>
+<text class="fb-note" x="190" y="167" text-anchor="end">C</text>
+<circle class="fb-dot" cx="250" cy="172" r="3.2"/>
+<text class="fb-note" x="244" y="167" text-anchor="end">F</text>
+<circle class="fb-dot" cx="304" cy="172" r="3.2"/>
+<text class="fb-note" x="298" y="167" text-anchor="end">B♭</text>
+<text class="fb-note" x="298" y="185" text-anchor="end">A♯</text>
+<line class="fb-row" x1="318" y1="210" x2="334" y2="210"/>
+<text class="fb-label" x="338" y="214">4</text>
+<line class="fb-row faint" x1="142" y1="210" x2="304" y2="210"/>
+<circle class="fb-dot" cx="142" cy="210" r="3.2"/>
+<text class="fb-note" x="136" y="205" text-anchor="end">A♭</text>
+<text class="fb-note" x="136" y="223" text-anchor="end">G♯</text>
+<circle class="fb-dot" cx="196" cy="210" r="3.2"/>
+<text class="fb-note" x="190" y="205" text-anchor="end">D♭</text>
+<text class="fb-note" x="190" y="223" text-anchor="end">C♯</text>
+<circle class="fb-dot" cx="250" cy="210" r="3.2"/>
+<text class="fb-note" x="244" y="205" text-anchor="end">G♭</text>
+<text class="fb-note" x="244" y="223" text-anchor="end">F♯</text>
+<circle class="fb-dot" cx="304" cy="210" r="3.2"/>
+<text class="fb-note" x="298" y="205" text-anchor="end">B</text>
+<circle class="fb-dot" cx="142" cy="248" r="3.2"/>
+<text class="fb-note" x="136" y="243" text-anchor="end">A</text>
+<circle class="fb-dot" cx="196" cy="248" r="3.2"/>
+<text class="fb-note" x="190" y="243" text-anchor="end">D</text>
+<circle class="fb-dot" cx="250" cy="248" r="3.2"/>
+<text class="fb-note" x="244" y="243" text-anchor="end">G</text>
+<circle class="fb-dot" cx="304" cy="248" r="3.2"/>
+<text class="fb-note" x="298" y="243" text-anchor="end">C</text>
+</svg>
+    </div>
+    <figcaption>double bass: fingers 1, 2, and 4 in half position and first position</figcaption>
+  </figure>
+</div>
 
 <h3 id="left-hand">the left hand</h3>
 <dl class="vocab">
@@ -356,7 +880,7 @@
 <table>
   <thead><tr><th>topic</th><th>Adler</th><th>Piston</th><th>Sevsay</th><th>Gould</th></tr></thead>
   <tbody>
-    <tr><td>the instrument and its parts</td><td>8–9</td><td>3–5</td><td>3–5</td><td>394–395</td></tr>
+    <tr><td>the instrument and its parts</td><td>8–9, 52, 66, 76–77, 85</td><td>3–5</td><td>3–5</td><td>394–395</td></tr>
     <tr><td>the left hand</td><td>10, 14–15</td><td>4–6, 42–47</td><td>7–8, 32–33, 38–40</td><td>396</td></tr>
     <tr><td>the bow</td><td>16–18</td><td>6–8</td><td>9–14</td><td>401, 405–406</td></tr>
     <tr><td>bow strokes</td><td>17–30</td><td>8–19, 30–33</td><td>12–19, 33–35</td><td>401–405</td></tr>
