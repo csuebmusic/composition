@@ -72,7 +72,6 @@
     .tool .staffwrap { overflow-x: auto; }
     .tool svg.out { display: block; max-width: none; height: auto; background: var(--bg); border: 1px solid var(--rule); }
     .tool .info p { margin: 0.5rem 0 0; font-size: 0.92rem; }
-    .tool.keytable label { display: block; margin-bottom: 0.7rem; }
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 0.7rem; margin: 1rem 0; }
     figure.card { margin: 0; padding: 0.6rem 0.7rem; background: var(--bg-alt); border: 1px solid var(--rule); }
     figure.card figcaption { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; margin: 0 0 0.4rem; text-align: left; }
@@ -99,7 +98,6 @@
   <ul>
     <li><a href="#winds-chart">transpositions</a></li>
     <li><a href="#winds-converter">converter</a></li>
-    <li><a href="#winds-keys">key signatures</a></li>
     <li><a href="#winds-spelling">spelling without a key signature</a></li>
     <li><a href="#winds-clefs">clefs and octaves</a></li>
   </ul>
@@ -108,7 +106,6 @@
     <li><a href="#brass-chart">transpositions</a></li>
     <li><a href="#horn-bass">the horn in the bass clef</a></li>
     <li><a href="#brass-converter">converter</a></li>
-    <li><a href="#brass-keys">key signatures</a></li>
   </ul>
   <a class="group" href="#sources">sources</a>
 </nav>
@@ -143,14 +140,6 @@
   <div class="tool converter" data-half="winds"></div>
 </article>
 
-<article class="mark" id="winds-keys">
-  <h3>key signatures</h3>
-  <p>In tonal music, each transposing instrument has its own key signature, transposed with the notes. In music without a tonal centre, a transposed part has no key signature unless the concert-pitch part has one.</p>
-  <p>Where the transposed key is remote, use the enharmonic key with fewer sharps or flats: concert F♯ major for the clarinet in B♭ is written in A♭ major, not G♯ major. Where the two keys have the same number (F♯ and G♭ major), an instrument in a sharp key (in A, in D, in G) is written in the sharp key, and an instrument in a flat key (in B♭, in E♭, in F) in the flat key. Where a passage has more accidentals against the key signature than with it, consider writing it with no key signature.</p>
-  <div class="tool keytable" data-half="winds"></div>
-  <p class="src">Gould, pp. 251–252.</p>
-</article>
-
 <article class="mark" id="winds-spelling">
   <h3>spelling without a key signature</h3>
   <p>A literal transposition of a sharp-key line for an instrument in a flat key, or the reverse, adds accidentals and double sharps or double flats. Respell enharmonically to reduce them, and avoid double sharps and double flats except where the tonal context needs them. Respell a whole phrase at a time. Respelling single notes produces augmented and diminished intervals that are harder to read than the accidentals they replace.</p>
@@ -173,19 +162,6 @@
 
 <article class="mark" id="brass-chart">
   <h3>transpositions</h3>
-  <table>
-    <thead><tr><th>instrument</th><th>sounds</th><th>its part is written</th><th>clef</th></tr></thead>
-    <tbody>
-      <tr><td>horn in F</td><td>a perfect fifth lower</td><td>a perfect fifth higher</td><td>treble, and bass for the lowest notes</td></tr>
-      <tr><td>trumpet in C</td><td>as written</td><td>at concert pitch</td><td>treble</td></tr>
-      <tr><td>trumpet in B♭</td><td>a major second lower</td><td>a major second higher</td><td>treble</td></tr>
-      <tr><td>trumpet in D</td><td>a major second higher</td><td>a major second lower</td><td>treble</td></tr>
-      <tr><td>trumpet in E♭</td><td>a minor third higher</td><td>a minor third lower</td><td>treble</td></tr>
-      <tr><td>tenor trombone</td><td>as written</td><td>at concert pitch</td><td>bass and tenor, never treble</td></tr>
-      <tr><td>alto trombone</td><td>as written</td><td>at concert pitch</td><td>alto</td></tr>
-      <tr><td>bass trombone, tuba</td><td>as written</td><td>at concert pitch</td><td>bass</td></tr>
-    </tbody>
-  </table>
   <div class="cards" data-half="brass"></div>
   <p>Horn parts are written in F and labeled “Horn in F”. Only a part for natural horn is written in another key today. Players choose the trumpet by the timbre and range of the part, and transpose for it. The B♭ trumpet is the standard instrument, and a part in C and a part in B♭ are equally valid where the range isn't extreme. The trumpets in D and E♭ are smaller, for the high register. Trumpet parts are written in the treble clef only, with ledger lines or <i>8va bassa</i> for the lowest notes.</p>
   <p class="src">Gould, pp. 260–262. Sevsay, pp. 72–73, 103–104.</p>
@@ -206,13 +182,6 @@
   <h3>converter</h3>
   <p>The converter works as the <a href="#winds-converter">woodwind converter</a> does, with one more setting: whether the horn or trumpet part has a key signature.</p>
   <div class="tool converter" data-half="brass"></div>
-</article>
-
-<article class="mark" id="brass-keys">
-  <h3>key signatures</h3>
-  <p>Trombone and tuba parts have key signatures. Horn and trumpet parts usually don't, and have accidentals before the notes instead. In tonal wind band music, all brass parts have key signatures, horns and trumpets included. The rules for choosing the transposed key are under <a href="#winds-keys">woodwind key signatures</a>.</p>
-  <div class="tool keytable" data-half="brass"></div>
-  <p class="src">Gould, pp. 251, 263, 539.</p>
 </article>
 
 <h2 id="sources">sources</h2>
@@ -758,30 +727,6 @@ function converter(root, half) {
   run();
 }
 
-// ---------------------------------------------------------------
-// key signatures for one concert key
-// ---------------------------------------------------------------
-function keyTable(root, half) {
-  const ids = HALVES[half];
-  root.innerHTML = `<label class="group-label">concert key <select aria-label="concert key">${KEYS.map(k => `<option value="${k}"${k === 'Eb' ? ' selected' : ''}>${keyText(tonic(k)).replace(/ \(.*/, '')}</option>`).join('')}</select></label><div class="cards keys"></div>`;
-  const sel = $('select', root), box = $('.cards', root);
-  function run() {
-    box.innerHTML = '';
-    ids.forEach(id => {
-      const ins = INSTR[id];
-      const r = transposeLine(ins, [], sel.value, 'written');
-      const fig = document.createElement('figure');
-      fig.className = 'card';
-      const clef = ins.clefs[0];
-      fig.innerHTML = `<figcaption><strong>${ins.name}</strong><br>${keyText(r.key)}${ins.noKey ? '<br><em>usually written without a key signature</em>' : ''}</figcaption><svg role="img" aria-label="${ins.name}: ${keyText(r.key)}"></svg>`;
-      draw($('svg', fig), { w: 10, staves: [{ clef, key: sigOf(r.key), ev: [null] }] });
-      box.appendChild(fig);
-    });
-  }
-  sel.addEventListener('change', run);
-  run();
-}
-
 // mark the index entry for the section being read
 function trackIndex() {
   const links = [...document.querySelectorAll('nav.index a')];
@@ -801,7 +746,6 @@ function init() {
   document.querySelectorAll('.cards[data-half]').forEach(box => HALVES[box.dataset.half].forEach(id => box.appendChild(card(id))));
   document.querySelectorAll('svg[data-fig]').forEach(svg => draw(svg, FIGS[svg.dataset.fig]()));
   document.querySelectorAll('.tool.converter').forEach(el => converter(el, el.dataset.half));
-  document.querySelectorAll('.tool.keytable').forEach(el => keyTable(el, el.dataset.half));
   trackIndex();
 }
 
