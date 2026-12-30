@@ -14,7 +14,7 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 
 | # | date | topic | due |
 |---|---|---|---|
-| 1 | Thu Jan 21 | introduction to the course. Module 1, strings: Schoenberg, *Verklärte Nacht*. Reference for the semester: [instruments](https://csuebmusic.github.io/composition/tools/instruments.html), [markings](https://csuebmusic.github.io/composition/tools/markings.html) |  |
+| 1 | Thu Jan 21 | introduction to the course. Reference for the semester: [instruments](https://csuebmusic.github.io/composition/tools/instruments.html), [markings](https://csuebmusic.github.io/composition/tools/markings.html)<br>module 1, strings: Schoenberg, *Verklärte Nacht* |  |
 | 2 | Thu Jan 28 | module 1, strings: [harmonics](https://csuebmusic.github.io/composition/tools/harmonics.html) |  |
 | 3 | Thu Feb 4 | module 2, winds: Ligeti, *Six Bagatelles* for wind quintet | Sevsay exercise 6 (strings) |
 | 4 | Thu Feb 11 | module 3, strings and winds: Schnittke, *Septet* | Sevsay exercise 10 (winds) |
