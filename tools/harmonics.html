@@ -547,6 +547,8 @@ function figure(spec) {
   const GAP = spec.gap || 9 * SP;
   const tops = staves.map((st, i) => i * GAP);
   const lines = [];
+  const ext = [];
+  const grow = (ci, a, b) => { const r = ext[ci] || (ext[ci] = { lo: a, hi: b }); r.lo = Math.min(r.lo, a); r.hi = Math.max(r.hi, b); };
   staves.forEach((st, si) => {
     const top = tops[si], bottomLine = top + 4 * SP;
     const clef = CLEFS[st.clef || 'treble'], bot = pitch(clef.bottom);
@@ -587,7 +589,9 @@ function figure(spec) {
           lastQ = t.q;
           const name = ACC_GLYPH[t.p.acc] || ACC_GLYPH[t.p.acc[0]];
           const k = t.small ? 0.7 : 1;
-          s += glyph(name, nx - 3 - gw(name, k) - col * 10, y(t.q), t.small ? 'st-mark' : 'st-ink', k);
+          const axx = nx - 3 - gw(name, k) - col * 10;
+          s += glyph(name, axx, y(t.q), t.small ? 'st-mark' : 'st-ink', k);
+          grow(ci, axx, axx + gw(name, k));
           topY = Math.min(topY, y(t.q) - 18);
         }
         for (const t of ps) {
@@ -602,6 +606,7 @@ function figure(spec) {
           if (t.head === 'bd') name = 'noteheadDiamondBlack';
           const off = (hw - gw(name)) / 2;
           s += glyph(name, nx + off, yy);
+          grow(ci, nx + off, nx + off + gw(name));
           if (ev.dot) s += glyph('augmentationDot', nx + hw + 3, t.q % 2 === 0 ? yy - SP / 2 : yy);
           if (t.ott && t.q === Math.max(...ps.filter(u => u.ott).map(u => u.q))) ottMark = { x: nx - 2, y: yy, label: t.ott === 1 ? '8va' : '15ma' };
           topY = Math.min(topY, yy - 4); botY = Math.max(botY, yy);
@@ -649,13 +654,15 @@ function figure(spec) {
       // a sounding pitch as a small bracketed note after the fingering
       if (ev.sound) {
         const t = token(ev.sound), q = pos(t.p) - 7 * t.ott, yy = y(q), k = 0.66;
-        const sx = cx + gw('noteheadHalf') + 10;
+        const own = heads.filter(h => h.ci === ci);
+        const sx = (own.length ? Math.max(...own.map(h => h.x + h.w)) : cx + gw('noteheadHalf')) + 5;
         const pl = gw('noteheadParenthesisLeft', k), hw = gw('noteheadBlack', k);
         let ax = sx;
         if (t.p.acc) { const nm = ACC_GLYPH[t.p.acc]; s += glyph(nm, ax, yy, 'st-mark', 0.62); ax += gw(nm, 0.62) + 1; }
         s += glyph('noteheadParenthesisLeft', ax, yy, 'st-mark', k);
         s += glyph('noteheadBlack', ax + pl + 1, yy, 'st-mark', k);
         s += glyph('noteheadParenthesisRight', ax + pl + hw + 3, yy, 'st-mark', k);
+        grow(ci, sx, ax + pl + hw + 3 + gw('noteheadParenthesisRight', k));
         for (let qq = -2; qq >= q; qq -= 2) s += `<line class="st-line" x1="${ax + pl - 2}" x2="${ax + pl + hw + 4}" y1="${y(qq)}" y2="${y(qq)}"/>`;
         for (let qq = 10; qq <= q; qq += 2) s += `<line class="st-line" x1="${ax + pl - 2}" x2="${ax + pl + hw + 4}" y1="${y(qq)}" y2="${y(qq)}"/>`;
         if (t.ott) s += `<text class="st-text it" style="font-size: 8px" x="${ax}" y="${yy - 10}">${t.ott === 1 ? '8va' : '15ma'}</text>`;
@@ -679,17 +686,18 @@ function figure(spec) {
     lines.push({ top, bottomLine });
     minY = Math.min(minY, lo); maxY = Math.max(maxY, hi);
   });
+  const mid = i => ext[i] ? (ext[i].lo + ext[i].hi) / 2 : colX[i] + 7;
   // dotted separators through every staff, and captions under the last
   if (spec.seps) for (let i = 0; i < cols - 1; i++) {
-    const bx = (colX[i] + 22 + colX[i + 1] - 16) / 2;
+    const bx = ext[i] && ext[i + 1] ? (ext[i].hi + ext[i + 1].lo) / 2 : (colX[i] + 22 + colX[i + 1] - 16) / 2;
     s += `<line class="st-line" style="stroke-dasharray: 1.5 3" x1="${bx}" x2="${bx}" y1="${minY + 4}" y2="${maxY}"/>`;
   }
   if (spec.caps) {
     const cy = maxY + 14;
-    spec.caps.forEach((c, i) => { if (c) s += `<text class="st-text" text-anchor="middle" x="${colX[i] + 7}" y="${cy}">${c}</text>`; });
+    spec.caps.forEach((c, i) => { if (c) s += `<text class="st-text" text-anchor="middle" x="${mid(i)}" y="${cy}">${c}</text>`; });
     maxY = cy + 4;
   }
-  if (spec.head) spec.head.forEach((c, i) => { if (c) s += `<text class="st-text" text-anchor="middle" x="${colX[i] + 7}" y="${minY - 4}">${c}</text>`; });
+  if (spec.head) spec.head.forEach((c, i) => { if (c) s += `<text class="st-text" text-anchor="middle" x="${mid(i)}" y="${minY - 4}">${c}</text>`; });
   if (spec.head) minY -= 16;
   return { s, width, top: minY - 6, height: maxY - minY + 12 };
 }
