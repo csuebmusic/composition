@@ -9,6 +9,7 @@ Everything for MUS 414 lives in `mus414/`, and its meta files are in `mus414/met
 | `meta/conventions.md` | rules for the course folder | what exists, course information |
 | `meta/status.md` | what exists for the course, and what is open | rules, course information |
 | `outline.md` | course information and the meeting chart | rules, status |
+| `<family>.html` | topics and terms for one instrument family, linked from its meetings | course information, status |
 
 ## shared with the hub
 
