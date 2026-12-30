@@ -15,15 +15,15 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 | # | date | topic | due |
 |---|---|---|---|
 | 1 | Thu Jan 21 | | |
-| 2 | Thu Jan 28 | strings | |
-| 3 | Thu Feb 4 | woodwinds | |
-| 4 | Thu Feb 11 | brass | |
-| 5 | Thu Feb 18 | percussion | |
-| 6 | Thu Feb 25 | keyboard and harp | |
-| 7 | Thu Mar 4 | midterm exam | |
-| 8 | Thu Mar 11 | orchestration techniques 1 | |
-| 9 | Thu Mar 18 | orchestration techniques 2 | |
-| 10 | Thu Mar 25 | orchestration techniques 3 | |
+| 2 | Thu Jan 28 | | |
+| 3 | Thu Feb 4 | | |
+| 4 | Thu Feb 11 | | |
+| 5 | Thu Feb 18 | | |
+| 6 | Thu Feb 25 | | |
+| 7 | Thu Mar 4 | | |
+| 8 | Thu Mar 11 | | |
+| 9 | Thu Mar 18 | | |
+| 10 | Thu Mar 25 | | |
 | | Thu Apr 1 | spring break, no class | |
 | 11 | Thu Apr 8 | | |
 | 12 | Thu Apr 15 | jazz arranging techniques 1 | |
