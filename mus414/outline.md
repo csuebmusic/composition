@@ -20,7 +20,7 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 | 4 | Thu Feb 11 | module 3, strings and winds<br>score study: Schnittke, *Septet* | Sevsay exercise 10 (winds) |
 | 5 | Thu Feb 18 | module 4, brass<br>score study: Hindemith, *Morgenmusik* from *Plöner Musiktag* | Sevsay exercise 17 (strings and winds) |
 | 6 | Thu Feb 25 | module 5, winds and brass<br>score study: Varèse, *Octandre* | Sevsay exercise 33 (brass) |
-| 7 | Thu Mar 4 | | Sevsay exercise 32 (winds and brass) |
+| 7 | Thu Mar 4 | midterm practice | Sevsay exercise 32 (winds and brass) |
 | 8 | Thu Mar 11 | midterm exam | |
 | 9 | Thu Mar 18 | module 6, piano, harp, and percussion<br>score study: Harvey, *Valley of Aosta* | |
 | 10 | Thu Mar 25 | module 6, piano, harp, and percussion<br>score study: Saariaho, *Terrestre* | |
