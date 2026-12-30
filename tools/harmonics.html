@@ -573,6 +573,7 @@ function figure(spec) {
         : [{ notes: (ev.n || '').split(' ').filter(Boolean).map(token), dir: ev.stem, dx: 0 }];
       const dur = ev.d || 'h';
       let topY = Infinity, botY = -Infinity, stemTipY = null, stemX = null, ottMark = null;
+      let stemSpan = null;
       for (const g of groups) {
         const ps = g.notes.map(t => ({ ...t, q: pos(t.p) - 7 * t.ott }));
         if (!ps.length) continue;
@@ -619,12 +620,41 @@ function figure(spec) {
           let y2 = dir === 'up' ? y(qmax) - 3.5 * SP : y(qmin) + 3.5 * SP;
           if (dir === 'up') y2 = Math.min(y2, y(4)); else y2 = Math.max(y2, y(4));
           s += `<line class="st-stem" x1="${sx}" x2="${sx}" y1="${y1}" y2="${y2}"/>`;
+          stemSpan = stemSpan ? [Math.min(stemSpan[0], y1, y2), Math.max(stemSpan[1], y1, y2)] : [Math.min(y1, y2), Math.max(y1, y2)];
           use(y2);
           if (dir === 'up') { stemTipY = y2; stemX = sx; topY = Math.min(topY, y2); } else botY = Math.max(botY, y2);
         }
       }
+      // a sounding pitch as a small bracketed note: above the fingered notes, or after them where it would collide
+      let soundTop = Infinity;
+      if (ev.sound) {
+        const t = token(ev.sound), q = pos(t.p) - 7 * t.ott, yy = y(q), k = 0.66;
+        const own = heads.filter(h => h.ci === ci);
+        const pl = gw('noteheadParenthesisLeft', k), hw = gw('noteheadBlack', k), pr = gw('noteheadParenthesisRight', k);
+        const accW = t.p.acc ? gw(ACC_GLYPH[t.p.acc], 0.62) + 1 : 0;
+        const gap = 2.5, bw = pl + gap + hw + gap + pr;
+        const right = own.length ? Math.max(...own.map(h => h.x + h.w)) : cx + gw('noteheadHalf');
+        const left = own.length ? Math.min(...own.map(h => h.x)) : cx;
+        const clearOfHeads = own.every(h => Math.abs(h.y - yy) >= 9);
+        const clearOfStem = !stemSpan || yy < Math.min(stemSpan[0], stemSpan[1]) - 7 || yy > Math.max(stemSpan[0], stemSpan[1]) + 7;
+        const above = clearOfHeads && clearOfStem && own.length && Math.max(...own.map(h => h.y)) > yy;
+        let ax = above ? (left + right) / 2 - bw / 2 : right + 5 + accW;
+        const sx = ax - accW;
+        if (t.p.acc) { const nm = ACC_GLYPH[t.p.acc]; s += glyph(nm, sx, yy, 'st-mark', 0.62); }
+        s += glyph('noteheadParenthesisLeft', ax, yy, 'st-mark', k);
+        const hx = ax + pl + gap;
+        s += glyph('noteheadBlack', hx, yy, 'st-mark', k);
+        s += glyph('noteheadParenthesisRight', hx + hw + gap - GLYPH.noteheadParenthesisRight.box[0] * U * k, yy, 'st-mark', k);
+        grow(ci, sx, ax + bw);
+        for (let qq = -2; qq >= q; qq -= 2) s += `<line class="st-line" x1="${hx - 1.5}" x2="${hx + hw + 1.5}" y1="${y(qq)}" y2="${y(qq)}"/>`;
+        for (let qq = 10; qq <= q; qq += 2) s += `<line class="st-line" x1="${hx - 1.5}" x2="${hx + hw + 1.5}" y1="${y(qq)}" y2="${y(qq)}"/>`;
+        soundTop = yy - 7;
+        if (t.ott) { s += `<text class="st-text it" style="font-size: 8px" text-anchor="middle" x="${ax + bw / 2}" y="${yy - 10}">${t.ott === 1 ? '8va' : '15ma'}</text>`; soundTop = yy - 18; }
+        use(soundTop); use(yy + 6);
+        if (!above) soundTop = Infinity;
+      }
       // circle (natural harmonic) or zero (open string) above
-      let markY = Math.min(topY, top) - 7;
+      let markY = Math.min(topY, top, soundTop) - 7;
       if (ev.circle || ev.zero) {
         const g0 = groups[0].notes.length ? groups[0] : null;
         const hw = gw(dur === 'w' ? 'noteheadWhole' : 'noteheadHalf');
@@ -650,23 +680,6 @@ function figure(spec) {
         const by = Math.max(botY, bottomLine) + 16;
         s += `<text class="st-text it" x="${cx - 2}" y="${by}">${ev.below}</text>`;
         use(by + 4);
-      }
-      // a sounding pitch as a small bracketed note after the fingering
-      if (ev.sound) {
-        const t = token(ev.sound), q = pos(t.p) - 7 * t.ott, yy = y(q), k = 0.66;
-        const own = heads.filter(h => h.ci === ci);
-        const sx = (own.length ? Math.max(...own.map(h => h.x + h.w)) : cx + gw('noteheadHalf')) + 5;
-        const pl = gw('noteheadParenthesisLeft', k), hw = gw('noteheadBlack', k);
-        let ax = sx;
-        if (t.p.acc) { const nm = ACC_GLYPH[t.p.acc]; s += glyph(nm, ax, yy, 'st-mark', 0.62); ax += gw(nm, 0.62) + 1; }
-        s += glyph('noteheadParenthesisLeft', ax, yy, 'st-mark', k);
-        s += glyph('noteheadBlack', ax + pl + 1, yy, 'st-mark', k);
-        s += glyph('noteheadParenthesisRight', ax + pl + hw + 3, yy, 'st-mark', k);
-        grow(ci, sx, ax + pl + hw + 3 + gw('noteheadParenthesisRight', k));
-        for (let qq = -2; qq >= q; qq -= 2) s += `<line class="st-line" x1="${ax + pl - 2}" x2="${ax + pl + hw + 4}" y1="${y(qq)}" y2="${y(qq)}"/>`;
-        for (let qq = 10; qq <= q; qq += 2) s += `<line class="st-line" x1="${ax + pl - 2}" x2="${ax + pl + hw + 4}" y1="${y(qq)}" y2="${y(qq)}"/>`;
-        if (t.ott) s += `<text class="st-text it" style="font-size: 8px" x="${ax}" y="${yy - 10}">${t.ott === 1 ? '8va' : '15ma'}</text>`;
-        use(yy - 8 - (t.ott ? 12 : 0)); use(yy + 6);
       }
     });
     // glissando lines from an event to the next, note by note
@@ -694,7 +707,14 @@ function figure(spec) {
   }
   if (spec.caps) {
     const cy = maxY + 14;
-    spec.caps.forEach((c, i) => { if (c) s += `<text class="st-text" text-anchor="middle" x="${mid(i)}" y="${cy}">${c}</text>`; });
+    let lastRight = -Infinity;
+    spec.caps.forEach((c, i) => {
+      if (!c) return;
+      const half = textWidth(c) / 2;
+      const cx2 = Math.max(mid(i), lastRight + 12 + half);
+      lastRight = cx2 + half;
+      s += `<text class="st-text" text-anchor="middle" x="${cx2}" y="${cy}">${c}</text>`;
+    });
     maxY = cy + 4;
   }
   if (spec.head) spec.head.forEach((c, i) => { if (c) s += `<text class="st-text" text-anchor="middle" x="${mid(i)}" y="${minY - 4}">${c}</text>`; });
