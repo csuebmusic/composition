@@ -108,18 +108,14 @@
 
 <nav class="index" aria-label="on this page">
   <p class="index-title">on this page</p>
-  <a class="group" href="#how">how a harmonic works</a>
+  <a class="group" href="#natural">natural harmonics</a>
   <ul>
     <li><a href="#string-divisions">the string and its nodes</a></li>
     <li><a href="#node-finder">node finder</a></li>
-    <li><a href="#tuning">partials and tuning</a></li>
-  </ul>
-  <a class="group" href="#natural">natural harmonics</a>
-  <ul>
-    <li><a href="#natural-notation">writing them at pitch</a></li>
-    <li><a href="#diamond-notation">the diamond notation</a></li>
+    <li><a href="#natural-notation">near the bridge or near the nut</a></li>
     <li><a href="#octave-harmonic">the octave harmonic</a></li>
     <li><a href="#circles">circles, zeros, and cancelling</a></li>
+    <li><a href="#tuning">partials and tuning</a></li>
     <li><a href="#finder">is this pitch a natural harmonic?</a></li>
     <li><a href="#natural-by-instrument">by instrument</a></li>
   </ul>
@@ -148,24 +144,23 @@
 
 <main>
 
-<h2 id="how">how a harmonic works</h2>
+<h2 id="natural">natural harmonics</h2>
 
 <article class="mark" id="string-divisions">
   <h3>the string and its nodes</h3>
-  <p>A string vibrates along its whole length and, at the same time, in halves, thirds, quarters, and smaller equal parts. Those parts give the partials of the sound: the whole length gives the fundamental (the 1st partial), the halves the 2nd partial, the thirds the 3rd, and so on. The points where the parts meet are nodes. A finger that touches a node lightly, without pressing the string to the fingerboard, stops the vibrations that need that point to move. The fundamental and every partial without a node there die away, and what's left is a harmonic: a partial, or a family of partials, sounding on its own.</p>
-  <p>Pressing the string down at the same point gives something else: a new, shorter string, sounding a normal stopped note. On the cello G string, a third of the way from the nut, the pressed string gives D3, a fifth above the open string. Touched lightly at the same place, the string vibrates in three parts and sounds D4, the 3rd partial, an octave and a fifth above the open string.</p>
+  <p>A natural harmonic is a partial of an open string. The string vibrates along its whole length and, at the same time, in halves, thirds, quarters, and smaller equal parts, and each division gives one partial: the whole length gives the fundamental (the 1st partial), the halves the 2nd partial, the thirds the 3rd, and so on. The points where the parts meet are nodes. A finger that touches a node lightly, without pressing the string to the fingerboard, stops every vibration that needs that point to move, so the fundamental dies away and the partial sounds on its own.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="pressTouch" role="img" aria-label="Cello, G string. Pressed at D3, it sounds D3. Touched lightly at D3, written as a diamond, it sounds D4."></svg></div>
-    <figcaption>One place on the cello G string, pressed and then touched.</figcaption>
+    <div class="staffwrap"><svg data-fig="series" role="img" aria-label="The violin G string: the open G3 and its partials 2 to 6, G4, D5, G5, B5, and D6, each with a circle, numbered below."></svg></div>
+    <figcaption>The violin G string and its partials 1 to 6, at sounding pitch.</figcaption>
   </figure>
-  <p>A partial that divides the string into n parts has n − 1 nodes. Some of them belong to lower partials as well: the middle node of the 4th partial is the node of the 2nd, so touching the middle of the string always gives the octave. Only the nodes that belong to a partial alone, such as 1/4 and 3/4 for the 4th partial, sound it. Every node of one partial gives the same pitch. Only the notation and the fingering change.</p>
+  <p>A partial that divides the string into n parts has n − 1 nodes, and they all sound the same pitch. Some of them belong to lower partials as well: the middle node of the 4th partial is the node of the 2nd, so touching the middle of the string gives the octave. Only the nodes that belong to a partial alone, such as 1/4 and 3/4 for the 4th partial, sound it. Sevsay gives the 2nd to 6th partials as the ones most used.</p>
   <p>Acoustics counts overtones from the first one above the fundamental, so the 1st overtone is the 2nd partial. This page counts partials, as Gould and Sevsay do, with the fundamental as the 1st.</p>
-  <p class="src">Sevsay, pp. 48–50. Indiana University, <a href="https://isfee.music.indiana.edu/stringLengthChart" target="_blank" rel="noopener">String Length Chart: Animation</a>.</p>
+  <p class="src">Sevsay, pp. 48–51. Indiana University, <a href="https://isfee.music.indiana.edu/stringLengthChart" target="_blank" rel="noopener">String Length Chart: Animation</a>.</p>
 </article>
 
 <article class="mark" id="node-finder">
   <h3>node finder</h3>
-  <p>Choose an instrument and a string, then a node. The diagram follows the string from the nut to the bridge, divided into 2 to 8 equal parts; a filled dot is a node that belongs to that partial, and a small hollow circle is one shared with a lower partial. Below the diagram, the open string, the way to write the harmonic, and the pitch it sounds.</p>
+  <p>Choose an instrument and a string, then a node. The diagram follows the string from the nut to the bridge, divided into 2 to 6 equal parts; a filled dot is a node that belongs to that partial, and a small hollow circle is one shared with a lower partial. Below the diagram, the open string, the way to write the harmonic, and the pitch it sounds, each spelled at the nearest equal-tempered note.</p>
   <div class="tool">
     <div class="controls">
       <div class="group-label">instrument</div>
@@ -190,54 +185,27 @@
       <figcaption id="series-cap"></figcaption>
     </figure>
   </div>
-  <p>The finder spells each pitch at the nearest equal-tempered note. The pressed pitch at a node above the 6th partial is only approximate: the 7th partial's node nearest the nut, for example, lies about a third of a semitone below a minor third.</p>
 </article>
-
-<article class="mark" id="tuning">
-  <h3>partials and tuning</h3>
-  <p>A harmonic sounds the partial itself, so it's tuned to the harmonic series and not to equal temperament. Octaves and fifths are in tune or nearly so. The others aren't, and a player can't adjust the pitch of a natural harmonic.</p>
-  <table>
-    <thead><tr><th>partial</th><th>above the open string</th><th>against equal temperament</th></tr></thead>
-    <tbody>
-      <tr><td>2</td><td>an octave</td><td>in tune</td></tr>
-      <tr><td>3</td><td>an octave and a fifth</td><td>2 cents sharp</td></tr>
-      <tr><td>4</td><td>two octaves</td><td>in tune</td></tr>
-      <tr><td>5</td><td>two octaves and a major third</td><td>14 cents flat</td></tr>
-      <tr><td>6</td><td>two octaves and a fifth</td><td>2 cents sharp</td></tr>
-      <tr><td>7</td><td>two octaves and a minor seventh</td><td>31 cents flat</td></tr>
-      <tr><td>8</td><td>three octaves</td><td>in tune</td></tr>
-      <tr><td>9</td><td>three octaves and a major second</td><td>4 cents sharp</td></tr>
-      <tr><td>10</td><td>three octaves and a major third</td><td>14 cents flat</td></tr>
-      <tr><td>11</td><td>three octaves and an augmented fourth</td><td>49 cents flat</td></tr>
-      <tr><td>12</td><td>three octaves and a fifth</td><td>2 cents sharp</td></tr>
-    </tbody>
-  </table>
-  <p>Gould advises against microtonal accidentals for natural harmonics: the player can't change them, and the extra sign only confuses. Add a microtonal accidental only where the player is meant to adjust the pitch, which means playing an artificial harmonic. The deviations are worth knowing when harmonics sound against tempered instruments, or against each other: a 5th-partial major third is audibly lower than a piano's.</p>
-  <p class="src">Gould, p. 419. The cent values are the standard ones for the harmonic series.</p>
-</article>
-
-<h2 id="natural">natural harmonics</h2>
 
 <article class="mark" id="natural-notation">
-  <h3>writing them at pitch</h3>
-  <p>A natural harmonic is a partial of an open string. Write it at the pitch it sounds, with a small circle above the note. Sevsay gives the 2nd to 6th partials as the ones most used. Gould's tables go to the 10th or 12th, and he calls higher ones generally impractical to prescribe; for the double bass, he advises going no higher than the 8th.</p>
+  <h3>near the bridge or near the nut</h3>
+  <p>Each partial from the 3rd to the 6th can be touched at the node nearest the bridge or at a node nearer the nut. Both sound the same pitch, and each is written its own way.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="series" role="img" aria-label="The violin G string: the open G3 and its partials 2 to 12, each with a circle, numbered below."></svg></div>
-    <figcaption>The harmonic series on the violin G string, partials 1 to 12, at sounding pitch.</figcaption>
+    <div class="staffwrap"><svg data-fig="twoWays" role="img" aria-label="The violin G string divided in three. Touched a third of the way from the nut, the 3rd partial is written as a diamond on D4 with IV above, and sounds D5. Touched two thirds of the way, it is written as D5 with a circle. Both sound D5."></svg></div>
+    <figcaption>The 3rd partial on the violin G string, touched at each of its two nodes.</figcaption>
   </figure>
-  <p>Writing a harmonic at pitch implies the node nearest the bridge, the one point where the pressed pitch and the harmonic are the same. The 3rd partial written as D5 on the G string is touched at D5, two thirds of the way from the nut. Name the string (IV, or <i>sul G</i>) wherever the pitch could also be found on another string.</p>
-  <p class="src">Gould, pp. 414–415. Sevsay, pp. 49–51, 53.</p>
-</article>
-
-<article class="mark" id="diamond-notation">
-  <h3>the diamond notation</h3>
-  <p>The 3rd to 6th partials can also be played at the nodes nearer the nut, most of them on the lower half of the string, where the hand already is in low positions. There, write a hollow diamond where the finger touches, which is a different pitch from the one that sounds, and name the string. Gould recommends writing harmonics the way the player fingers them, and the diamond is how a fingering below the halfway point is written.</p>
+  <dl class="fam">
+    <dt>near the bridge: at pitch, with a circle</dt>
+    <dd>The node nearest the bridge is the one place where the pressed pitch and the harmonic are the same, so the harmonic is written where it sounds, with a small circle above the note. The 3rd partial on the G string is touched at D5, two thirds of the way from the nut, and written as D5. Name the string (IV, or <i>sul G</i>) wherever the pitch could also be found on another string.</dd>
+    <dt>near the nut: a diamond on the touched pitch</dt>
+    <dd>The nodes nearer the nut lie in the low positions, where the hand already is. Write a hollow diamond on the pitch the finger touches, which isn't the pitch that sounds, and name the string. The same 3rd partial touched a third of the way from the nut is a diamond on D4, and it still sounds D5. Gould recommends writing harmonics the way the player fingers them, and the diamond is how a fingering near the nut is written.</dd>
+  </dl>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="altNotation" role="img" aria-label="Violin G string, four pairs. The 3rd partial as D5 with a circle, or a diamond on D4. The 4th as G5 with a circle, or a diamond on C4. The 5th as B5 with a circle, or a diamond on B3. The 6th as D6 with a circle, or a diamond on B flat 3. Each diamond has IV above it and its sounding pitch in brackets."></svg></div>
-    <figcaption>Violin G string: each harmonic at pitch, then as a diamond on the lower half of the string, with the sounding pitch in brackets.</figcaption>
+    <div class="staffwrap"><svg data-fig="bothWays" role="img" aria-label="Violin G string, the 3rd to 6th partials. Upper staff, near the bridge: D5, G5, B5, and D6, each with a circle. Lower staff, near the nut: diamonds on D4, C4, B3, and B flat 3, each with IV above and its sounding pitch in brackets."></svg></div>
+    <figcaption>Violin G string, the 3rd to 6th partials: above, touched near the bridge and written at pitch; below, touched near the nut and written as diamonds, with the sounding pitch in brackets.</figcaption>
   </figure>
   <table>
-    <thead><tr><th>partial</th><th>at pitch, touched at</th><th>as a diamond, touched at</th><th>the diamond is written</th></tr></thead>
+    <thead><tr><th>partial</th><th>near the bridge, touched at</th><th>near the nut, touched at</th><th>the diamond is written</th></tr></thead>
     <tbody>
       <tr><td>3rd</td><td>2/3 of the string from the nut</td><td>1/3</td><td>a fifth above the open string</td></tr>
       <tr><td>4th</td><td>3/4</td><td>1/4</td><td>a fourth above the open string</td></tr>
@@ -246,8 +214,8 @@
     </tbody>
   </table>
   <p>The diamond stays hollow whatever the note value, and it never takes a circle: Gould keeps the circle for a harmonic written at its sounding pitch, and Sevsay warns against using the two signs together on one harmonic. Since the diamond doesn't show the rhythm, Gould writes the note values as small notes in brackets above the staff where the context doesn't make them clear. Sevsay's alternative, for harmonics shorter than a half note, is to write the open string in the right rhythm under the diamond.</p>
-  <p>Where harmonics may be unfamiliar, add the sounding pitch (see <a href="#sounding">writing the sounding pitch</a>). Sevsay advises writing harmonics from the 7th partial on at pitch with a circle wherever possible.</p>
-  <p class="src">Gould, pp. 416–419. Sevsay, pp. 50–53.</p>
+  <p>Where harmonics may be unfamiliar, add the sounding pitch to a diamond (see <a href="#sounding">writing the sounding pitch</a>).</p>
+  <p class="src">Gould, pp. 414–419. Sevsay, pp. 49–53.</p>
 </article>
 
 <article class="mark" id="octave-harmonic">
@@ -271,9 +239,26 @@
   <p class="src">Gould, pp. 414, 416.</p>
 </article>
 
+<article class="mark" id="tuning">
+  <h3>partials and tuning</h3>
+  <p>A harmonic sounds the partial itself, so it's tuned to the harmonic series and not to equal temperament. The octaves and fifths, the 2nd, 3rd, 4th, and 6th partials, are in tune or nearly so. The 5th partial's major third is 14 cents flat, and a player can't adjust the pitch of a natural harmonic.</p>
+  <table>
+    <thead><tr><th>partial</th><th>above the open string</th><th>against equal temperament</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>an octave</td><td>in tune</td></tr>
+      <tr><td>3</td><td>an octave and a fifth</td><td>2 cents sharp</td></tr>
+      <tr><td>4</td><td>two octaves</td><td>in tune</td></tr>
+      <tr><td>5</td><td>two octaves and a major third</td><td>14 cents flat</td></tr>
+      <tr><td>6</td><td>two octaves and a fifth</td><td>2 cents sharp</td></tr>
+    </tbody>
+  </table>
+  <p>Gould advises against microtonal accidentals for natural harmonics: the player can't change them, and the extra sign only confuses. Add a microtonal accidental only where the player is meant to adjust the pitch, which means playing an artificial harmonic. The deviations are worth knowing when harmonics sound against tempered instruments, or against each other: a 5th-partial major third is audibly lower than a piano's.</p>
+  <p class="src">Gould, p. 419. The cent values are the standard ones for the harmonic series.</p>
+</article>
+
 <article class="mark" id="finder">
   <h3>is this pitch a natural harmonic?</h3>
-  <p>Sevsay's test: from the pitch you want, count down an octave, an octave and a fifth, two octaves, two octaves and a major third, and two octaves and a fifth. If one of those notes is an open string, the pitch is a natural harmonic on that string. The finder below runs the test on every string of the four instruments, and adds the 7th and 8th partials.</p>
+  <p>Sevsay's test: from the pitch you want, count down an octave, an octave and a fifth, two octaves, two octaves and a major third, and two octaves and a fifth. If one of those notes is an open string, the pitch is a natural harmonic on that string. The finder below runs the test on every string of the four instruments.</p>
   <div class="tool finder">
     <label>pitch
       <select id="f-letter" aria-label="letter">
@@ -301,7 +286,7 @@
     <dt>cello</dt>
     <dd>Thicker strings respond more readily to harmonics, and Sevsay finds the larger instruments better suited to them than the violin.</dd>
     <dt>double bass</dt>
-    <dd>Written an octave above sounding, like everything else on the instrument, including harmonics in the treble clef. Gould advises going no higher than the 8th partial on any string. Sevsay finds the E string, and the C string of a five-string bass or extension, less responsive, though the first four overtones should be playable. Bass players often prefer to find a harmonic on another part of the string, so give the sounding pitch where it helps (see <a href="#bass-octave">the double bass octave</a>).</dd>
+    <dd>Written an octave above sounding, like everything else on the instrument, including harmonics in the treble clef. Sevsay finds the E string, and the C string of a five-string bass or extension, less responsive, though the first four overtones should be playable. Bass players often prefer to find a harmonic on another part of the string, so give the sounding pitch where it helps (see <a href="#bass-octave">the double bass octave</a>).</dd>
   </dl>
   <p class="src">Gould, pp. 415, 421. Sevsay, pp. 49, 51.</p>
 </article>
@@ -423,8 +408,8 @@
   <h3>harmonic glissandos</h3>
   <p>A finger sliding lightly along a bowed string picks up the harmonic series of that string, one partial after another. Name the string and write <i>harm. gliss.</i>; the pitches in between don't need to be written. To have the harmonics sound in a particular rhythm, write each one out.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="natGliss" role="img" aria-label="Violin D string: a glissando line marked harm. gliss. from D4 up to D7, which has a circle."></svg></div>
-    <figcaption>A natural harmonic glissando on the D string, up to the 8th partial.</figcaption>
+    <div class="staffwrap"><svg data-fig="natGliss" role="img" aria-label="Violin D string: a glissando line marked harm. gliss. from D4 up to A6, which has a circle."></svg></div>
+    <figcaption>A natural harmonic glissando on the D string, up to the 6th partial.</figcaption>
   </figure>
   <p>An artificial harmonic glissando keeps the interval between the fingers while the hand slides. Draw glissando lines from both the stopped note and the diamond.</p>
   <figure class="notation">
@@ -560,7 +545,7 @@ function figure(spec) {
   const X0 = LABEL + 52, W = spec.w || 54;
   const colX = [];
   let x = X0;
-  const label = i => Math.max(textWidth((spec.caps || [])[i] || ''), textWidth((spec.head || [])[i] || '')) + 10;
+  const label = i => Math.max(textWidth((spec.caps || [])[i] || ''), textWidth((spec.head || [])[i] || '')) + 20;
   for (let i = 0; i < cols; i++) {
     const extra = Math.max(...staves.map(s => (s.ev[i] && s.ev[i].w) || 0));
     const need = Math.max(W + extra, label(i));
@@ -597,7 +582,7 @@ function figure(spec) {
       const groups = ev.voices ? ev.voices.map((v, vi) => ({ notes: v.split(' ').map(token), dir: vi === 0 ? 'up' : 'down', dx: vi === 1 && ev.offset ? 14 : 0 }))
         : [{ notes: (ev.n || '').split(' ').filter(Boolean).map(token), dir: ev.stem, dx: 0 }];
       const dur = ev.d || 'h';
-      let topY = Infinity, botY = -Infinity, stemTipY = null, stemX = null;
+      let topY = Infinity, botY = -Infinity, stemTipY = null, stemX = null, ottMark = null;
       for (const g of groups) {
         const ps = g.notes.map(t => ({ ...t, q: pos(t.p) - 7 * t.ott }));
         if (!ps.length) continue;
@@ -630,9 +615,9 @@ function figure(spec) {
           const off = (hw - gw(name)) / 2;
           s += glyph(name, nx + off, yy);
           if (ev.dot) s += glyph('augmentationDot', nx + hw + 3, t.q % 2 === 0 ? yy - SP / 2 : yy);
-          if (t.ott && t.q === Math.max(...ps.filter(u => u.ott).map(u => u.q))) s += `<text class="st-text it" x="${nx - 2}" y="${yy - 11}">${t.ott === 1 ? '8va' : '15ma'}</text>`;
-          topY = Math.min(topY, yy - (t.ott ? 20 : 0)); botY = Math.max(botY, yy);
-          use(yy - 6 - (t.ott ? 16 : 0)); use(yy + 6);
+          if (t.ott && t.q === Math.max(...ps.filter(u => u.ott).map(u => u.q))) ottMark = { x: nx - 2, y: yy, label: t.ott === 1 ? '8va' : '15ma' };
+          topY = Math.min(topY, yy - 4); botY = Math.max(botY, yy);
+          use(yy - 6); use(yy + 6);
           heads.push({ ci, t, x: nx, y: yy, w: hw });
         }
         if (dur !== 'w') {
@@ -654,6 +639,13 @@ function figure(spec) {
         if (ev.circle) s += glyph('stringsHarmonic', mx - gw('stringsHarmonic') / 2, markY, 'st-mark');
         if (ev.zero) s += `<text class="st-text" text-anchor="middle" x="${mx}" y="${markY + 2}">0</text>`;
         markY -= 12;
+        use(markY);
+      }
+      // the octave sign goes above the harmonic circle, outside everything that belongs to the note
+      if (ottMark) {
+        const oy = ev.circle || ev.zero ? markY + 1 : Math.min(markY + 1, ottMark.y - 11);
+        s += `<text class="st-text it" x="${ottMark.x}" y="${oy}">${ottMark.label}</text>`;
+        markY = oy - 11;
         use(markY);
       }
       if (ev.above) {
@@ -727,10 +719,10 @@ function draw(svg, spec) {
 // ---------------------------------------------------------------
 // open strings at sounding pitch; the double bass is written an octave higher
 const INSTR = {
-  violin: { label: 'violin', clefs: ['treble'], strings: [['I', 'E5'], ['II', 'A4'], ['III', 'D4'], ['IV', 'G3']], series: 12 },
-  viola: { label: 'viola', clefs: ['alto', 'treble'], strings: [['I', 'A4'], ['II', 'D4'], ['III', 'G3'], ['IV', 'C3']], series: 12 },
-  cello: { label: 'cello', clefs: ['bass', 'treble'], strings: [['I', 'A3'], ['II', 'D3'], ['III', 'G2'], ['IV', 'C2']], series: 12 },
-  bass: { label: 'double bass', clefs: ['bass', 'treble'], strings: [['I', 'G2'], ['II', 'D2'], ['III', 'A1'], ['IV', 'E1']], series: 8, written: 1 }
+  violin: { label: 'violin', clefs: ['treble'], strings: [['I', 'E5'], ['II', 'A4'], ['III', 'D4'], ['IV', 'G3']], series: 6 },
+  viola: { label: 'viola', clefs: ['alto', 'treble'], strings: [['I', 'A4'], ['II', 'D4'], ['III', 'G3'], ['IV', 'C3']], series: 6 },
+  cello: { label: 'cello', clefs: ['bass', 'treble'], strings: [['I', 'A3'], ['II', 'D3'], ['III', 'G2'], ['IV', 'C2']], series: 6 },
+  bass: { label: 'double bass', clefs: ['bass', 'treble'], strings: [['I', 'G2'], ['II', 'D2'], ['III', 'A1'], ['IV', 'E1']], series: 6, written: 1 }
 };
 // partial n: semitones and diatonic steps above the fundamental, at the nearest equal-tempered pitch
 const PARTIAL = { 1: [0, 0], 2: [12, 7], 3: [19, 11], 4: [24, 14], 5: [28, 16], 6: [31, 18], 7: [34, 20], 8: [36, 21],
@@ -797,17 +789,14 @@ function seriesSpec(instr, si, upto) {
 }
 
 const FIGS = {
-  series: () => seriesSpec('violin', 3, 12),
-  pressTouch: () => ({ w: 74, seps: true, head: ['pressed', 'touched lightly'], staves: [
-    { clef: 'bass', label: 'sounds', ev: [{ n: 'D3', d: 'w' }, { n: 'D4', d: 'w' }] },
-    { clef: 'bass', label: 'fingering', ev: [{ n: 'D3', d: 'w', above: 'III' }, { n: 'D3:d', d: 'w', above: 'III' }] }
-  ], caps: ['a fifth above the open G', 'an octave and a fifth above'] }),
-  altNotation: () => ({ w: 46, bars: [1, 3, 5], head: ['at pitch', 'diamond', 'at pitch', 'diamond', 'at pitch', 'diamond', 'at pitch', 'diamond'], staves: [{ clef: 'treble', ev: [
-    { n: 'D5', circle: true }, { n: 'D4:d', above: 'IV', sound: 'D5', w: 20 },
-    { n: 'G5', circle: true }, { n: 'C4:d', above: 'IV', sound: 'G5', w: 20 },
-    { n: 'B5', circle: true }, { n: 'B3:d', above: 'IV', sound: 'B5', w: 20 },
-    { n: 'D6', circle: true }, { n: 'Bb3:d', above: 'IV', sound: 'D6', w: 20 }
-  ] }], caps: ['3rd', '', '4th', '', '5th', '', '6th', ''] }),
+  series: () => seriesSpec('violin', 3, 6),
+  bothWays: () => ({ w: 64, gap: 10 * SP, staves: [
+    { clef: 'treble', label: 'near bridge', ev: [
+      { n: 'D5', d: 'w', circle: true }, { n: 'G5', d: 'w', circle: true }, { n: 'B5', d: 'w', circle: true }, { n: 'D6', d: 'w', circle: true }] },
+    { clef: 'treble', label: 'near nut', ev: [
+      { n: 'D4:d', d: 'w', above: 'IV', sound: 'D5', w: 22 }, { n: 'C4:d', d: 'w', above: 'IV', sound: 'G5', w: 22 },
+      { n: 'B3:d', d: 'w', above: 'IV', sound: 'B5', w: 22 }, { n: 'Bb3:d', d: 'w', above: 'IV', sound: 'D6', w: 22 }] }
+  ], seps: true, caps: ['3rd partial', '4th partial', '5th partial', '6th partial'] }),
   octave: () => ({ w: 62, bars: [0], staves: [{ clef: 'treble', ev: [
     { n: 'A5', circle: true, above: 'II' }, { n: 'A5:d', above: 'II', sound: 'A5', w: 24 }, { n: 'A5:d', sound: 'E7:+8', w: 30 }
   ] }], caps: ['usual', 'diamond, string named', 'diamond, no string'] }),
@@ -846,7 +835,7 @@ const FIGS = {
     { clef: 'treble', label: 'fingering', ev: [{ voices: ['A4 D5:d', 'D4 G4:d'], d: 'h', offset: true, w: 16 }, { voices: ['D5 G5:d', 'G4 C5:d'], d: 'h', offset: true, w: 16 }] }
   ] }),
   natGliss: () => ({ w: 110, staves: [{ clef: 'treble', ev: [
-    { n: 'D4', d: 'h', above: 'III', gl: true, glText: 'harm. gliss.' }, { n: 'D7:+8', d: 'h', circle: true }
+    { n: 'D4', d: 'h', above: 'III', gl: true, glText: 'harm. gliss.' }, { n: 'A6:+8', d: 'h', circle: true }
   ] }] }),
   artGliss: () => ({ w: 110, staves: [{ clef: 'treble', ev: [
     { n: 'C4 F4:d', d: 'h', gl: true }, { n: 'G4 C5:d', d: 'h' }
@@ -859,6 +848,45 @@ const FIGS = {
   ] }], caps: ['away from a node', '', 'more pressure', ''] })
 };
 
+// the 3rd partial on the violin G string: the node near the nut and the node near the bridge, each with its notation
+function drawTwoWays(svg) {
+  const W = 800, L = 60, R = W - 60, yS = 44, xs = f => L + f * (R - L);
+  let s = `<text class="st-text" x="${L}" y="16">nut</text><text class="st-text" text-anchor="end" x="${R}" y="16">bridge</text>`;
+  s += `<text class="st-text" x="4" y="${yS + 4}">G string</text>`;
+  s += `<line class="st-line" x1="${L}" x2="${R}" y1="${yS}" y2="${yS}"/>`;
+  for (let k = 0; k < 3; k++) {
+    const a = xs(k / 3), b = xs((k + 1) / 3);
+    s += `<path class="st-thin" style="opacity: 0.6" d="M${a} ${yS} Q${(a + b) / 2} ${yS - 20} ${b} ${yS} Q${(a + b) / 2} ${yS + 20} ${a} ${yS}"/>`;
+  }
+  const parts = [
+    { f: 1 / 3, touch: 'touch at 1/3', head: 'near the nut: a diamond', sub: 'on the touched pitch, D4', ev: { n: 'D4:d', d: 'w', above: 'IV', sound: 'D5', w: 22 } },
+    { f: 2 / 3, touch: 'touch at 2/3', head: 'near the bridge: at pitch', sub: 'D5, with a circle', ev: { n: 'D5', d: 'w', circle: true, above: 'IV' } }
+  ];
+  const figs = parts.map(p => figure({ w: 60, staves: [{ clef: 'treble', ev: [p.ev] }] }));
+  const yStaff = yS + 56 - Math.min(...figs.map(f => f.top));
+  const staffBottom = yStaff + Math.max(...figs.map(f => f.top + f.height));
+  let bottom = 0;
+  parts.forEach((p, i) => {
+    const x = xs(p.f), f = figs[i];
+    s += `<circle cx="${x}" cy="${yS}" r="5" class="st-mark"/>`;
+    s += `<text class="st-text" text-anchor="middle" x="${x}" y="${yS + 30}">${p.touch}</text>`;
+    s += `<line class="st-dash" x1="${x}" x2="${x}" y1="${yS + 36}" y2="${yStaff + f.top - 2}"/>`;
+    const noteX = 52 + 7;
+    s += `<g transform="translate(${(x - noteX).toFixed(1)} ${yStaff.toFixed(1)})">${f.s}</g>`;
+    const capY = staffBottom + 14;
+    s += `<text class="st-text bold" style="font-size: 11px" text-anchor="middle" x="${x}" y="${capY}">${p.head}</text>`;
+    s += `<text class="st-text" text-anchor="middle" x="${x}" y="${capY + 14}">${p.sub}</text>`;
+    bottom = Math.max(bottom, capY + 22);
+  });
+  s += `<text class="st-text it" text-anchor="middle" x="${W / 2}" y="${bottom + 10}">both sound D5, the 3rd partial</text>`;
+  const H = bottom + 18;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width', Math.round(W * 1.2));
+  svg.setAttribute('height', Math.round(H * 1.2));
+  svg.innerHTML = s;
+}
+const CUSTOM = { twoWays: drawTwoWays };
+
 // ---------------------------------------------------------------
 // the node finder
 // ---------------------------------------------------------------
@@ -868,7 +896,7 @@ const $ = sel => document.querySelector(sel);
 function stringDiagram() {
   const svg = $('#nodes');
   if (!svg) return;
-  const W = 720, L = 70, R = W - 24, rowH = 34, top = 30, rows = [2, 3, 4, 5, 6, 7, 8];
+  const W = 720, L = 70, R = W - 24, rowH = 34, top = 30, rows = [2, 3, 4, 5, 6];
   const max = INSTR[state.instr].series;
   const xs = f => L + f * (R - L);
   let s = `<text class="st-text" x="${L}" y="14">nut</text><text class="st-text" text-anchor="end" x="${R}" y="14">bridge</text>`;
@@ -928,7 +956,6 @@ function update() {
   if (state.n === 2) how = 'Write the sounding pitch with a small circle above it. The octave harmonic is the one harmonic that sounds where it is fingered, so it needs no diamond.';
   else if (nd.atPitch) how = `Write the sounding pitch with a small circle above it, and name the string (${roman}) if the pitch could be found on another one.`;
   else how = `Write a hollow diamond on ${pname(wTouch)}, the pitch the finger would stop at that point, and name the string (${roman}). Add the sounding pitch in brackets where players may not know the harmonic.`;
-  if (state.n >= 7 && !nd.atPitch) how += ' From the 7th partial on, the nodes near the nut sit very close together, and Sevsay advises writing these harmonics at pitch with a circle where possible.';
   const touchInt = intervalName(nd.touch.semis);
   $('#info').innerHTML =
     `<p><strong>${ins.label}, ${LETTERS[open.l]} string (${roman}), ${ORD(state.n)} partial.</strong> The finger touches the string ${frac} of its length from the nut (${back} from the bridge), and the string vibrates in ${state.n} equal parts.</p>` +
@@ -945,7 +972,7 @@ function findNatural() {
   const hits = [];
   for (const [key, ins] of Object.entries(INSTR)) ins.strings.forEach(([roman, o], si) => {
     const open = pitch(o);
-    for (let n = 2; n <= Math.min(8, ins.series); n++) {
+    for (let n = 2; n <= Math.min(6, ins.series); n++) {
       if (open.midi + PARTIAL[n][0] === target.midi) hits.push({ key, si, n, roman, label: ins.label, open });
     }
   });
@@ -953,7 +980,7 @@ function findNatural() {
   if (!hits.length) { out.innerHTML = `<p>${pname(target)} isn't one of partials 2 to 8 on any open string. Play it as an <a href="#artificial">artificial harmonic</a>.</p>`; return; }
   out.innerHTML = `<p>${pname(target)} sounds as a natural harmonic on:</p><ul>` + hits.map((h, i) => {
     const w = INSTR[h.key].written ? ` (written ${pname(shiftOct(target, 1))})` : '';
-    const rare = h.n === 7 ? ', 31 cents flat' : h.n >= 6 && h.key === 'violin' ? ', not always reliable on the violin' : '';
+    const rare = h.n === 6 && h.key === 'violin' ? ', not always reliable on the violin' : '';
     return `<li><button type="button" class="linkish" data-i="${i}">${h.label}, ${LETTERS[h.open.l]} string (${h.roman})</button>: the ${ORD(h.n)} partial${w}${rare}</li>`;
   }).join('') + '</ul>';
   out.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
@@ -980,7 +1007,7 @@ function trackIndex() {
 }
 
 function init() {
-  document.querySelectorAll('svg[data-fig]').forEach(svg => draw(svg, FIGS[svg.dataset.fig]()));
+  document.querySelectorAll('svg[data-fig]').forEach(svg => CUSTOM[svg.dataset.fig] ? CUSTOM[svg.dataset.fig](svg) : draw(svg, FIGS[svg.dataset.fig]()));
   document.querySelectorAll('#instr button').forEach(b => b.addEventListener('click', () => {
     state.instr = b.dataset.instr; state.si = 3; state.n = 4; state.k = 3; update();
   }));
