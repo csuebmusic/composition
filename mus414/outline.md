@@ -14,13 +14,13 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 
 | # | date | topic | due |
 |---|---|---|---|
-| 1 | Thu Jan 21 | | |
-| 2 | Thu Jan 28 | | |
-| 3 | Thu Feb 4 | | |
-| 4 | Thu Feb 11 | | |
-| 5 | Thu Feb 18 | | |
-| 6 | Thu Feb 25 | | |
-| 7 | Thu Mar 4 | | |
+| 1 | Thu Jan 21 | introduction to the course. Module 1, strings: Schoenberg, *Verklärte Nacht*. Reference for the semester: [instruments](https://csuebmusic.github.io/composition/tools/instruments.html), [markings](https://csuebmusic.github.io/composition/tools/markings.html) |  |
+| 2 | Thu Jan 28 | module 1, strings: [harmonics](https://csuebmusic.github.io/composition/tools/harmonics.html) |  |
+| 3 | Thu Feb 4 | module 2, winds: Ligeti, *Six Bagatelles* for wind quintet | Sevsay exercise 6 (strings) |
+| 4 | Thu Feb 11 | module 3, strings and winds: Schnittke, *Septet* | Sevsay exercise 10 (winds) |
+| 5 | Thu Feb 18 | module 4, brass: Hindemith, *Morgenmusik* from *Plöner Musiktag* | Sevsay exercise 17 (strings and winds) |
+| 6 | Thu Feb 25 | module 5, winds and brass: Varèse, *Octandre* | Sevsay exercise 33 (brass) |
+| 7 | Thu Mar 4 | module 6, piano, harp, and percussion: Harvey, *Valley of Aosta*; Saariaho, *Terrestre* | Sevsay exercise 32 (winds and brass) |
 | 8 | Thu Mar 11 | | |
 | 9 | Thu Mar 18 | | |
 | 10 | Thu Mar 25 | | |
