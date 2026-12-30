@@ -39,6 +39,8 @@ A page opens with `.title-block`, holding `h1` and `.subtitle`, then an optional
 
 In the body: `.callout` with a `.callout-label`, `.warn` for a caution, `dl.vocab` for definitions, `ol.steps` for a numbered procedure, and plain tables. All of them live in `assets/style.css`.
 
+A long reference page takes `nav.index`: a sticky index in a left column, with `a.group` for each section and `a.sub` for a subsection, that marks the section being read and becomes an inline list at 900px and narrower. Its CSS sits in the page.
+
 ## figures
 
 Analytical and teaching diagrams (form, texture, register and orchestration maps, process) are hand-authored SVG written inline in the page, so the variables resolve. A diagram sits in a `figure` with a `figcaption`. A form diagram takes `figure.form-diagram`.
