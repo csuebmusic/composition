@@ -12,7 +12,7 @@ The catalog. What each availability label means, and how sources are used, is in
 ### orchestration
 - Adler, *The Study of Orchestration*: comprehensive orchestration text. (Dropbox, Canvas)
 - Sevsay, *The Cambridge Guide to Orchestration*: reference on orchestration technique and practice. (Dropbox, Canvas)
-- Piston, *Orchestration* (1955): orchestration text organized by instrument and section, with orchestral excerpts. (Dropbox)
+- Piston, *Orchestration* (1955): orchestration text organized by instrument and section, with orchestral excerpts. (Dropbox, Canvas)
 - Polansky, *Orchestration Outline and Bibliography*: an orchestration course outline and reading list. (Dropbox)
 
 ### instrumental technique
