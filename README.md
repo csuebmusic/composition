@@ -6,3 +6,4 @@ Lessons, handouts, and browser tools for private lessons in composition, orchest
 - [The composition portfolio](https://csuebmusic.github.io/composition/tools/portfolio.html): what the portfolio contains and how to organize and submit it.
 - [Instrument ranges](https://csuebmusic.github.io/composition/tools/instruments.html): ranges and register colors for each instrument and voice.
 - [Notation markings](https://csuebmusic.github.io/composition/tools/markings.html): articulation, dynamics, tempo, and techniques, with how each instrument family reads them.
+- [String harmonics](https://csuebmusic.github.io/composition/tools/harmonics.html): natural and artificial harmonics on the violin, viola, cello, and double bass, with a node finder.
