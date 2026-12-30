@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>woodwinds · MUS 414</title>
+  <meta name="description" content="MUS 414 topics and terms for the woodwinds, with readings in Adler, Piston, Sevsay, and Gould.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <style>
+    body { max-width: none; padding-left: 1.5rem; padding-right: 2rem; }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+    .layout > .title-block { grid-column: 2; grid-row: 1; }
+    .layout > nav.index { grid-column: 1; grid-row: 1 / span 2; }
+    .layout > main { grid-column: 2; grid-row: 2; }
+    .layout > .title-block, .layout > main { width: 100%; max-width: 70rem; justify-self: center; }
+    .handout-footer { max-width: 70rem; margin-left: auto; margin-right: auto; }
+    nav.index { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.8rem; line-height: 1.45; padding: 0.2rem 0.8rem 1rem 0; border-right: 1px solid var(--rule-soft); }
+    nav.index .index-title { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 0.6rem; }
+    nav.index a { text-decoration: none; color: var(--ink-soft); display: block; padding: 0.12rem 0 0.12rem 0.6rem; border-left: 2px solid transparent; }
+    nav.index a:hover { color: var(--accent); }
+    nav.index a.group { color: var(--accent); font-weight: 700; margin-top: 0.9rem; }
+    nav.index ul { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+    nav.index a.sub { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-faint); margin-top: 0.45rem; }
+    h3.part { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--ink-soft); border-bottom: 1px solid var(--rule-soft); padding-bottom: 0.3rem; margin: 2.6rem 0 0; }
+    nav.index li { margin: 0; }
+    nav.index a[aria-current="true"] { color: var(--accent-soft); border-left-color: var(--accent); font-weight: 700; }
+    @media (max-width: 900px) {
+      .layout { display: block; }
+      nav.index { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--rule-soft); margin-bottom: 1.5rem; padding-bottom: 0.8rem; }
+      nav.index a { display: inline; padding: 0; border-left: none; }
+      nav.index a.group, nav.index a.sub { display: block; margin-top: 0.7rem; }
+      nav.index ul { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
+      nav.index a[aria-current="true"] { font-weight: 400; color: var(--ink-soft); }
+      nav.index a.group[aria-current="true"] { font-weight: 700; color: var(--accent); }
+    }
+    article.mark { margin: 2.4rem 0 0; }
+    main h2[id], main h3[id], main h4[id], article.mark { scroll-margin-top: 1rem; }
+    article.mark h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    article.mark h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.2rem 0 0.2rem; }
+    article.mark h4 + p { margin-top: 0.2rem; }
+    article.mark table { font-size: 0.9rem; }
+    article.mark td:first-child { white-space: nowrap; }
+
+    main table { font-size: 0.9rem; }
+    main h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.4rem 0 0; }
+    main dl.vocab { margin: 1rem 0 1.6rem; }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+<div class="title-block">
+  <h1>woodwinds</h1>
+  <div class="subtitle">MUS 414, meetings 3 and 4: topics and terms for the woodwinds, with readings.</div>
+</div>
+
+<nav class="index" aria-label="on this page">
+  <p class="index-title">on this page</p>
+  <a class="group" href="#meeting-3">meeting 3, February 4</a>
+  <ul>
+    <li><a href="#sound">how a woodwind sounds</a></li>
+    <li><a href="#instruments">the instruments</a></li>
+    <li><a href="#clarinet-registers">clarinet registers</a></li>
+    <li><a href="#articulation">tonguing and slurs</a></li>
+    <li><a href="#breathing">breathing</a></li>
+    <li><a href="#techniques">techniques</a></li>
+    <li><a href="#score-study-ligeti">score study: Ligeti</a></li>
+  </ul>
+  <a class="group" href="#meeting-4">meeting 4, February 11</a>
+  <ul>
+    <li><a href="#section">the woodwind section</a></li>
+    <li><a href="#notation">writing the parts</a></li>
+    <li><a href="#chords">chords for winds</a></li>
+    <li><a href="#with-strings">winds with strings</a></li>
+    <li><a href="#exercises">exercises 10 and 17</a></li>
+    <li><a href="#score-study-schnittke">score study: Schnittke</a></li>
+  </ul>
+  <a class="group" href="#reference">reference</a>
+  <ul>
+    <li><a href="#languages">terms in four languages</a></li>
+    <li><a href="#readings">readings</a></li>
+    <li><a href="#sources">sources</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<p class="lede">Each term has a short definition and, where one exists, a link to the page that covers it in detail. Ranges and registers are on the <a href="../tools/instruments.html">instrument ranges</a> page, written and sounding pitch on the <a href="../tools/transposition.html#winds">transposition</a> page, and the marks themselves on the <a href="../tools/markings.html">markings</a> page. Page numbers for each topic are in <a href="#readings">readings</a>.</p>
+
+<h2 id="meeting-3">meeting 3, February 4</h2>
+
+<h3 id="sound">how a woodwind sounds</h3>
+<dl class="vocab">
+  <dt>air column</dt>
+  <dd>The air inside the tube, which vibrates and sounds the pitch. Opening a tone hole shortens it and raises the pitch.</dd>
+  <dt>keys, Boehm system</dt>
+  <dd>The levers and pads that open and close the tone holes, so that the fingers reach every half step. Theobald Boehm designed the key system of the modern flute in the nineteenth century, and the clarinet system most players use outside Germany and Austria has his name; the oboe and the bassoon have systems of their own.</dd>
+  <dt>embouchure</dt>
+  <dd>The position and tension of the lips, and of the muscles around them, on the mouthpiece or reed.</dd>
+  <dt>no reed, single reed, double reed</dt>
+  <dd>The flutes have no reed: the player blows across a hole. The clarinets and saxophones have a single reed on a mouthpiece. The oboes and bassoons have a double reed, two blades of cane that vibrate against each other.</dd>
+  <dt>overblowing</dt>
+  <dd>Blowing harder to sound a higher partial with the same fingering. The flutes, double reeds, and saxophones overblow at the octave; the clarinets, whose cylindrical tube is closed at one end, overblow at the twelfth.</dd>
+  <dt>families</dt>
+  <dd>Flutes (piccolo, flute, alto flute, bass flute), oboes (oboe, English horn), clarinets (E♭, B♭, and A clarinets, bass clarinet), bassoons (bassoon, contrabassoon), and saxophones (soprano, alto, tenor, baritone).</dd>
+  <dt>dynamics by register</dt>
+  <dd>The flute and piccolo are weak in their lowest octave, and the oboe and bassoon shouldn't be asked for <i>pp</i> in the lowest fifth of their range. The clarinet has the whole dynamic range in every register.</dd>
+</dl>
+
+<h3 id="instruments">the instruments</h3>
+<p>Ranges and register colors for each instrument are on the <a href="../tools/instruments.html">instrument ranges</a> page, and transpositions on the <a href="../tools/transposition.html#winds">transposition</a> page.</p>
+<dl class="vocab">
+  <dt>flute</dt>
+  <dd>Non-transposing. Many flutes have a B foot, which adds the low B. Its lowest octave is weak and its top notes loud.</dd>
+  <dt>piccolo</dt>
+  <dd>Sounds an octave higher than written. Its lowest notes are weak.</dd>
+  <dt>alto flute</dt>
+  <dd>In G, sounding a fourth lower than written, stronger than the flute in its low register and weaker at the top. It needs more air than the flute.</dd>
+  <dt>oboe</dt>
+  <dd>Non-transposing, with a double reed. The oboist uses less breath than any other wind player and can play the longest phrases.</dd>
+  <dt>English horn</dt>
+  <dd>An alto oboe in F, sounding a fifth lower than written.</dd>
+  <dt>clarinets in B♭, A, and E♭</dt>
+  <dd>The B♭ and A clarinets sound a major second and a minor third lower than written; the small E♭ clarinet sounds a minor third higher. All clarinets have the same written range, down to E3.</dd>
+  <dt>bass clarinet</dt>
+  <dd>In B♭, written in treble clef and sounding a major ninth lower.</dd>
+  <dt>bassoon</dt>
+  <dd>Non-transposing, with a double reed, written in bass clef, with tenor clef above and occasionally treble.</dd>
+  <dt>contrabassoon</dt>
+  <dd>Sounds an octave lower than written.</dd>
+  <dt>saxophones</dt>
+  <dd>Single-reed instruments with a conical metal body. In the score they're placed between the clarinets and the bassoons, from soprano down to baritone.</dd>
+</dl>
+
+<h3 id="clarinet-registers">clarinet registers</h3>
+<dl class="vocab">
+  <dt>chalumeau</dt>
+  <dd>The lowest register, from written E3: deep and rich.</dd>
+  <dt>throat tones</dt>
+  <dd>The few written notes just below the break, up to B♭4: pale compared to the registers on either side.</dd>
+  <dt>the break</dt>
+  <dd>The change from written B♭4, played with the tube open, to B4, played with all holes covered and the register key down. Fast passages back and forth across it are hard for less experienced players.</dd>
+  <dt>clarion, or clarino</dt>
+  <dd>The register above the break, a twelfth above the chalumeau: bright and expressive.</dd>
+</dl>
+
+<h3 id="articulation">tonguing and slurs</h3>
+<dl class="vocab">
+  <dt>tonguing</dt>
+  <dd>Each note starts with the tongue, as in the syllable <i>tu</i> or, softer, <i>du</i>. Notes without slurs are each tongued.</dd>
+  <dt>slur</dt>
+  <dd>The notes under a slur are played in one breath, and only the first is tongued. A slur is not a breath mark: the player may need to breathe inside a long one.</dd>
+  <dt>staccato</dt>
+  <dd>A dot over or under the note: short, with space after it.</dd>
+  <dt>soft tonguing</dt>
+  <dd>Dots or tenuto lines under a slur: each note lightly tongued within one breath, slightly harder with dots than with lines.</dd>
+  <dt>double and triple tonguing</dt>
+  <dd>Alternating the syllables <i>tu</i> and <i>ku</i> for fast repeated notes, in pairs or in threes. The player chooses when to use them, so the part doesn't need to say so.</dd>
+  <dt>fp</dt>
+  <dd>A strong attack that drops at once to soft, and can swell again. Sudden dynamic changes like this are clear on the winds.</dd>
+  <dt>vibrato, senza vibrato</dt>
+  <dd>Wind players use vibrato without being asked. <i>senza vibrato</i> or <i>non vibrato</i> asks for none, and <i>con vibrato</i> or <i>normale</i> brings it back.</dd>
+</dl>
+
+<h3 id="breathing">breathing</h3>
+<dl class="vocab">
+  <dt>rests</dt>
+  <dd>Wind players need rests to breathe and to rest the lips and tongue. The flutes, the larger instruments, and the low registers use the most air.</dd>
+  <dt>breath mark</dt>
+  <dd>A tick (✓) above the staff, for a break in the sound to breathe; in parentheses, an optional breath. The time for the breath comes out of the previous note. Use it only where the break matters, and otherwise leave breathing to the player.</dd>
+  <dt>dovetailing</dt>
+  <dd>Two players of the same instrument sharing a long line, overlapping where one player hands the line to the other, so that each can breathe and the line doesn't break.</dd>
+</dl>
+
+<h3 id="techniques">techniques</h3>
+<dl class="vocab">
+  <dt>trills and tremolos</dt>
+  <dd>Both are fingered. Some trills and tremolos are hard or impossible in the extreme registers, especially at the bottom of the flute. A tremolo between two notes is written as on the strings.</dd>
+  <dt>flutter-tonguing</dt>
+  <dd>A rolled <i>r</i> while playing (Italian <i>frullato</i>, German <i>Flatterzunge</i>), written as an unmeasured tremolo with <i>flz.</i> or <i>frull.</i> It's easiest on the flutes, clarinets, and saxophones and harder on the double reeds. See <a href="../tools/markings.html#winds-techniques">woodwinds and brass</a>.</dd>
+  <dt>glissando and pitch bend</dt>
+  <dd>A true glissando is possible on the clarinet and saxophone, upward; downward, only between neighboring notes. The other woodwinds can bend a pitch with the embouchure, by no more than a second.</dd>
+  <dt>harmonics</dt>
+  <dd>On the flute, a pitch overblown from a fingering an octave or more below, for a pale sound. Written with a small circle over the note, sounding as written.</dd>
+  <dt>multiphonics</dt>
+  <dd>Two or more pitches sounded at once, from special fingerings. They depend on the instrument and the player, so give the fingering and a verbal instruction.</dd>
+  <dt>key clicks, air sounds</dt>
+  <dd>Keys slapped down without air, for a soft percussive sound, and air blown through the instrument without a pitch. Both need a verbal instruction and are written at the top or bottom of the staff when unpitched.</dd>
+  <dt>whistle tones</dt>
+  <dd>On the flute, very soft high partials made by blowing gently across the embouchure hole.</dd>
+  <dt>slap tonguing</dt>
+  <dd>A hard, popping attack, most effective on the clarinets and saxophones.</dd>
+  <dt>key trill, or timbre trill</dt>
+  <dd>A trill between two fingerings of the same pitch, for a change of color without a change of pitch.</dd>
+  <dt>microtones</dt>
+  <dd>Pitches between the half steps, from special fingerings or the embouchure. Define the accidentals in a performance note.</dd>
+  <dt>con sordino</dt>
+  <dd>The woodwinds have no mutes. Players mute with a cloth in the bell or a hand over it, which isn't possible on the flute.</dd>
+</dl>
+
+<h3 id="score-study-ligeti">score study: Ligeti</h3>
+<p>Ligeti's <i>Six Bagatelles</i> (1953) are for wind quintet: flute (doubling piccolo), oboe, clarinet in B♭, horn in F, and bassoon. The horn is the quintet's one brass instrument. The terms below are in the score.</p>
+<table>
+  <thead><tr><th>in the score</th><th>meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Flauto, Fl. grande, Fl. piccolo</td><td>flute; <i>flauto grande</i> is the ordinary flute, as against the piccolo</td></tr>
+    <tr><td>muta in Fl. grande</td><td>change to the flute</td></tr>
+    <tr><td>Clarinetto (Si♭), Corno (Fa), Fagotto</td><td>clarinet in B♭, horn in F, bassoon</td></tr>
+    <tr><td>staccato dot at the end of a slur</td><td>the last note short but slurred to the one before (Ligeti's footnote in the first bagatelle)</td></tr>
+    <tr><td>Fagott-Sordino</td><td>bassoon mute: a cloth pushed into the bell (footnote)</td></tr>
+    <tr><td>con sord., senza sord.</td><td>horn with mute, without mute</td></tr>
+    <tr><td>staccatissimo, leggiero</td><td>very short; light</td></tr>
+    <tr><td>tenuto, ten.</td><td>held full length</td></tr>
+    <tr><td>pesante; un poco grave</td><td>heavy; a little solemn</td></tr>
+    <tr><td>perdendosi</td><td>dying away</td></tr>
+    <tr><td>lunga</td><td>a long fermata</td></tr>
+    <tr><td>Rubato. Lamentoso</td><td>free in time, lamenting</td></tr>
+    <tr><td>Più mosso. Non rubato</td><td>faster, in strict time</td></tr>
+    <tr><td>G.P.</td><td>general pause: everyone rests</td></tr>
+    <tr><td>secco</td><td>dry, short</td></tr>
+    <tr><td>Adagio. Mesto</td><td>slow, sad (the fifth bagatelle, <i>Béla Bartók in memoriam</i>)</td></tr>
+    <tr><td>presto strepitoso</td><td>very fast, noisy</td></tr>
+    <tr><td>con tutta la forza</td><td>with all possible force</td></tr>
+    <tr><td>attacca subito</td><td>go straight on to the next movement</td></tr>
+    <tr><td>durata</td><td>duration</td></tr>
+  </tbody>
+</table>
+
+<h2 id="meeting-4">meeting 4, February 11</h2>
+
+<h3 id="section">the woodwind section</h3>
+<dl class="vocab">
+  <dt>pairs</dt>
+  <dd>The Classical orchestra, to early Beethoven, has two each of flutes, oboes, clarinets, and bassoons.</dd>
+  <dt>the nineteenth-century section</dt>
+  <dd>Piccolo, two flutes, two oboes, English horn, two clarinets, bass clarinet, two bassoons, contrabassoon. Larger orchestras add a third player in each family and the E♭ clarinet.</dd>
+  <dt>score order</dt>
+  <dd>From the top: piccolo, flutes, oboes, English horn, clarinets, bass clarinet, saxophones, bassoons, contrabassoon.</dd>
+  <dt>doubling, and muta in</dt>
+  <dd>One player can play two instruments in a piece: the third flute and piccolo, the second oboe and English horn. <i>muta in</i> (change to) marks the switch, and the player needs time to change and to warm up the new instrument. A piccolo played by the third flutist is written on the third flute's staff.</dd>
+  <dt>horn with the woodwinds</dt>
+  <dd>The wind quintet and many wind serenades include horns with the woodwinds.</dd>
+</dl>
+
+<h3 id="notation">writing the parts</h3>
+<dl class="vocab">
+  <dt>two players on one staff</dt>
+  <dd>Two players of the same instrument share a staff, the first on the upper line. Use separate stems when their rhythms differ, and a separate staff when the parts are very different.</dd>
+  <dt>a 2, a 3</dt>
+  <dd>Both players, or all three, play the same notes. There's no <i>a 1</i>.</dd>
+  <dt>1., 2.</dt>
+  <dd>Only the first or only the second player plays. Either write <i>1.</i> or <i>2.</i>, or turn the stems up for the first player with a rest below for the second; never both on the same passage.</dd>
+  <dt>accidentals</dt>
+  <dd>On a shared staff, write an accidental for each player that needs it.</dd>
+  <dt>no divisi</dt>
+  <dd><i>div.</i> and <i>unis.</i> are string terms; in the orchestra each wind player has a part of their own.</dd>
+  <dt>solo</dt>
+  <dd>Marks a line as the most important in the texture at that point.</dd>
+</dl>
+
+<h3 id="chords">chords for winds</h3>
+<dl class="vocab">
+  <dt>juxtaposed, or superimposed</dt>
+  <dd>One pair stacked above another: two flutes above two oboes. Adler calls it the most frequently used voicing; keep the top note in a good register for its instrument.</dd>
+  <dt>interlocked</dt>
+  <dd>The pairs alternate: flute, oboe, flute, oboe from the top. It mixes the colors, and some notes can stand out where one instrument is stronger in that register.</dd>
+  <dt>enclosed</dt>
+  <dd>One pair inside another: the oboes between the two flutes.</dd>
+  <dt>overlapped</dt>
+  <dd>Two pairs share notes at the unison. It hides the color of both and strengthens the doubled pitches.</dd>
+  <dt>one timbre per note</dt>
+  <dd>A chord with a different instrument on each note is hard to balance and tune. It balances best widely spaced, with each instrument in a good register, the widest interval at the bottom, and the higher woodwinds in close position.</dd>
+</dl>
+
+<h3 id="with-strings">winds with strings</h3>
+<dl class="vocab">
+  <dt>harmonic background</dt>
+  <dd>Winds sustaining the harmony, including pedals, under a string melody.</dd>
+  <dt>contrasting color</dt>
+  <dd>Winds repeating or echoing a passage the strings have played, or playing part of a line divided between the two.</dd>
+  <dt>unison and octave doubling</dt>
+  <dd>Winds doubling a string line at the same pitch or an octave apart. A unison doubling thickens the sound and changes the color of both; an octave doubling keeps the line clearer.</dd>
+</dl>
+
+<h3 id="exercises">exercises 10 and 17</h3>
+<p>Sevsay's rules for condensed scores, on the <a href="strings.html#condensed">strings page</a>, apply to both exercises. Both have horns, transposed on the <a href="../tools/transposition.html#horns">transposition</a> page: a horn in C basso is written in treble clef an octave higher than it sounds, and a horn in G a fourth higher.</p>
+<ul>
+  <li>Exercise 10, due February 11: Haydn, Symphony No. 100, second movement, for oboes, clarinets in C (sounding as written), bassoons, and horns in C basso. The hints divide it into 8 + 4 + 8 measures, each with its own color, and allow no unison doublings beyond those in the condensed score.</li>
+  <li>Exercise 17, due February 18: Brahms, Symphony No. 2, third movement, for flutes, oboes, clarinets in A, bassoons, strings, horn I in G, and horns III and IV in C basso. The hints divide it into five sections, ask for colors that persist within each and small contrasts in place of sharp changes, and allow unison doublings where they're needed.</li>
+</ul>
+
+<h3 id="score-study-schnittke">score study: Schnittke</h3>
+<p>Schnittke's <i>Septet</i> (1981–82) is for harpsichord, flute, two clarinets in B♭, violin, viola, and cello, with organ in place of the harpsichord ad lib. in the second movement. Its movements are <i>Introduktion</i>, <i>I. Perpetuum mobile</i>, and <i>II. Choral</i>. The terms below are in the score.</p>
+<table>
+  <thead><tr><th>in the score</th><th>meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Clarinetto 1°, 2° in si♭</td><td>first and second clarinet in B♭</td></tr>
+    <tr><td>con sord., senza sord. (clarinets)</td><td>clarinets muted and unmuted</td></tr>
+    <tr><td>sul pont.</td><td>violin near the bridge</td></tr>
+    <tr><td>pizz. (secco, non arpeggiato)</td><td>cello chords plucked dry, all notes together</td></tr>
+    <tr><td>tr ... subito senza trillo</td><td>a trill shared by the second clarinet and the strings, stopping suddenly</td></tr>
+    <tr><td>mp sub., p sub.</td><td>suddenly <i>mp</i>, suddenly <i>p</i></td></tr>
+    <tr><td>(✓) over a clarinet note</td><td>an optional breath</td></tr>
+    <tr><td>attacca</td><td>go straight on to the next movement</td></tr>
+  </tbody>
+</table>
+
+<h2 id="reference">reference</h2>
+
+<h3 id="languages">terms in four languages</h3>
+<p>From Sevsay's tables (pp. 639–642) and Piston.</p>
+<table>
+  <thead><tr><th>English</th><th>Italian</th><th>German</th><th>French</th></tr></thead>
+  <tbody>
+    <tr><td>flute</td><td>flauto, flauto grande</td><td>Flöte, große Flöte</td><td>flûte, grande flûte</td></tr>
+    <tr><td>piccolo</td><td>ottavino, flauto piccolo</td><td>kleine Flöte, Piccoloflöte</td><td>petite flûte</td></tr>
+    <tr><td>oboe</td><td>oboe</td><td>Oboe</td><td>hautbois</td></tr>
+    <tr><td>English horn</td><td>corno inglese</td><td>Englischhorn</td><td>cor anglais</td></tr>
+    <tr><td>clarinet</td><td>clarinetto</td><td>Klarinette</td><td>clarinette</td></tr>
+    <tr><td>bass clarinet</td><td>clarinetto basso</td><td>Bassklarinette</td><td>clarinette basse</td></tr>
+    <tr><td>bassoon</td><td>fagotto</td><td>Fagott</td><td>basson</td></tr>
+    <tr><td>contrabassoon</td><td>contrafagotto</td><td>Kontrafagott</td><td>contrebasson</td></tr>
+    <tr><td>saxophone</td><td>sassofono</td><td>Saxophon</td><td>saxophone</td></tr>
+    <tr><td>horn</td><td>corno</td><td>Horn</td><td>cor</td></tr>
+    <tr><td>a 2</td><td>a 2</td><td>zu 2</td><td>à 2</td></tr>
+    <tr><td>with mute</td><td>con sordino</td><td>mit Dämpfer</td><td>avec sourdine</td></tr>
+    <tr><td>bells up</td><td>campana alta</td><td>Schalltrichter auf</td><td>pavillons en l'air</td></tr>
+  </tbody>
+</table>
+
+<h3 id="readings">readings</h3>
+<p>Page numbers for each topic. All four books are on Canvas.</p>
+<table>
+  <thead><tr><th>topic</th><th>Adler</th><th>Piston</th><th>Sevsay</th><th>Gould</th></tr></thead>
+  <tbody>
+    <tr><td>how a woodwind sounds</td><td>164–167, 170</td><td>115–119, 126</td><td>74, 120</td><td></td></tr>
+    <tr><td>the instruments</td><td>180–228</td><td>128–205</td><td>75–88</td><td>253–254</td></tr>
+    <tr><td>clarinet registers</td><td>206</td><td>168–171</td><td>80–81</td><td></td></tr>
+    <tr><td>tonguing and slurs</td><td>170–173</td><td>120–125</td><td>120–122</td><td>245–246</td></tr>
+    <tr><td>breathing</td><td>178, 184</td><td>124–125</td><td>118–120</td><td>246</td></tr>
+    <tr><td>techniques</td><td>174–177, 185–187</td><td>138</td><td>121–133</td><td>247–250, 255–258</td></tr>
+    <tr><td>the woodwind section</td><td>177, 187</td><td>142</td><td>74–75, 118</td><td></td></tr>
+    <tr><td>writing the parts</td><td>178–179</td><td>127</td><td>117–118</td><td>526–527</td></tr>
+    <tr><td>chords for winds</td><td>252–254</td><td></td><td></td><td></td></tr>
+    <tr><td>winds with strings</td><td>229–282</td><td></td><td></td><td></td></tr>
+    <tr><td>exercises 10 and 17</td><td></td><td></td><td>257–259, 276, 289</td><td></td></tr>
+  </tbody>
+</table>
+
+<h2 id="sources">sources</h2>
+<ul>
+  <li>Samuel Adler, <em>The Study of Orchestration</em>, 3rd ed. (W. W. Norton, 2002): chapter 6 on the woodwind choir, chapter 7 on each woodwind, and chapter 8 on scoring for woodwinds and for woodwinds with strings.</li>
+  <li>Elaine Gould, <em>Behind Bars: The Definitive Guide to Music Notation</em> (Faber Music, 2011): woodwind articulation, breath marks, techniques, clefs, and shared staves.</li>
+  <li>György Ligeti, <em>Six Bagatelles</em> for wind quintet (1953).</li>
+  <li>Walter Piston, <em>Orchestration</em> (W. W. Norton, 1955): chapters 6 to 10 on the woodwinds.</li>
+  <li>Alfred Schnittke, <em>Septet</em> (1981–82).</li>
+  <li>Ertuğrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (Cambridge University Press, 2013): chapter 2 on the woodwinds, the notation of the winds, and their techniques; exercises 10 and 17; the multilingual tables.</li>
+</ul>
+
+</main>
+
+</div>
+
+<footer class="handout-footer">
+  <span>composition studio | inés thiebaut</span>
+  <span><a href="https://www.csueastbay.edu/music/index.html" target="_blank" rel="noopener">CSU East Bay</a></span>
+</footer>
+
+<script>
+function trackIndex() {
+  const links = [...document.querySelectorAll('nav.index a')];
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const run = () => {
+    let cur = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 40) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = targets.length - 1;
+    links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  };
+  let queued = false;
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; run(); }); } }, { passive: true });
+  run();
+}
+trackIndex();
+</script>
+</body>
+</html>

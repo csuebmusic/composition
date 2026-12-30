@@ -16,8 +16,8 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 |---|---|---|---|
 | 1 | Thu Jan 21 | introduction to the course. Reference for the semester: [instruments](https://csuebmusic.github.io/composition/tools/instruments.html), [markings](https://csuebmusic.github.io/composition/tools/markings.html)<br>module 1, strings: [topics and terms](https://csuebmusic.github.io/composition/mus414/strings.html#meeting-1)<br>score study: Schoenberg, *Verklärte Nacht* |  |
 | 2 | Thu Jan 28 | module 1, strings: [topics and terms](https://csuebmusic.github.io/composition/mus414/strings.html#meeting-2)<br>[harmonics](https://csuebmusic.github.io/composition/tools/harmonics.html) |  |
-| 3 | Thu Feb 4 | module 2, winds<br>[transposition: woodwinds](https://csuebmusic.github.io/composition/tools/transposition.html#winds)<br>score study: Ligeti, *Six Bagatelles* for wind quintet | Sevsay exercise 6 (strings) |
-| 4 | Thu Feb 11 | module 3, strings and winds<br>score study: Schnittke, *Septet* | Sevsay exercise 10 (winds) |
+| 3 | Thu Feb 4 | module 2, winds: [topics and terms](https://csuebmusic.github.io/composition/mus414/woodwinds.html#meeting-3)<br>[transposition: woodwinds](https://csuebmusic.github.io/composition/tools/transposition.html#winds)<br>score study: Ligeti, *Six Bagatelles* for wind quintet | Sevsay exercise 6 (strings) |
+| 4 | Thu Feb 11 | module 3, strings and winds: [topics and terms](https://csuebmusic.github.io/composition/mus414/woodwinds.html#meeting-4)<br>score study: Schnittke, *Septet* | Sevsay exercise 10 (winds) |
 | 5 | Thu Feb 18 | module 4, brass<br>[transposition: brass](https://csuebmusic.github.io/composition/tools/transposition.html#brass)<br>score study: Hindemith, *Morgenmusik* from *Plöner Musiktag* | Sevsay exercise 17 (strings and winds) |
 | 6 | Thu Feb 25 | module 5, winds and brass<br>score study: Varèse, *Octandre* | Sevsay exercise 33 (brass) |
 | 7 | Thu Mar 4 | review | Sevsay exercise 32 (winds and brass) |
