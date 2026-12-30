@@ -104,7 +104,7 @@
   <a class="group" href="#brass">brass</a>
   <ul>
     <li><a href="#brass-chart">transpositions</a></li>
-    <li><a href="#horn-bass">the horn in the bass clef</a></li>
+    <li><a href="#horns">the four horns</a></li>
     <li><a href="#brass-converter">converter</a></li>
   </ul>
   <a class="group" href="#sources">sources</a>
@@ -167,15 +167,17 @@
   <p class="src">Gould, pp. 260–262. Sevsay, pp. 72–73, 103–104.</p>
 </article>
 
-<article class="mark" id="horn-bass">
-  <h3>the horn in the bass clef</h3>
-  <p>Horn players prefer most of the range in the treble clef, with ledger lines down to written C3 (sounding F2). The bass clef is for notes below it.</p>
-  <p>In modern notation, bass-clef notes are written a fifth above sounding, like the rest of the part. Older music writes them a fourth below sounding, an octave lower than the modern notation. Horn players read both. State the convention at the first bass-clef entry or at the start of the part: “Notes in the bass clef sound a fifth lower than written.”</p>
+<article class="mark" id="horns">
+  <h3>the four horns</h3>
+  <p>An orchestral horn section has four players. Horns 1 and 3 specialize in the high register, and horns 2 and 4 in the low register; all four play comfortably in the written octave from C4 to C5. The specialization is older than the valve horn: orchestras once advertised for horn players in pairs, one high and one low.</p>
+  <p>In a chord for four horns, horn 1 plays the top note, horn 3 the next, then horn 2, and horn 4 the lowest. A score usually sets horns 1 and 2 on the upper staff and horns 3 and 4 on the lower, and horn 3, on the lower staff, plays above horn 2. Some scores set the higher players (1 and 3) on one staff and the lower players (2 and 4) on the other. Keep one grouping throughout the score.</p>
   <figure class="notation">
-    <div class="staffwrap"><svg data-fig="hornBass" role="img" aria-label="Horn in F, bass clef: G3, D3, B2 written in the modern notation; G2, D2, B1 in the older notation; concert pitch C3, G2, E2."></svg></div>
-    <figcaption>One line for horn in the bass clef, in the modern and the older notation, and at concert pitch.</figcaption>
+    <div class="staffwrap"><svg data-fig="fourHorns" role="img" aria-label="Four horns in F on two staves. Horns 1 and 2: G5 over C5, A5 over C5, G5 over B4. Horns 3 and 4: E5 over G4, F5 over F4, D5 over G4. Horn 3 plays above horn 2 in each chord. Concert pitch: F major, B flat major, C major."></svg></div>
+    <figcaption>Three chords for four horns, written. Horn 3, on the lower staff, plays above horn 2. They sound a fifth lower: F major, B♭ major, and C major.</figcaption>
   </figure>
-  <p class="src">Gould, p. 262.</p>
+  <p>Horn parts are written in the treble clef, the low parts included, with ledger lines down to written C3, which sounds F2, a fifth lower. Below written C3, the part is in the bass clef, in modern notation still written a fifth above sounding. Older music writes bass-clef notes a fourth below sounding, and a part states its convention at the first bass-clef entry: “Notes in the bass clef sound a fifth lower than written.”</p>
+  <p>The double horn, in F and B♭, is the standard instrument in most orchestras. Write for horn in F, and leave the choice of side to the player.</p>
+  <p class="src">Sevsay, pp. 94, 97–98. Gould, pp. 262, 532–533.</p>
 </article>
 
 <article class="mark" id="brass-converter">
@@ -751,12 +753,10 @@ function init() {
 
 // static figures
 const FIGS = {
-  hornBass: () => ({ w: 40, bars: [2, 5], staves: [{ clef: 'bass', ev: [
-    { n: 'G3', d: 'q' }, { n: 'D3', d: 'q' }, { n: 'B2', d: 'q' },
-    { n: 'G2', d: 'q' }, { n: 'D2', d: 'q' }, { n: 'B1', d: 'q' },
-    { n: 'C3', d: 'q' }, { n: 'G2', d: 'q' }, { n: 'E2', d: 'q' }
-  ] }], caps: ['', 'written', '', '', 'written, older', '', '', 'concert', ''] }),
-  hornTreble: () => ({ w: 40, staves: [{ clef: 'treble', ev: [{ n: 'C3', d: 'w' }] }], caps: ['written C3'] }),
+  fourHorns: () => ({ w: 46, staves: [
+    { clef: 'treble', label: 'horns 1, 2', ev: [{ voices: ['G5', 'C5'], d: 'h' }, { voices: ['A5', 'C5'], d: 'h' }, { voices: ['G5', 'B4'], d: 'w' }] },
+    { clef: 'treble', label: 'horns 3, 4', ev: [{ voices: ['E5', 'G4'], d: 'h' }, { voices: ['F5', 'F4'], d: 'h' }, { voices: ['D5', 'G4'], d: 'w' }] }
+  ] }),
   bassClar: () => ({ w: 40, seps: true, staves: [
     { clef: 'treble', label: 'written', ev: [{ n: 'C5', d: 'w' }, { n: 'D4', d: 'w' }] },
     { clef: 'bass', label: 'concert', ev: [{ n: 'Bb3', d: 'w' }, { n: 'C3', d: 'w' }] }
