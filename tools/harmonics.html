@@ -870,8 +870,7 @@ function drawTwoWays(svg) {
     const noteX = 52 + 7;
     s += `<g transform="translate(${(x - noteX).toFixed(1)} ${yStaff.toFixed(1)})">${f.s}</g>`;
     const capY = staffBottom + 14;
-    s += `<text class="st-text bold" style="font-size: 11px" text-anchor="middle" x="${x}" y="${capY}">${p.head}</text>`;
-    s += `<text class="st-text" text-anchor="middle" x="${x}" y="${capY + 14}">${p.sub}</text>`;
+    s += `<text class="st-text" text-anchor="middle" x="${x}" y="${capY}"><tspan class="bold" style="font-size: 11px; font-weight: 700; fill: var(--ink)">${p.head}</tspan> <tspan x="${x}" dy="14">${p.sub}</tspan></text>`;
     bottom = Math.max(bottom, capY + 22);
   });
   s += `<text class="st-text it" text-anchor="middle" x="${W / 2}" y="${bottom + 10}">both sound D5, the 3rd partial</text>`;
