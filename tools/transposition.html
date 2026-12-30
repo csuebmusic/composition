@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>transposition · composition</title>
+  <meta name="description" content="Transposing woodwind and brass instruments: what each one reads and sounds, the clef it uses, and the key signature it takes, with a converter.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <style>
+    body { max-width: none; padding-left: 1.5rem; padding-right: 2rem; }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+    .layout > .title-block { grid-column: 2; grid-row: 1; }
+    .layout > nav.index { grid-column: 1; grid-row: 1 / span 2; }
+    .layout > main { grid-column: 2; grid-row: 2; }
+    .layout > .title-block, .layout > main { width: 100%; max-width: 70rem; justify-self: center; }
+    .handout-footer { max-width: 70rem; margin-left: auto; margin-right: auto; }
+    nav.index { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.8rem; line-height: 1.45; padding: 0.2rem 0.8rem 1rem 0; border-right: 1px solid var(--rule-soft); }
+    nav.index .index-title { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 0.6rem; }
+    nav.index a { text-decoration: none; color: var(--ink-soft); display: block; padding: 0.12rem 0 0.12rem 0.6rem; border-left: 2px solid transparent; }
+    nav.index a:hover { color: var(--accent); }
+    nav.index a.group { color: var(--accent); font-weight: 700; margin-top: 0.9rem; }
+    nav.index ul { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+    nav.index a.sub { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-faint); margin-top: 0.45rem; }
+    h3.part { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--ink-soft); border-bottom: 1px solid var(--rule-soft); padding-bottom: 0.3rem; margin: 2.6rem 0 0; }
+    nav.index li { margin: 0; }
+    nav.index a[aria-current="true"] { color: var(--accent-soft); border-left-color: var(--accent); font-weight: 700; }
+    @media (max-width: 900px) {
+      .layout { display: block; }
+      nav.index { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--rule-soft); margin-bottom: 1.5rem; padding-bottom: 0.8rem; }
+      nav.index a { display: inline; padding: 0; border-left: none; }
+      nav.index a.group, nav.index a.sub { display: block; margin-top: 0.7rem; }
+      nav.index ul { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
+      nav.index a[aria-current="true"] { font-weight: 400; color: var(--ink-soft); }
+      nav.index a.group[aria-current="true"] { font-weight: 700; color: var(--accent); }
+    }
+    article.mark { margin: 2.4rem 0 0; }
+    main h2[id], main h3[id], main h4[id], article.mark { scroll-margin-top: 1rem; }
+    article.mark h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    article.mark h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.2rem 0 0.2rem; }
+    article.mark h4 + p { margin-top: 0.2rem; }
+    article.mark table { font-size: 0.9rem; }
+    article.mark td:first-child { white-space: nowrap; }
+
+    figure.notation { margin: 1.2rem 0; text-align: left; }
+    figure.notation .staffwrap { overflow-x: auto; }
+    figure.notation svg { display: block; max-width: none; height: auto; background: var(--bg); border: 1px solid var(--rule); }
+    figure.notation figcaption { text-align: left; }
+    .st-line { stroke: var(--ink-soft); stroke-width: 1; fill: none; }
+    .st-stem { stroke: var(--ink); stroke-width: 1.2; }
+    .st-ink { fill: var(--ink); }
+    .st-mark { fill: var(--accent-soft); }
+    .st-thin { stroke: var(--accent-soft); stroke-width: 1; fill: none; }
+    .st-dash { stroke: var(--accent-soft); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+    .st-text { fill: var(--accent-soft); font-family: var(--mono); font-size: 10px; }
+    .st-text.it { font-style: italic; }
+    .st-text.bold { font-weight: 700; font-size: 12px; fill: var(--ink); }
+
+
+    p.src { font-size: 0.78rem; color: var(--ink-faint); margin: 0.9rem 0 0; }
+
+    .tool { margin: 1rem 0 1.2rem; padding: 0.9rem 1rem 1rem; background: var(--bg-alt); border: 1px solid var(--rule); }
+    .tool .controls { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem 0.8rem; align-items: center; margin-bottom: 0.8rem; }
+    .tool .group-label { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.04em; }
+    .tool .seg { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tool button { font-family: var(--mono); font-size: 0.85rem; padding: 0.25rem 0.65rem; border: 1px solid var(--rule); background: var(--bg); color: var(--ink-soft); cursor: pointer; }
+    .tool button:hover { color: var(--accent); border-color: var(--accent); }
+    .tool button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .tool select, .tool input.notes { font-family: var(--mono); font-size: 0.85rem; padding: 0.25rem 0.4rem; background: var(--bg); border: 1px solid var(--rule); color: var(--ink); }
+    .tool input.notes { width: 100%; max-width: 34rem; }
+    .tool button:disabled { opacity: 0.4; cursor: default; }
+    .tool .staffwrap { overflow-x: auto; }
+    .tool svg.out { display: block; max-width: none; height: auto; background: var(--bg); border: 1px solid var(--rule); }
+    .tool .info p { margin: 0.5rem 0 0; font-size: 0.92rem; }
+    .tool.keytable label { display: block; margin-bottom: 0.7rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 0.7rem; margin: 1rem 0; }
+    figure.card { margin: 0; padding: 0.6rem 0.7rem; background: var(--bg-alt); border: 1px solid var(--rule); }
+    figure.card figcaption { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; margin: 0 0 0.4rem; text-align: left; }
+    figure.card figcaption strong { color: var(--ink); }
+    figure.card .pair { display: flex; gap: 0.5rem; }
+    figure.card .pair span { display: block; font-size: 0.7rem; color: var(--ink-faint); margin-top: 0.15rem; }
+    figure.card svg { display: block; background: var(--bg); border: 1px solid var(--rule); }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+<div class="title-block">
+  <h1>transposition</h1>
+  <div class="subtitle">Woodwind and brass instruments: what each one reads and sounds, the clef it uses, and the key signature it takes, with a converter for each family.</div>
+</div>
+
+<nav class="index" aria-label="on this page">
+  <p class="index-title">on this page</p>
+  <a class="group" href="#basics">written and sounding pitch</a>
+  <a class="group" href="#winds">woodwinds</a>
+  <ul>
+    <li><a href="#winds-chart">transpositions</a></li>
+    <li><a href="#winds-converter">converter</a></li>
+    <li><a href="#winds-keys">key signatures</a></li>
+    <li><a href="#winds-spelling">spelling without a key signature</a></li>
+    <li><a href="#winds-clefs">clefs and octaves</a></li>
+  </ul>
+  <a class="group" href="#brass">brass</a>
+  <ul>
+    <li><a href="#brass-chart">transpositions</a></li>
+    <li><a href="#horn-bass">the horn in the bass clef</a></li>
+    <li><a href="#brass-converter">converter</a></li>
+    <li><a href="#brass-keys">key signatures</a></li>
+  </ul>
+  <a class="group" href="#sources">sources</a>
+</nav>
+
+<main>
+
+<article class="mark" id="basics">
+  <h3>written and sounding pitch</h3>
+  <p>A transposing instrument reads one pitch and sounds another. Its name gives the pitch its written C sounds: a clarinet in B♭ reads C and sounds B♭, a major second lower. The pitch that sounds is concert pitch, also called sounding pitch. Instruments in C sound as written.</p>
+  <p>To write a part, move the concert pitch by the same interval in the other direction. The clarinet in B♭ sounds a major second lower than written, and its part is written a major second higher: concert E♭ is a written F.</p>
+  <p>Performance parts are always transposed. A full score is either transposed, showing each line as its player reads it, or at concert pitch (a “score in C”), which is easier to check harmonically. Octave-transposing instruments, such as the piccolo and the contrabassoon, keep their octave transposition in a score in C as well. State which kind of score it is on the first page.</p>
+  <p>Octave numbers follow scientific pitch: middle C is C4.</p>
+  <p class="src">Gould, pp. 251, 505–507. Sevsay, pp. 72–73.</p>
+</article>
+
+<h2 id="winds">woodwinds</h2>
+
+<article class="mark" id="winds-chart">
+  <h3>transpositions</h3>
+  <table>
+    <thead><tr><th>instrument</th><th>sounds</th><th>its part is written</th><th>clef</th></tr></thead>
+    <tbody>
+      <tr><td>flute, oboe</td><td>as written</td><td>at concert pitch</td><td>treble</td></tr>
+      <tr><td>piccolo</td><td>an octave higher</td><td>an octave lower</td><td>treble</td></tr>
+      <tr><td>alto flute in G</td><td>a perfect fourth lower</td><td>a perfect fourth higher</td><td>treble</td></tr>
+      <tr><td>English horn in F</td><td>a perfect fifth lower</td><td>a perfect fifth higher</td><td>treble</td></tr>
+      <tr><td>clarinet in E♭</td><td>a minor third higher</td><td>a minor third lower</td><td>treble</td></tr>
+      <tr><td>clarinet in B♭</td><td>a major second lower</td><td>a major second higher</td><td>treble</td></tr>
+      <tr><td>clarinet in A</td><td>a minor third lower</td><td>a minor third higher</td><td>treble</td></tr>
+      <tr><td>bass clarinet in B♭</td><td>a major ninth lower</td><td>a major ninth higher</td><td>treble</td></tr>
+      <tr><td>bassoon</td><td>as written</td><td>at concert pitch</td><td>bass and tenor</td></tr>
+      <tr><td>contrabassoon</td><td>an octave lower</td><td>an octave higher</td><td>bass, and tenor for high passages</td></tr>
+      <tr><td>soprano saxophone in B♭</td><td>a major second lower</td><td>a major second higher</td><td>treble</td></tr>
+      <tr><td>alto saxophone in E♭</td><td>a major sixth lower</td><td>a major sixth higher</td><td>treble</td></tr>
+      <tr><td>tenor saxophone in B♭</td><td>a major ninth lower</td><td>a major ninth higher</td><td>treble</td></tr>
+      <tr><td>baritone saxophone in E♭</td><td>an octave and a major sixth lower</td><td>an octave and a major sixth higher</td><td>treble</td></tr>
+    </tbody>
+  </table>
+  <div class="cards" data-half="winds"></div>
+  <p class="src">Gould, pp. 253–255, 540. Sevsay, pp. 72–73.</p>
+</article>
+
+<article class="mark" id="winds-converter">
+  <h3>converter</h3>
+  <p>Choose an instrument and a direction, the key of the line you enter, and type the notes with octave numbers, separated by spaces (F#5, Bb3). The converter writes the line at concert pitch and as the player reads it, with each part's key signature, and flags written notes outside the professional range given on the <a href="instruments.html">instruments page</a>.</p>
+  <div class="tool converter" data-half="winds"></div>
+</article>
+
+<article class="mark" id="winds-keys">
+  <h3>key signatures</h3>
+  <p>In tonal music, each transposing instrument has its own key signature, transposed with the notes. In music without a tonal centre, a transposed part has no key signature unless the concert-pitch part has one.</p>
+  <p>Where the transposed key is remote, use the enharmonic key with fewer sharps or flats: concert F♯ major for the clarinet in B♭ is written in A♭ major, not G♯ major. Where the two keys have the same number (F♯ and G♭ major), an instrument in a sharp key (in A, in D, in G) takes the sharps, and an instrument in a flat key (in B♭, in E♭, in F) takes the flats. Where a passage has more accidentals against the key signature than with it, consider writing it with no key signature.</p>
+  <div class="tool keytable" data-half="winds"></div>
+  <p class="src">Gould, pp. 251–252.</p>
+</article>
+
+<article class="mark" id="winds-spelling">
+  <h3>spelling without a key signature</h3>
+  <p>A literal transposition of a sharp-key line for an instrument in a flat key, or the reverse, adds accidentals and double sharps or double flats. Respell enharmonically to reduce them, and avoid double sharps and double flats except where the tonal context needs them. Respell a whole phrase at a time: respelling single notes can leave augmented and diminished intervals that are harder to read than the accidentals they replace.</p>
+  <p class="src">Gould, p. 253.</p>
+</article>
+
+<article class="mark" id="winds-clefs">
+  <h3>clefs and octaves</h3>
+  <p>Flutes, oboes, clarinets, and saxophones are written in the treble clef only. The bass clarinet is written in the treble clef a ninth above sounding, which is called French notation. Older parts use German notation: the bass and treble clefs by range, a major second above sounding. A part in German notation says so: “bass clarinet sounding a tone lower than written.”</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="bassClar" role="img" aria-label="Bass clarinet in French notation: written C5 sounds B flat 3; written D4 sounds C3."></svg></div>
+    <figcaption>The bass clarinet in French notation: written in the treble clef, sounding a major ninth lower.</figcaption>
+  </figure>
+  <p>The bassoon is written in the bass clef and, for high passages, the tenor clef. Some players prefer the treble clef for a very high part; ask the player first. The contrabassoon also moves to the tenor clef for high passages. Low notes don't go in the tenor clef.</p>
+  <p>Reserve octave signs for the highest notes of the flute and piccolo, above about four ledger lines.</p>
+  <p class="src">Gould, pp. 253–255.</p>
+</article>
+
+<h2 id="brass">brass</h2>
+
+<article class="mark" id="brass-chart">
+  <h3>transpositions</h3>
+  <table>
+    <thead><tr><th>instrument</th><th>sounds</th><th>its part is written</th><th>clef</th></tr></thead>
+    <tbody>
+      <tr><td>horn in F</td><td>a perfect fifth lower</td><td>a perfect fifth higher</td><td>treble, and bass for the lowest notes</td></tr>
+      <tr><td>trumpet in C</td><td>as written</td><td>at concert pitch</td><td>treble</td></tr>
+      <tr><td>trumpet in B♭</td><td>a major second lower</td><td>a major second higher</td><td>treble</td></tr>
+      <tr><td>trumpet in D</td><td>a major second higher</td><td>a major second lower</td><td>treble</td></tr>
+      <tr><td>trumpet in E♭</td><td>a minor third higher</td><td>a minor third lower</td><td>treble</td></tr>
+      <tr><td>tenor trombone</td><td>as written</td><td>at concert pitch</td><td>bass and tenor, never treble</td></tr>
+      <tr><td>alto trombone</td><td>as written</td><td>at concert pitch</td><td>alto</td></tr>
+      <tr><td>bass trombone, tuba</td><td>as written</td><td>at concert pitch</td><td>bass</td></tr>
+    </tbody>
+  </table>
+  <div class="cards" data-half="brass"></div>
+  <p>Horn parts are written in F and labeled “Horn in F”. Only a part for natural horn is written in another key today. The trumpet a player uses is the player's choice, by the timbre and range of the part, and players transpose for it. The B♭ trumpet is the standard instrument, and a part in C and a part in B♭ are equally valid where the range isn't extreme. The trumpets in D and E♭ are smaller, for the high register. The trumpet stays in the treble clef, with ledger lines or <i>8va bassa</i> for its lowest notes.</p>
+  <p class="src">Gould, pp. 260–262. Sevsay, pp. 72–73, 103–104.</p>
+</article>
+
+<article class="mark" id="horn-bass">
+  <h3>the horn in the bass clef</h3>
+  <p>Horn players prefer most of the range in the treble clef, with ledger lines down to written C3 (sounding F2). The bass clef is for notes below it.</p>
+  <p>Written today, bass-clef notes are a fifth above sounding, like the rest of the part. Older music writes them a fourth below sounding, an octave lower than the modern notation. Horn players meet both: state the convention at the first bass-clef entry or at the start of the part: “Notes in the bass clef sound a fifth lower than written.”</p>
+  <figure class="notation">
+    <div class="staffwrap"><svg data-fig="hornBass" role="img" aria-label="Horn in F, bass clef: G3, D3, B2 written in the modern notation; G2, D2, B1 in the older notation; both sound C3, G2, E2."></svg></div>
+    <figcaption>One line for horn in the bass clef, in the modern and the older notation, and the pitches it sounds.</figcaption>
+  </figure>
+  <p class="src">Gould, p. 262.</p>
+</article>
+
+<article class="mark" id="brass-converter">
+  <h3>converter</h3>
+  <p>The converter works as the <a href="#winds-converter">woodwind converter</a> does, with two more settings: whether the horn or trumpet part takes a key signature, and which bass-clef convention the horn part uses.</p>
+  <div class="tool converter" data-half="brass"></div>
+</article>
+
+<article class="mark" id="brass-keys">
+  <h3>key signatures</h3>
+  <p>Trombones and tubas take key signatures. Horns and trumpets usually don't, and their parts have accidentals before the notes instead. In wind band music, all the brass, horns and trumpets included, take key signatures in tonal pieces. The rules for choosing the transposed key are under <a href="#winds-keys">woodwind key signatures</a>.</p>
+  <div class="tool keytable" data-half="brass"></div>
+  <p class="src">Gould, pp. 251, 263, 539.</p>
+</article>
+
+<h2 id="sources">sources</h2>
+<ul>
+  <li>Elaine Gould, <em>Behind Bars: The Definitive Guide to Music Notation</em> (Faber Music, 2011): transposition and key signatures, woodwind and brass clefs and transpositions, the horn in the bass clef, score transposition, and wind band conventions.</li>
+  <li>Ertuğrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (Cambridge University Press, 2013): the wind transposition chart, and the trumpets in D and E♭.</li>
+  <li>Samuel Adler, <em>The Study of Orchestration</em>, appendix A: the professional written ranges the converter checks, as given on the <a href="instruments.html">instruments page</a>.</li>
+</ul>
+
+</main>
+
+</div>
+
+<footer class="handout-footer">
+  <span>composition studio | inés thiebaut</span>
+  <span><a href="https://www.csueastbay.edu/music/index.html" target="_blank" rel="noopener">CSU East Bay</a></span>
+</footer>
+
+<!-- Clef, notehead, accidental, and harmonic outlines from the Bravura font, © Steinberg Media Technologies GmbH, under the SIL Open Font License 1.1 (text in assets/fonts/OFL.txt). -->
+<script>
+// ---------------------------------------------------------------
+// staff engine for the transposition page: Bravura outlines, inline SVG
+// ---------------------------------------------------------------
+const GLYPH = {"gClef":{"d":"M150.4 -166C149.6 -170.8 150.4 -171.2 152.8 -173.6C159.2 -179.6 167.6 -188 175.2 -196.4C208.8 -233.2 228.8 -280.8 228.8 -326C228.8 -360.8 219.2 -395.2 202.8 -419.2C196.8 -428 186.4 -439.2 182 -439.2C176.4 -439.2 164 -428.8 156 -420C126.4 -387.2 116.8 -337.2 116.8 -295.6C116.8 -272.4 119.6 -246.4 122.4 -230C123.2 -225.2 123.6 -224.4 118.8 -220.4C93.2 -199.2 65.6 -174.8 44.8 -149.2C17.2 -114.8 0 -77.6 0 -34.8C0 34.8 47.6 100.8 145.6 100.8C154.8 100.8 165.2 100 173.2 98.4C177.6 97.6 178.4 97.2 179.2 102C184 128.8 190 163.6 190 182.4C190 241.6 150 248.8 126.4 248.8C104.8 248.8 94.4 242.4 94.4 237.2C94.4 234.4 98 233.2 107.2 230.4C119.6 226.8 134 216 134 192.8C134 170.8 120 152 95.6 152C68.8 152 52.8 173.2 52.8 198C52.8 224 68.4 263.2 128.8 263.2C155.6 263.2 207.6 251.2 207.6 183.2C207.6 160.4 200.4 122.4 196 97.6C195.2 92.8 195.6 93.2 201.2 90.8C241.6 74.8 268.4 40.8 268.4 -4.4C268.4 -55.6 230.8 -100.8 172 -100.8C161.6 -100.8 161.6 -100.8 160.4 -108ZM188 -377.2C201.2 -377.2 212 -366.4 212 -344.4C212 -316.8 198.8 -291.2 167.6 -260C161.2 -253.6 151.6 -244.4 142.4 -236.4C139.6 -234 138 -234.4 137.2 -239.6C135.6 -250 134.8 -263.6 134.8 -276.4C134.8 -338.8 163.6 -377.2 188 -377.2ZM144.4 -104.8C145.6 -97.2 145.6 -97.6 138.4 -95.2C103.2 -83.2 80.4 -51.6 80.4 -17.6C80.4 18.4 99.2 44 126.4 53.2C129.6 54.4 134.4 55.6 137.2 55.6C140.4 55.6 142 53.6 142 51.2C142 48.4 138.8 47.2 136 46C119.2 38.8 107.2 21.6 107.2 3.2C107.2 -19.6 122.8 -36.8 147.2 -43.6C153.6 -45.2 154.4 -44.8 155.2 -40.4L175.2 78.8C176 83.2 175.6 83.2 169.6 84.4C163.2 85.6 155.2 86.4 147.2 86.4C77.2 86.4 32 47.6 32 -8C32 -31.6 36 -63.2 69.2 -100.8C93.2 -127.6 111.6 -142.4 130.4 -157.6C134.4 -160.8 135.2 -160.4 136 -156ZM172 -41.2C171.2 -46 171.6 -47.2 176.4 -46.8C208.8 -44 235.6 -16.8 235.6 18.4C235.6 43.6 220.4 64 198 75.2C193.2 77.6 192.4 77.6 191.6 72.8Z","box":[0.0,-439.2,268.4,263.2],"adv":268.4},"cClef":{"d":"M92 -192.8C92 -198.4 89.2 -201.2 83.6 -201.2H83.2C77.6 -201.2 74.8 -198.4 74.8 -192.8V192.8C74.8 198.4 77.6 201.2 83.2 201.2H83.6C89.2 201.2 92 198.4 92 192.8V17.6C92 14.4 94 14.8 95.6 15.2C106 18 122.8 28.4 131.2 73.6C132.4 80 134.8 83.6 138.8 83.6C143.2 83.6 145.2 79.6 147.2 72.8C152.4 55.2 161.6 35.6 190 35.6C216 35.6 223.2 61.2 223.2 113.6C223.2 166 214 189.6 180.8 189.6C172 189.6 164 188.4 157.6 186.4C150.8 184.4 146.8 181.6 146.8 178.8C146.8 176.8 153.2 174.4 157.6 172.8C165.6 170 173.6 162 173.6 146.8C173.6 129.2 162 119.2 146.4 119.2C129.2 119.2 115.6 130.8 115.6 152C115.6 177.2 137.6 202.4 185.2 202.4C250.8 202.4 279.6 156.4 279.6 114.8C279.6 59.6 249.2 21.2 196 21.2C184.4 21.2 176.8 23.2 171.6 24.8C169.6 25.6 167.2 26 165.2 26C163.6 26 161.6 25.6 160 24.4C154.4 20.8 145.6 8 145.6 0C145.6 -8 154.4 -20.8 160 -24.4C161.6 -25.6 163.6 -26 165.2 -26C167.2 -26 169.6 -25.6 171.6 -24.8C176.8 -23.2 184.4 -21.2 196 -21.2C249.2 -21.2 279.6 -59.6 279.6 -114.8C279.6 -156.4 250.8 -202.4 185.2 -202.4C137.6 -202.4 115.6 -177.2 115.6 -152C115.6 -130.8 129.2 -119.2 146.4 -119.2C162 -119.2 173.6 -129.2 173.6 -146.8C173.6 -162 165.6 -170 157.6 -172.8C153.2 -174.4 146.8 -176.8 146.8 -178.8C146.8 -181.6 150.8 -184.4 157.6 -186.4C164 -188.4 172 -189.6 180.8 -189.6C214 -189.6 223.2 -166 223.2 -113.6C223.2 -61.2 216 -35.6 190 -35.6C161.6 -35.6 152.4 -55.2 147.2 -72.8C145.2 -79.6 143.2 -83.6 138.8 -83.6C134.8 -83.6 132.4 -80 131.2 -73.6C122.8 -28.4 106 -18 95.6 -15.2C94 -14.8 92 -14.4 92 -17.6ZM8.4 -201.2C2.8 -201.2 0 -198.4 0 -192.8V192.8C0 198.4 2.8 201.2 8.4 201.2H42.8C48.4 201.2 51.2 198.4 51.2 192.8V-192.8C51.2 -198.4 48.4 -201.2 42.8 -201.2Z","box":[0.0,-202.4,279.6,202.4],"adv":279.6},"fClef":{"d":"M100.8 -104.8C31.2 -104.8 0 -54 0 -15.6C0 16.4 16.8 44 49.2 44C74.4 44 91.6 26.4 91.6 1.6C91.6 -24 72.8 -40 53.2 -40C42.4 -40 38.4 -37.2 33.2 -37.2C28 -37.2 26.8 -40.4 26.8 -44.4C26.8 -60.4 50.8 -89.6 91.6 -89.6C134 -89.6 152.4 -48 152.4 14.8C152.4 56 143.6 104 118.8 142.4C94.8 179.6 53.6 213.6 4 242C0.4 244 -2 246 -2 249.2C-2 251.6 -0.4 254 3.2 254C5.2 254 7.6 253.2 10 252C63.2 226 114.4 195.6 156.8 150C191.6 112.4 212.4 63.6 212.4 11.2C212.4 -58.4 170 -104.8 100.8 -104.8ZM251.6 -72C239.2 -72 229.6 -62.4 229.6 -50C229.6 -37.6 239.2 -28 251.6 -28C264 -28 273.6 -37.6 273.6 -50C273.6 -62.4 264 -72 251.6 -72ZM252 28.4C239.6 28.4 230.4 37.6 230.4 50C230.4 62.4 239.6 71.6 252 71.6C264.4 71.6 273.6 62.4 273.6 50C273.6 37.6 264.4 28.4 252 28.4Z","box":[-2.0,-104.8,273.6,254.0],"adv":273.6},"noteheadWhole":{"d":"M86.4 -50C33.2 -50 0 -28 0 -0.8C0 26 22.8 50 82.4 50C148 50 168.8 27.2 168.8 -0.8C168.8 -29.2 123.6 -50 86.4 -50ZM44.4 -25.2C48.8 -39.2 63.6 -41.2 76 -41.2C103.6 -41.2 125.6 -11.6 125.6 12.4C125.6 15.2 125.2 17.6 124.8 20C122.8 30 117.2 36.8 107.2 39.2C103.2 40.4 98.8 40.8 94.8 40.8C91.2 40.8 88 40.4 84.4 39.2C77.6 37.2 71.2 33.6 65.6 28.8C62.4 26 59.6 23.2 57.2 20C49.2 10.8 43.2 -2.8 43.2 -15.6C43.2 -18.8 43.6 -22 44.4 -25.2Z","box":[0.0,-50.0,168.8,50.0],"adv":168.8},"noteheadHalf":{"d":"M38.8 50C104.8 50 118 -3.6 118 -16.8C118 -37.2 101.6 -50 78.4 -50C18.8 -50 0 -4 0 16.8C0 38 16.8 50 38.8 50ZM69.2 18.4C51.2 30.4 38.8 34.8 30 34.8C21.6 34.8 16.8 30.4 14 25.6C12.8 23.2 11.6 20.4 11.6 17.6C11.6 8.8 20.4 -2 48 -18C68 -29.6 80.4 -33.6 88.4 -33.6C96 -33.6 100.4 -30 103.2 -25.2C104.4 -22.8 105.6 -20.4 105.6 -17.6C105.6 -9.6 97.2 0 69.2 18.4Z","box":[0.0,-50.0,118.0,50.0],"adv":118.0},"noteheadBlack":{"d":"M38.8 50C74.4 50 118 17.2 118 -16.8C118 -37.2 102 -50 79.2 -50C35.2 -50 0 -17.6 0 16.8C0 37.6 17.2 50 38.8 50Z","box":[0.0,-50.0,118.0,50.0],"adv":118.0},"noteheadDiamondWhite":{"d":"M56.4 -56.4C55.2 -56.4 53.6 -55.6 53.2 -54.8L0.8 -2.8C0.4 -2 0 -1.2 0 -0.4C0 0.4 0.4 1.6 0.8 2L54 55.6C54.4 56 55.6 56.4 56.4 56.4C57.2 56.4 58.4 56 58.8 55.6L112 2C112.4 1.6 112.8 0.4 112.8 -0.4C112.8 -1.2 112.4 -2 112 -2.8L59.6 -54.8C59.2 -55.6 57.6 -56.4 56.4 -56.4ZM56.4 -40.4 96.4 -0.4 56.4 39.2 16.4 -0.4Z","box":[0.0,-56.4,112.8,56.4],"adv":112.8},"noteheadDiamondHalfFilled":{"d":"M51.6 -42.8C46.4 -33.6 38.4 -26 29.2 -19.2C25.2 -16 20.4 -13.2 16.4 -10.4C12.8 -8 8.8 -6.4 5.2 -4.4C2 -2.8 0 -1.6 0 0.4C0 1.6 2 3.6 4.8 4.8C22.8 13.6 41.2 30 51.6 45.6C53.6 48.4 55.6 50 57.6 50C59.6 50 60.8 48.4 62.8 45.6C64.8 42 84 24.8 87.6 20.8C91.6 16.8 104 9.6 110 6.4C113.6 4.4 115.6 3.2 115.6 1.6C115.6 -0.4 113.6 -2 110 -4.4L90 -16.4C80 -23.6 71.6 -33.2 64.8 -42.8C62.4 -47.6 60.4 -50 58 -50C56.4 -50 54.4 -47.6 51.6 -42.8ZM57.6 20.4V-24.8C63.6 -22.4 68.8 -18.4 74.4 -13.2C81.2 -6.8 86.4 -1.6 86.4 4C86.4 7.6 84 11.6 79.2 16C73.6 20.8 69.2 22.8 65.6 22.8C63.2 22.8 60.4 22 57.6 20.4Z","box":[0.0,-50.0,115.6,50.0],"adv":115.6},"noteheadDiamondBlack":{"d":"M52 -55.2C51.2 -56.4 50.4 -56.4 49.6 -56.4C48.4 -56.4 47.6 -56 47.2 -55.2L0.8 -2C0 -1.2 0 -0.8 0 0C0 1.2 0.4 1.6 0.8 2L47.2 55.2C47.6 56 48.8 56.4 49.6 56.4C50.4 56.4 51.2 56 52 55.2L97.2 2C97.6 1.6 98 0.8 98 0C98 -0.8 97.6 -1.6 97.2 -2Z","box":[0.0,-56.4,98.0,56.4],"adv":98.0},"noteheadParenthesisLeft":{"d":"M43.6 69.6C30 59.2 25.2 53.2 20.8 40.4C16.8 28.8 14.8 16 14.8 -0.8C14.8 -18.8 16.8 -32.8 21.6 -43.2C26.4 -53.6 31.6 -59.6 43.6 -69.6L42 -72.4C29.6 -64 24.4 -59.6 18 -52C6 -37.2 0 -20.4 0 -0.4C0 21.2 6.4 38 21.2 55.2C28.4 63.2 32.8 66.8 41.6 72.4Z","box":[0.0,-72.4,43.6,72.4],"adv":29.2},"noteheadParenthesisRight":{"d":"M-12 72.4C-3.2 66.8 1.2 63.2 8 55.2C22.8 38 29.2 21.2 29.2 -0.4C29.2 -20.4 23.2 -37.2 11.2 -52C4.8 -59.6 0 -64 -12.8 -72.4L-14.4 -69.6C-2 -59.6 3.2 -53.6 8 -43.2C12.4 -32.8 14.8 -18.8 14.8 -0.8C14.8 16 12.8 28.8 8.8 40.4C4 53.2 -0.8 59.2 -14.4 69.6Z","box":[-14.4,-72.4,29.2,72.4],"adv":29.2},"accidentalSharp":{"d":"M94.8 -47.2C97.6 -48.4 99.6 -51.6 99.6 -54V-82.4C99.6 -84.4 98.4 -85.6 96.8 -85.6C96 -85.6 95.6 -85.6 94.8 -85.2C94.8 -85.2 86.8 -82 84.8 -81.6C82 -81.6 79.2 -83.6 79.2 -86.8V-135.6C79.2 -138 76.8 -140 73.6 -140C69.6 -140 67.2 -138 67.2 -135.6V-83.6C66.8 -79.6 65.6 -74.4 62 -72C57.2 -69.2 43.6 -63.6 36.8 -62C33.2 -62 32 -66.8 32 -70V-118C32 -120.4 29.2 -122.4 26.4 -122.4C22.4 -122.4 20 -120.4 20 -118V-64C20 -58.4 17.6 -54.4 15.2 -53.2C12.8 -52 4.8 -48.8 4.8 -48.8C2 -48 0 -44.8 0 -42.4V-14C0 -11.6 1.2 -10.4 3.2 -10.4C3.6 -10.4 4.4 -10.8 4.8 -10.8C4.8 -10.8 10.8 -13.2 13.6 -14.8C14 -14.8 14.4 -15.2 14.8 -15.2C17.6 -15.2 20 -11.2 20 -8V31.6C20 36 18 39.6 15.6 40.8C13.2 41.6 4.8 45.2 4.8 45.2C2 46 0 49.2 0 51.6V80C0 82.4 1.2 83.6 3.2 83.6C3.6 83.6 4.4 83.2 4.8 83.2C4.8 83.2 10.4 80.8 14 79.6C14.4 79.2 14.8 79.2 15.2 79.2C18 79.2 20 83.6 20 85.6V134.8C20 137.2 22.4 139.2 25.2 139.2C29.2 139.2 32 137.2 32 134.8V79.2C32 74 34 71.2 36 70.4L60.4 60.4C60.8 60.4 61.6 60 62 60C65.2 60 67.2 64.8 67.2 67.2V117.2C67.2 119.6 69.6 121.6 72.4 121.6C76.8 121.6 79.2 119.6 79.2 117.2V60.4C79.2 57.2 80.8 52.4 83.6 51.2C86.4 50 94.8 46.8 94.8 46.8C97.6 45.6 99.6 42.4 99.6 40V11.6C99.6 9.6 98.4 8.4 96.8 8.4C96 8.4 95.6 8.4 94.8 8.8L84.4 12.8C82 12.8 79.2 10.4 79.2 5.6V-31.6C79.2 -34.4 81.2 -42 84.4 -43.2ZM67.2 18C64.8 26 46 34 36.8 34C34.4 34 32.4 33.2 32 32C31.2 30.4 30.8 21.6 30.8 12C30.8 -0.4 31.2 -14.4 32 -17.6C32.8 -24.4 51.2 -32.8 61.2 -32.8C64 -32.8 66.4 -32 67.2 -30.4C68 -28.4 68.8 -18.4 68.8 -7.6C68.8 3.2 68 14.4 67.2 18Z","box":[0.0,-140.0,99.6,139.2],"adv":99.6},"accidentalFlat":{"d":"M4.8 68C6 69.6 7.2 70 8.4 70C9.6 70 10.8 69.2 10.8 69.2C22.8 62.4 32.4 51.6 42.4 44.8C78 20 90.4 -4.4 90.4 -22.8C90.4 -45.6 72.8 -60 54.4 -61.2C51.6 -61.2 48.8 -60.8 46 -60C41.6 -58.8 36.8 -57.2 32.4 -54.4C30 -52.4 25.6 -48.8 23.6 -48.8C22.8 -48.8 22.4 -48.8 21.6 -49.2C18.8 -50.4 17.2 -53.2 17.2 -56C17.6 -64.8 20 -160.8 20 -168.8C20 -173.2 16.4 -175.6 12.4 -175.6C6.8 -175.6 0.4 -171.6 0 -164.4C0 -164.4 1.6 64 4.8 68ZM18.8 32.4C18.8 32.4 17.6 8.4 17.6 -7.6C17.6 -14 18 -18.8 18.4 -20.4C20 -25.2 30.4 -34 36 -37.2C39.6 -39.2 43.2 -40 46.4 -40C50.4 -40 54 -38.4 56.4 -35.6C60.4 -31.2 62.8 -24.4 62.8 -16.8C62.8 -9.6 60.8 -1.2 56 7.2C50.8 16.8 39.2 29.6 27.2 37.2C25.6 38 24.4 38.4 23.2 38.4C19.6 38.4 18.8 34.4 18.8 32.4Z","box":[0.0,-175.6,90.4,70.0],"adv":90.4},"accidentalNatural":{"d":"M56.4 -72.4C55.6 -72.4 55.2 -72 54.8 -72C54.8 -72 29.2 -62.8 18.8 -62.8C16.4 -62.8 14.8 -63.2 14.8 -64.8V-131.6C14.8 -134.4 12.4 -136.4 10 -136.4H4.8C2 -136.4 0 -134.4 0 -131.6V74.4C0 76.8 1.2 78 3.2 78C3.6 78 4.4 77.6 4.8 77.6C4.8 77.6 5.6 77.6 6 77.2C11.6 74.8 34 65.2 45.6 65.2C49.6 65.2 52.4 66.4 52.4 69.6V129.2C52.4 132 54.4 134 57.2 134H62.4C64.8 134 67.2 132 67.2 129.2V-71.6C67.2 -73.6 65.6 -74.8 64 -74.8C63.6 -74.8 62.8 -74.8 62.4 -74.4ZM14.8 -15.6C14.8 -21.2 39.2 -31.6 48.8 -31.6C51.2 -31.6 52.4 -31.2 52.4 -29.6V11.6C52.4 18.8 29.6 28 19.6 28C16.8 28 14.8 27.2 14.8 25.6Z","box":[0.0,-136.4,67.2,134.0],"adv":67.2},"accidentalDoubleSharp":{"d":"M76 12.8C71.6 10.4 57.2 2.4 57.2 -0.4C57.2 -6 70.4 -12 76 -14C77.6 -14 79.2 -13.6 80.8 -13.6C87.2 -13.6 93.2 -15.2 96 -17.6C98 -19.6 98.8 -25.6 98.8 -32C98.8 -38.8 97.6 -46 96 -48C94.4 -50 88 -50.8 81.2 -50.8C74 -50.8 66.8 -50 64.8 -48C63.2 -46.8 62.8 -39.6 62.8 -32.4C60.8 -28 54.4 -13.6 49.6 -13.6C44 -13.6 37.6 -26.8 36 -32.4C36 -39.2 34.8 -46.4 32.8 -48C31.2 -50 24.8 -50.8 18.4 -50.8C11.6 -50.8 4.4 -50 2 -48C0.8 -47.2 0 -40.4 0 -33.2C0 -26 0.8 -18.8 2 -17.6C4.8 -15.2 12 -13.6 18.8 -13.6C20.4 -13.6 21.6 -14 22.8 -14C27.2 -11.6 41.6 -3.6 41.6 -0.8C41.6 4.4 28.8 10.8 23.2 12.8H19.2C12 12.8 4.4 13.6 2 15.6C0.8 16.8 0 23.6 0 30.8C0 38 0.8 45.2 2 46C4.8 48.4 11.2 50 18 50C24 50 30.4 48.8 32.8 46C35.2 44 36 37.2 36 30.8C36 30.4 36.4 29.6 36.8 29.2C39.2 23.6 44 12.4 49.2 12.4C54.4 12.4 61.2 25.2 62.8 30.8C62.8 38 63.2 44.8 64.8 46C67.6 48.4 74 50 80.8 50C87.2 50 93.2 48.8 96 46C98 44 98.8 38 98.8 31.6C98.8 24.8 97.6 17.6 96 15.6C94 13.6 86.8 12.8 80 12.8Z","box":[0.0,-50.8,98.8,50.0],"adv":100.0},"stringsHarmonic":{"d":"M80 -40C80 -62.4 62 -80 40 -80C18 -80 0 -62.4 0 -40C0 -18 18 0 40 0C62 0 80 -18 80 -40ZM40 -69.2C56.4 -69.2 69.2 -56.4 69.2 -40C69.2 -24 56.4 -10.8 40 -10.8C24 -10.8 10.8 -24 10.8 -40C10.8 -56.4 24 -69.2 40 -69.2Z","box":[0.0,-80.0,80.0,0.0],"adv":80.0},"augmentationDot":{"d":"M40 0C40 -11.2 31.2 -20 20 -20C8.8 -20 0 -11.2 0 0C0 11.2 8.8 20 20 20C31.2 20 40 11.2 40 0Z","box":[0.0,-20.0,40.0,20.0],"adv":40.0}};
+const SP = 10, U = SP / 100;
+const LETTERS = 'CDEFGAB', STEP_SEMI = [0, 2, 4, 5, 7, 9, 11];
+const ACC_SEMI = { '': 0, n: 0, '#': 1, '##': 2, b: -1, bb: -2 };
+const ACC_GLYPH = { '#': 'accidentalSharp', '##': 'accidentalDoubleSharp', b: 'accidentalFlat', n: 'accidentalNatural' };
+const ACC_TEXT = { '#': '♯', '##': '𝄪', b: '♭', bb: '𝄫', n: '♮', '': '' };
+const CLEFS = {
+  treble: { glyph: 'gClef', bottom: 'E4', at: 2 },
+  alto: { glyph: 'cClef', bottom: 'F3', at: 4 },
+  tenor: { glyph: 'cClef', bottom: 'D3', at: 6 },
+  bass: { glyph: 'fClef', bottom: 'G2', at: 6 }
+};
+// key signatures: staff positions (steps above the bottom line) of each sharp and flat, in order
+const KEY_POS = {
+  treble: { sharp: [8, 5, 9, 6, 3, 7, 4], flat: [4, 7, 3, 6, 2, 5, 1] },
+  alto: { sharp: [7, 4, 8, 5, 2, 6, 3], flat: [3, 6, 2, 5, 1, 4, 0] },
+  tenor: { sharp: [2, 6, 3, 7, 4, 8, 5], flat: [5, 8, 4, 7, 3, 6, 2] },
+  bass: { sharp: [6, 3, 7, 4, 1, 5, 2], flat: [2, 5, 1, 4, 0, 3, -1] }
+};
+const keyWidth = n => n ? Math.abs(n) * (gw(n > 0 ? 'accidentalSharp' : 'accidentalFlat') + 1.5) + 6 : 0;
+
+// 'F#4' -> pitch object
+function pitch(name) {
+  const m = /^([A-G])(##|#|bb|b|n)?(-?\d)$/.exec(name);
+  if (!m) throw new Error('bad pitch ' + name);
+  const l = LETTERS.indexOf(m[1]), acc = m[2] || '', oct = +m[3];
+  return { name, l, acc, oct, dia: oct * 7 + l, midi: 12 * (oct + 1) + STEP_SEMI[l] + ACC_SEMI[acc] };
+}
+const pname = p => LETTERS[p.l] + ACC_TEXT[p.acc] + p.oct;
+
+// spell the pitch a given number of semitones (and diatonic steps) above a pitch
+const STEPS_FOR = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6];
+function above(base, semis, steps) {
+  if (steps === undefined) steps = Math.floor(semis / 12) * 7 + STEPS_FOR[((semis % 12) + 12) % 12];
+  const dia = base.dia + steps, l = ((dia % 7) + 7) % 7, oct = Math.floor(dia / 7);
+  const natural = 12 * (oct + 1) + STEP_SEMI[l];
+  const diff = base.midi + semis - natural;
+  const acc = { 0: '', 1: '#', 2: '##', '-1': 'b', '-2': 'bb' }[diff];
+  return pitch(LETTERS[l] + acc + oct);
+}
+const shiftOct = (p, o) => pitch(LETTERS[p.l] + p.acc + (p.oct + o));
+
+function glyph(name, x, y, cls = 'st-ink', k = 1) {
+  return `<path class="${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(U * k).toFixed(3)})" d="${GLYPH[name].d}"/>`;
+}
+const gw = (name, k = 1) => GLYPH[name].box[2] * U * k;
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const textWidth = (t, size = 10) => String(t).length * size * 0.6;
+
+// a note token: 'C5', 'C5:d' (diamond), 'C5:hd' (half-filled diamond), 'C5:bd' (black diamond),
+// 'C5:s' (small, in brackets), suffix '+8' or '+15' to print an octave or two lower under 8va or 15ma
+function token(t) {
+  const [main, ...flags] = t.split(':');
+  const f = flags.join(':');
+  let ott = 0;
+  const om = /(\+8|\+15)/.exec(f);
+  if (om) ott = om[1] === '+8' ? 1 : 2;
+  return {
+    p: pitch(main), ott,
+    head: /\bhd\b/.test(f) ? 'hd' : /\bbd\b/.test(f) ? 'bd' : /\bd\b/.test(f) ? 'd' : '',
+    small: /\bs\b/.test(f), hideAcc: /\bna\b/.test(f)
+  };
+}
+
+// one figure: staves aligned by column
+// spec = { w: column width, staves: [{ clef, label, ev: [event|null, ...] }], seps: true, bars: [i], caps: ['', ...] }
+// event = { n: 'G3 C4:d', d: 'w'|'h'|'q', circle, zero, above: 'text', below: 'text', sound: 'G6:+8', stem: 'up'|'down',
+//           gl: true (gliss to next), glText, voices: ['..','..'], w: extra width, dot }
+function figure(spec) {
+  const staves = spec.staves, cols = Math.max(...staves.map(s => s.ev.length));
+  const LABEL = staves.some(s => s.label) ? 74 : 0;
+  const KW = Math.max(0, ...staves.map(s => keyWidth(s.key || 0)));
+  const X0 = LABEL + 60 + KW, W = spec.w || 54;
+  const colX = [];
+  let x = X0;
+  const label = i => Math.max(textWidth((spec.caps || [])[i] || ''), textWidth((spec.head || [])[i] || '')) + 20;
+  for (let i = 0; i < cols; i++) {
+    const extra = Math.max(...staves.map(s => (s.ev[i] && s.ev[i].w) || 0));
+    const need = Math.max(W + extra, label(i));
+    const pad = Math.max(0, label(i) - W - extra) / 2;
+    x += pad;
+    colX.push(x);
+    x += need - pad;
+  }
+  const width = x + 4, colEnd = i => (i + 1 < cols ? colX[i + 1] : width);
+  let s = '', minY = 0, maxY = 0;
+  const GAP = spec.gap || 9 * SP;
+  const tops = staves.map((st, i) => i * GAP);
+  const lines = [];
+  const ext = [];
+  const grow = (ci, a, b) => { const r = ext[ci] || (ext[ci] = { lo: a, hi: b }); r.lo = Math.min(r.lo, a); r.hi = Math.max(r.hi, b); };
+  staves.forEach((st, si) => {
+    const top = tops[si], bottomLine = top + 4 * SP;
+    const clef = CLEFS[st.clef || 'treble'], bot = pitch(clef.bottom);
+    const pos = p => p.dia - bot.dia;
+    const y = q => bottomLine - q * SP / 2;
+    let lo = top, hi = bottomLine;
+    const use = (yy) => { lo = Math.min(lo, yy); hi = Math.max(hi, yy); };
+    for (let l = 0; l < 5; l++) s += `<line class="st-line" x1="${LABEL + 4}" x2="${width - 4}" y1="${top + l * SP}" y2="${top + l * SP}"/>`;
+    s += `<line class="st-line" x1="${width - 4}" x2="${width - 4}" y1="${top}" y2="${bottomLine}"/>`;
+    s += glyph(clef.glyph, LABEL + 10, y(clef.at));
+    use(y(clef.at) + GLYPH[clef.glyph].box[1] * U); use(y(clef.at) + GLYPH[clef.glyph].box[3] * U);
+    if (st.key) {
+      const sharp = st.key > 0, nm = sharp ? 'accidentalSharp' : 'accidentalFlat', step = gw(nm) + 1.5;
+      const posList = KEY_POS[st.clef || 'treble'][sharp ? 'sharp' : 'flat'];
+      let kx = LABEL + 10 + gw(clef.glyph) + 6;
+      for (let i = 0; i < Math.abs(st.key); i++) { s += glyph(nm, kx, y(posList[i])); kx += step; }
+    }
+    if (st.label) s += `<text class="st-text it" x="2" y="${top + 2.4 * SP}">${esc(st.label)}</text>`;
+    for (const b of spec.bars || []) {
+      const bx = colX[b + 1] - 14;
+      s += `<line class="st-line" x1="${bx}" x2="${bx}" y1="${top}" y2="${bottomLine}"/>`;
+    }
+    const heads = [];
+    st.ev.forEach((ev, ci) => {
+      if (!ev) return;
+      const cx = colX[ci];
+      const groups = ev.voices ? ev.voices.map((v, vi) => ({ notes: v.split(' ').map(token), dir: vi === 0 ? 'up' : 'down', dx: vi === 1 && ev.offset ? 14 : 0 }))
+        : [{ notes: (ev.n || '').split(' ').filter(Boolean).map(token), dir: ev.stem, dx: 0 }];
+      const dur = ev.d || 'h';
+      let topY = Infinity, botY = -Infinity, stemTipY = null, stemX = null, ottMark = null;
+      let stemSpan = null;
+      for (const g of groups) {
+        const ps = g.notes.map(t => ({ ...t, q: pos(t.p) - 7 * t.ott }));
+        if (!ps.length) continue;
+        const qs = ps.map(t => t.q), qmin = Math.min(...qs), qmax = Math.max(...qs);
+        const dir = g.dir || ((qmin + qmax) / 2 >= 4 ? 'down' : 'up');
+        const nx = cx + g.dx;
+        const baseHead = dur === 'w' ? 'noteheadWhole' : dur === 'q' ? 'noteheadBlack' : 'noteheadHalf';
+        const hw = gw(baseHead);
+        // accidentals, staggered when close
+        const headOf = t => t.head === 'd' ? 'noteheadDiamondWhite' : t.head === 'hd' ? 'noteheadDiamondHalfFilled' : t.head === 'bd' ? 'noteheadDiamondBlack' : baseHead;
+        const headLeft = Math.min(...ps.map(t => nx + (hw - gw(headOf(t))) / 2));
+        const accs = ps.filter(t => t.p.acc && !t.hideAcc).sort((a, b) => b.q - a.q);
+        let lastQ = null, col = 0;
+        for (const t of accs) {
+          col = lastQ !== null && lastQ - t.q < 6 ? col + 1 : 0;
+          lastQ = t.q;
+          const name = ACC_GLYPH[t.p.acc] || ACC_GLYPH[t.p.acc[0]];
+          const k = t.small ? 0.7 : 1;
+          const axx = headLeft - 3 - gw(name, k) - col * 10;
+          s += glyph(name, axx, y(t.q), t.small ? 'st-mark' : 'st-ink', k);
+          grow(ci, axx, axx + gw(name, k));
+          topY = Math.min(topY, y(t.q) - 18);
+        }
+        for (const t of ps) {
+          const yy = y(t.q);
+          // ledger lines
+          const lw = gw(headOf(t)) + 6, lx = nx + (hw - lw) / 2;
+          for (let q = -2; q >= t.q; q -= 2) s += `<line class="st-line" x1="${lx}" x2="${lx + lw}" y1="${y(q)}" y2="${y(q)}"/>`;
+          for (let q = 10; q <= t.q; q += 2) s += `<line class="st-line" x1="${lx}" x2="${lx + lw}" y1="${y(q)}" y2="${y(q)}"/>`;
+          let name = baseHead;
+          if (t.head === 'd') name = 'noteheadDiamondWhite';
+          if (t.head === 'hd') name = 'noteheadDiamondHalfFilled';
+          if (t.head === 'bd') name = 'noteheadDiamondBlack';
+          const off = (hw - gw(name)) / 2;
+          s += glyph(name, nx + off, yy);
+          grow(ci, nx + off, nx + off + gw(name));
+          if (ev.dot) s += glyph('augmentationDot', nx + hw + 3, t.q % 2 === 0 ? yy - SP / 2 : yy);
+          if (t.ott && t.q === Math.max(...ps.filter(u => u.ott).map(u => u.q))) ottMark = { x: nx - 2, y: yy, label: t.ott === 1 ? '8va' : '15ma' };
+          topY = Math.min(topY, yy - 4); botY = Math.max(botY, yy);
+          use(yy - 6); use(yy + 6);
+          heads.push({ ci, t, x: nx, y: yy, w: hw });
+        }
+        if (dur !== 'w') {
+          const sx = dir === 'up' ? nx + hw - 0.6 : nx + 0.6;
+          const y1 = dir === 'up' ? y(qmin) : y(qmax);
+          let y2 = dir === 'up' ? y(qmax) - 3.5 * SP : y(qmin) + 3.5 * SP;
+          if (dir === 'up') y2 = Math.min(y2, y(4)); else y2 = Math.max(y2, y(4));
+          s += `<line class="st-stem" x1="${sx}" x2="${sx}" y1="${y1}" y2="${y2}"/>`;
+          stemSpan = stemSpan ? [Math.min(stemSpan[0], y1, y2), Math.max(stemSpan[1], y1, y2)] : [Math.min(y1, y2), Math.max(y1, y2)];
+          use(y2);
+          if (dir === 'up') { stemTipY = y2; stemX = sx; topY = Math.min(topY, y2); } else botY = Math.max(botY, y2);
+        }
+      }
+      // a sounding pitch as a small bracketed note: above the fingered notes, or after them where it needs an octave sign or would collide
+      let soundTop = Infinity;
+      if (ev.sound) {
+        const t = token(ev.sound), q = pos(t.p) - 7 * t.ott, yy = y(q), k = 0.66;
+        const own = heads.filter(h => h.ci === ci);
+        const pl = gw('noteheadParenthesisLeft', k), hw = gw('noteheadBlack', k), pr = gw('noteheadParenthesisRight', k);
+        const accW = t.p.acc ? gw(ACC_GLYPH[t.p.acc], 0.62) + 1 : 0;
+        const gap = 2.5, bw = pl + gap + hw + gap + pr;
+        const right = own.length ? Math.max(...own.map(h => h.x + h.w)) : cx + gw('noteheadHalf');
+        const left = own.length ? Math.min(...own.map(h => h.x)) : cx;
+        const clearOfHeads = own.every(h => Math.abs(h.y - yy) >= 9);
+        const clearOfStem = !stemSpan || yy < Math.min(stemSpan[0], stemSpan[1]) - 7 || yy > Math.max(stemSpan[0], stemSpan[1]) + 7;
+        const above = !t.ott && clearOfHeads && clearOfStem && own.length && Math.max(...own.map(h => h.y)) > yy;
+        let ax = above ? (left + right) / 2 - bw / 2 : right + 5 + accW;
+        const sx = ax - accW;
+        if (t.p.acc) { const nm = ACC_GLYPH[t.p.acc]; s += glyph(nm, sx, yy, 'st-mark', 0.62); }
+        s += glyph('noteheadParenthesisLeft', ax, yy, 'st-mark', k);
+        const hx = ax + pl + gap;
+        s += glyph('noteheadBlack', hx, yy, 'st-mark', k);
+        s += glyph('noteheadParenthesisRight', hx + hw + gap - GLYPH.noteheadParenthesisRight.box[0] * U * k, yy, 'st-mark', k);
+        grow(ci, sx, ax + bw);
+        for (let qq = -2; qq >= q; qq -= 2) s += `<line class="st-line" x1="${hx - 1.5}" x2="${hx + hw + 1.5}" y1="${y(qq)}" y2="${y(qq)}"/>`;
+        for (let qq = 10; qq <= q; qq += 2) s += `<line class="st-line" x1="${hx - 1.5}" x2="${hx + hw + 1.5}" y1="${y(qq)}" y2="${y(qq)}"/>`;
+        soundTop = yy - 7;
+        if (t.ott) { s += `<text class="st-text it" style="font-size: 8px" text-anchor="middle" x="${ax + bw / 2}" y="${yy - 10}">${t.ott === 1 ? '8va' : '15ma'}</text>`; soundTop = yy - 18; }
+        use(soundTop); use(yy + 6);
+        if (!above) soundTop = Infinity;
+      }
+      // circle (natural harmonic) or zero (open string) above
+      let markY = Math.min(topY, top, soundTop) - 7;
+      if (ev.circle || ev.zero) {
+        const g0 = groups[0].notes.length ? groups[0] : null;
+        const hw = gw(dur === 'w' ? 'noteheadWhole' : 'noteheadHalf');
+        const mx = stemTipY !== null && stemTipY <= topY + 0.5 ? stemX : cx + hw / 2;
+        if (ev.circle) s += glyph('stringsHarmonic', mx - gw('stringsHarmonic') / 2, markY, 'st-mark');
+        if (ev.zero) s += `<text class="st-text" text-anchor="middle" x="${mx}" y="${markY + 2}">0</text>`;
+        markY -= 12;
+        use(markY);
+      }
+      // the octave sign goes above the harmonic circle, outside everything that belongs to the note
+      if (ottMark) {
+        const oy = ev.circle || ev.zero ? markY + 1 : Math.min(markY + 1, ottMark.y - 11);
+        s += `<text class="st-text it" x="${ottMark.x}" y="${oy}">${ottMark.label}</text>`;
+        markY = oy - 11;
+        use(markY);
+      }
+      if (ev.above) {
+        const ay = Math.min(markY, top - 6) - 2;
+        s += `<text class="st-text" x="${cx - 2}" y="${ay}">${ev.above}</text>`;
+        use(ay - 10);
+      }
+      if (ev.below) {
+        const by = Math.max(botY, bottomLine) + 16;
+        s += `<text class="st-text it" x="${cx - 2}" y="${by}">${ev.below}</text>`;
+        use(by + 4);
+      }
+    });
+    // glissando lines from an event to the next, note by note
+    st.ev.forEach((ev, ci) => {
+      if (!ev || !ev.gl) return;
+      const a = heads.filter(h => h.ci === ci), b = heads.filter(h => h.ci === ci + 1);
+      const n = Math.min(a.length, b.length);
+      for (let i = 0; i < n; i++) {
+        const x1 = a[i].x + a[i].w + 3, y1 = a[i].y, x2 = b[i].x - 3, y2 = b[i].y;
+        s += `<line class="st-thin" style="stroke-width: 1.2" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+        if (i === n - 1 && ev.glText) {
+          const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+          s += `<text class="st-text it" style="font-size: 9px" text-anchor="middle" transform="translate(${(x1 + x2) / 2} ${(y1 + y2) / 2 - 4}) rotate(${ang.toFixed(1)})">${ev.glText}</text>`;
+        }
+      }
+    });
+    lines.push({ top, bottomLine });
+    minY = Math.min(minY, lo); maxY = Math.max(maxY, hi);
+  });
+  const mid = i => ext[i] ? (ext[i].lo + ext[i].hi) / 2 : colX[i] + 7;
+  // dotted separators through every staff, and captions under the last
+  if (spec.seps) for (let i = 0; i < cols - 1; i++) {
+    const bx = ext[i] && ext[i + 1] ? (ext[i].hi + ext[i + 1].lo) / 2 : (colX[i] + 22 + colX[i + 1] - 16) / 2;
+    s += `<line class="st-line" style="stroke-dasharray: 1.5 3" x1="${bx}" x2="${bx}" y1="${minY + 4}" y2="${maxY}"/>`;
+  }
+  if (spec.caps) {
+    const cy = maxY + 14;
+    let lastRight = -Infinity;
+    spec.caps.forEach((c, i) => {
+      if (!c) return;
+      const half = textWidth(c) / 2;
+      const cx2 = Math.max(mid(i), lastRight + 12 + half);
+      lastRight = cx2 + half;
+      s += `<text class="st-text" text-anchor="middle" x="${cx2}" y="${cy}">${c}</text>`;
+    });
+    maxY = cy + 4;
+  }
+  if (spec.head) spec.head.forEach((c, i) => { if (c) s += `<text class="st-text" text-anchor="middle" x="${mid(i)}" y="${minY - 4}">${c}</text>`; });
+  if (spec.head) minY -= 16;
+  return { s, width, top: minY - 6, height: maxY - minY + 12 };
+}
+
+function draw(svg, spec) {
+  const f = figure(spec);
+  svg.setAttribute('viewBox', `0 ${f.top.toFixed(1)} ${f.width.toFixed(1)} ${f.height.toFixed(1)}`);
+  svg.setAttribute('width', Math.round(f.width * 1.4));
+  svg.setAttribute('height', Math.round(f.height * 1.4));
+  svg.innerHTML = f.s;
+}
+
+// ---------------------------------------------------------------
+// transposition data: tr = from written to sounding, [diatonic steps, semitones]
+// ranges are professional written ranges, from Adler as given on the instruments page
+// ---------------------------------------------------------------
+const INSTR = {
+  piccolo: { name: 'piccolo', key: 'C', tr: [7, 12], clefs: ['treble'], range: ['D4', 'C7'], sounds: 'an octave higher', ott: true },
+  altoflute: { name: 'alto flute in G', key: 'G', tr: [-3, -5], clefs: ['treble'], range: ['C4', 'C7'], sounds: 'a perfect fourth lower' },
+  englishhorn: { name: 'English horn in F', key: 'F', tr: [-4, -7], clefs: ['treble'], range: ['B3', 'G6'], sounds: 'a perfect fifth lower' },
+  clarinetEb: { name: 'clarinet in E♭', key: 'Eb', tr: [2, 3], clefs: ['treble'], range: ['E3', 'C7'], sounds: 'a minor third higher' },
+  clarinet: { name: 'clarinet in B♭', key: 'Bb', tr: [-1, -2], clefs: ['treble'], range: ['E3', 'C7'], sounds: 'a major second lower' },
+  clarinetA: { name: 'clarinet in A', key: 'A', tr: [-2, -3], clefs: ['treble'], range: ['E3', 'C7'], sounds: 'a minor third lower' },
+  bassclarinet: { name: 'bass clarinet in B♭', key: 'Bb', tr: [-8, -14], clefs: ['treble'], range: ['Eb3', 'E6'], sounds: 'a major ninth lower' },
+  contrabassoon: { name: 'contrabassoon', key: 'C', tr: [-7, -12], clefs: ['bass', 'tenor'], range: ['Bb1', 'Bb4'], sounds: 'an octave lower' },
+  sopranosax: { name: 'soprano saxophone in B♭', key: 'Bb', tr: [-1, -2], clefs: ['treble'], range: ['Bb3', 'F6'], sounds: 'a major second lower' },
+  altosax: { name: 'alto saxophone in E♭', key: 'Eb', tr: [-5, -9], clefs: ['treble'], range: ['Bb3', 'F6'], sounds: 'a major sixth lower' },
+  tenorsax: { name: 'tenor saxophone in B♭', key: 'Bb', tr: [-8, -14], clefs: ['treble'], range: ['Bb3', 'F6'], sounds: 'a major ninth lower' },
+  barisax: { name: 'baritone saxophone in E♭', key: 'Eb', tr: [-12, -21], clefs: ['treble'], range: ['Bb3', 'F6'], sounds: 'an octave and a major sixth lower' },
+  horn: { name: 'horn in F', key: 'F', tr: [-4, -7], clefs: ['treble', 'bass'], range: ['F#2', 'C6'], sounds: 'a perfect fifth lower', noKey: true, horn: true },
+  trumpet: { name: 'trumpet in B♭', key: 'Bb', tr: [-1, -2], clefs: ['treble'], range: ['F#3', 'C6'], sounds: 'a major second lower', noKey: true },
+  trumpetD: { name: 'trumpet in D', key: 'D', tr: [1, 2], clefs: ['treble'], range: ['F#3', 'C6'], sounds: 'a major second higher', noKey: true },
+  trumpetEb: { name: 'trumpet in E♭', key: 'Eb', tr: [2, 3], clefs: ['treble'], range: ['F#3', 'C6'], sounds: 'a minor third higher', noKey: true }
+};
+const HALVES = {
+  winds: ['piccolo', 'altoflute', 'englishhorn', 'clarinetEb', 'clarinet', 'clarinetA', 'bassclarinet', 'contrabassoon', 'sopranosax', 'altosax', 'tenorsax', 'barisax'],
+  brass: ['horn', 'trumpet', 'trumpetD', 'trumpetEb']
+};
+// instruments in sharp keys take the sharp signature when two keys tie (Gould, p. 252)
+const SHARP_SIDE = { G: true, D: true, A: true, E: true };
+const KEYS = ['Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'];
+const LF = [0, 2, 4, -1, 1, 3, 5];
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+
+const fifths = p => LF[p.l] + 7 * ACC_SEMI[p.acc];
+const tonic = name => pitch(name + '4');
+const kname = p => LETTERS[p.l] + ACC_TEXT[p.acc];
+function keyText(t) {
+  const f = fifths(t), m = above(t, -3, -2);
+  const sig = f === 0 ? 'no sharps or flats' : `${NUM[Math.abs(f)]} ${f > 0 ? 'sharp' : 'flat'}${Math.abs(f) > 1 ? 's' : ''}`;
+  return `${kname(t)} major or ${kname(m)} minor (${sig})`;
+}
+// move a pitch by an interval; respell if the result would need more than a double accidental
+function move(p, steps, semis) {
+  const dia = p.dia + steps, l = ((dia % 7) + 7) % 7, oct = Math.floor(dia / 7);
+  const diff = p.midi + semis - (12 * (oct + 1) + STEP_SEMI[l]);
+  if (Math.abs(diff) <= 2) return above(p, semis, steps);
+  return simplest(p.midi + semis);
+}
+// the same pitch, written d letters higher (d = 1) or lower (d = -1)
+function respell(p, d) {
+  const dia = p.dia + d, l = ((dia % 7) + 7) % 7, oct = Math.floor(dia / 7);
+  const diff = p.midi - (12 * (oct + 1) + STEP_SEMI[l]);
+  if (Math.abs(diff) > 2) return p;
+  return pitch(LETTERS[l] + { 0: '', 1: '#', 2: '##', '-1': 'b', '-2': 'bb' }[diff] + oct);
+}
+function simplest(midi) {
+  const names = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  return pitch(names[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1));
+}
+function noDoubles(p) {
+  if (p.acc !== '##' && p.acc !== 'bb') return p;
+  const q = respell(p, p.acc === '##' ? 1 : -1);
+  return q.acc === '##' || q.acc === 'bb' ? simplest(p.midi) : q;
+}
+
+// transpose a line and its key. dir: 'written' (concert to written) or 'concert'
+function transposeLine(ins, ps, keyName, dir) {
+  const [st, se] = dir === 'written' ? [-ins.tr[0], -ins.tr[1]] : ins.tr;
+  let out = ps.map(p => move(p, st, se));
+  if (keyName === 'none') return { out: out.map(noDoubles), key: null, note: '' };
+  const lit = move(tonic(keyName), st, se), f = fifths(lit);
+  let t = lit, note = '';
+  if (Math.abs(f) >= 6) {
+    const alt = respell(lit, f > 0 ? 1 : -1), fa = fifths(alt);
+    let use = Math.abs(fa) < Math.abs(f);
+    if (Math.abs(fa) === Math.abs(f)) use = dir === 'written' && ins.key !== 'C' ? (SHARP_SIDE[ins.key] ? fa > 0 : fa < 0) : false;
+    if (use) {
+      t = alt;
+      const d = f > 0 ? 1 : -1;
+      out = out.map(p => respell(p, d));
+      note = Math.abs(fa) < Math.abs(f)
+        ? `${kname(alt)} major has fewer accidentals than ${kname(lit)} major.`
+        : `${kname(alt)} major and ${kname(lit)} major have the same number of accidentals; the ${fa > 0 ? 'sharp' : 'flat'} key goes to an instrument in ${kname(tonic(ins.key))}.`;
+    }
+  }
+  return { out, key: t, note };
+}
+
+// accidentals as printed under a key signature, carried through the line as through one bar
+function keyAcc(l, key) {
+  const L = LETTERS[l];
+  if (key > 0) return 'FCGDAEB'.slice(0, key).includes(L) ? '#' : '';
+  if (key < 0) return 'BEADGCF'.slice(0, -key).includes(L) ? 'b' : '';
+  return '';
+}
+function printed(ps, key) {
+  const state = {};
+  return ps.map(p => {
+    const k = p.l + ':' + p.oct, cur = k in state ? state[k] : keyAcc(p.l, key);
+    state[k] = p.acc;
+    if (p.acc === cur) return { p, show: '' };
+    return { p, show: p.acc || 'n' };
+  });
+}
+// pick a clef from the list by fit: no more than three ledger lines where possible
+function qOf(p, clef) { return p.dia - pitch(CLEFS[clef].bottom).dia; }
+function chooseClef(ps, list) {
+  let best = list[0], bestOver = Infinity;
+  for (const c of list) {
+    const over = ps.reduce((a, p) => { const q = qOf(p, c); return a + Math.max(0, -7 - q) + Math.max(0, q - 15); }, 0);
+    if (over === 0) return c;
+    if (over < bestOver) { best = c; bestOver = over; }
+  }
+  return best;
+}
+function fewestLedgers(ps, list) {
+  let best = list[0], bestN = Infinity;
+  for (const c of list) {
+    const n = ps.reduce((a, p) => { const q = qOf(p, c); return a + Math.max(0, Math.ceil((-q - 1) / 2)) + Math.max(0, Math.ceil((q - 9) / 2)); }, 0);
+    if (n < bestN) { best = c; bestN = n; }
+  }
+  return best;
+}
+// note tokens for the engine: accidental shown or hidden, and the whole line under an octave sign where a note would need more than four ledger lines in the treble clef
+function tokens(ps, key, clef, allowOtt) {
+  const high = allowOtt && clef === 'treble' && ps.some(p => qOf(p, clef) > 17);
+  return printed(ps, key || 0).map(({ p, show }) => {
+    const ott = high ? '+8' : '';
+    const name = LETTERS[p.l] + (show || p.acc) + (ott ? p.oct - 1 : p.oct);
+    const flags = [show ? '' : (p.acc ? 'na' : ''), ott].filter(Boolean);
+    return name + (flags.length ? ':' + flags.join(':') : '');
+  });
+}
+const sigOf = t => (t ? fifths(t) : 0);
+
+// ---------------------------------------------------------------
+// the reference cards: a written C and the pitch it sounds
+// ---------------------------------------------------------------
+function card(id) {
+  const ins = INSTR[id];
+  const w = pitch(ins.clefs[0] === 'bass' ? 'C3' : 'C5'), sd = move(w, ins.tr[0], ins.tr[1]);
+  const wc = ins.clefs[0], sc = fewestLedgers([sd], ['treble', 'bass']);
+  const fig = document.createElement('figure');
+  fig.className = 'card';
+  fig.innerHTML = `<figcaption><strong>${ins.name}</strong><br>written ${pname(w)} sounds ${pname(sd)}, ${ins.sounds}</figcaption>` +
+    `<div class="pair"><div><svg role="img" aria-label="written ${pname(w)}"></svg><span>written</span></div>` +
+    `<div><svg role="img" aria-label="sounds ${pname(sd)}"></svg><span>sounds</span></div></div>`;
+  const [a, b] = fig.querySelectorAll('svg');
+  draw(a, { w: 40, staves: [{ clef: wc, ev: [{ n: tokens([w], 0, wc)[0], d: 'w' }] }] });
+  draw(b, { w: 40, staves: [{ clef: sc, ev: [{ n: tokens([sd], 0, sc, true)[0], d: 'w' }] }] });
+  alignSvgs([a, b]);
+  return fig;
+}
+function alignSvgs(svgs) {
+  const boxes = svgs.map(s => s.getAttribute('viewBox').split(' ').map(Number));
+  const top = Math.min(...boxes.map(b => b[1])), bottom = Math.max(...boxes.map(b => b[1] + b[3]));
+  svgs.forEach((s, i) => {
+    s.setAttribute('viewBox', `${boxes[i][0]} ${top} ${boxes[i][2]} ${bottom - top}`);
+    s.setAttribute('height', Math.round((bottom - top) * 1.4));
+  });
+}
+
+// ---------------------------------------------------------------
+// the converter
+// ---------------------------------------------------------------
+const $ = (sel, root = document) => root.querySelector(sel);
+const keyOptions = () => '<option value="none">none: music without a tonal centre</option>' +
+  KEYS.map(k => `<option value="${k}"${k === 'C' ? ' selected' : ''}>${keyText(tonic(k)).replace(/ \(.*/, '')}</option>`).join('');
+
+function parseLine(text) {
+  const parts = text.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/𝄪|x/g, '##').split(/[\s,]+/).filter(Boolean);
+  const ps = [], bad = [];
+  for (const raw of parts) {
+    const m = /^([A-Ga-g])(##|#|bb|b)?(\d)$/.exec(raw);
+    if (m) ps.push(pitch(m[1].toUpperCase() + (m[2] || '') + m[3])); else bad.push(raw);
+  }
+  return { ps, bad };
+}
+// a G major scale (or the key's own scale) placed in the middle of the instrument's range
+function defaultLine(ins, keyName, dir) {
+  const lo = pitch(ins.range[0]), hi = pitch(ins.range[1]);
+  const tr = dir === 'written' ? ins.tr : [0, 0];
+  const mid = (lo.midi + hi.midi) / 2 + tr[1];
+  const k = keyName === 'none' ? tonic('C') : tonic(keyName);
+  let start = k;
+  while (start.midi + 6 < mid - 6) start = shiftOct(start, 1);
+  while (start.midi + 6 > mid + 6) start = shiftOct(start, -1);
+  const steps = [0, 2, 4, 5, 7, 9, 11, 12];
+  return steps.map((s, i) => pname(above(start, s, [0, 1, 2, 3, 4, 5, 6, 7][i])).replace('♯', '#').replace('♭', 'b')).join(' ');
+}
+
+function converter(root, half) {
+  const ids = HALVES[half];
+  const st = { id: ids[half === 'winds' ? 4 : 0], dir: 'written', key: 'G', edited: false, hornBass: 'modern', brassKey: 'none' };
+  root.innerHTML = `
+    <div class="controls">
+      <div class="group-label">instrument</div><div class="seg" data-k="id">${ids.map(i => `<button type="button" data-v="${i}">${INSTR[i].name}</button>`).join('')}</div>
+      <div class="group-label">direction</div><div class="seg" data-k="dir"><button type="button" data-v="written">concert pitch to written</button><button type="button" data-v="concert">written to concert pitch</button></div>
+      <div class="group-label">key</div><div><select data-k="key" aria-label="key of the line you enter">${keyOptions()}</select></div>
+      ${half === 'brass' ? `<div class="group-label">key signature</div><div class="seg" data-k="brassKey"><button type="button" data-v="none">none, as in the orchestra</button><button type="button" data-v="transposed">transposed, as in a wind band</button></div>
+      <div class="group-label">horn bass clef</div><div class="seg" data-k="hornBass"><button type="button" data-v="modern">a fifth above sounding</button><button type="button" data-v="older">a fourth below sounding (older)</button></div>` : ''}
+      <div class="group-label">notes</div><div><input type="text" class="notes" aria-label="notes, separated by spaces" spellcheck="false"></div>
+    </div>
+    <div class="staffwrap"><svg class="out" role="img" aria-label="the line at concert pitch and as written"></svg></div>
+    <div class="info" aria-live="polite"></div>`;
+  $('select', root).value = st.key;
+  const input = $('input.notes', root);
+  input.value = defaultLine(INSTR[st.id], st.key, st.dir);
+  root.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    st[b.parentElement.dataset.k] = b.dataset.v;
+    if (!st.edited) input.value = defaultLine(INSTR[st.id], st.key, st.dir);
+    run();
+  }));
+  $('select', root).addEventListener('change', e => { st.key = e.target.value; if (!st.edited) input.value = defaultLine(INSTR[st.id], st.key, st.dir); run(); });
+  input.addEventListener('input', () => { st.edited = input.value.trim() !== ''; run(); });
+  function run() {
+    root.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.k] === b.dataset.v))));
+    const hb = root.querySelectorAll('.seg[data-k="hornBass"] button');
+    hb.forEach(b => { b.disabled = st.id !== 'horn'; });
+    const ins = INSTR[st.id];
+    const { ps, bad } = parseLine(input.value);
+    const info = $('.info', root), svg = $('svg.out', root);
+    if (!ps.length) { svg.innerHTML = ''; svg.removeAttribute('viewBox'); info.innerHTML = `<p>Enter notes with octave numbers, separated by spaces: G4 A4 B4 C5, F#5, Bb3.</p>`; return; }
+    const r = transposeLine(ins, ps, st.key, st.dir);
+    const concert = st.dir === 'written' ? ps : r.out, written = st.dir === 'written' ? r.out : ps;
+    const inKey = st.key === 'none' ? null : tonic(st.key);
+    const concertKey = st.dir === 'written' ? inKey : r.key, writtenKey = st.dir === 'written' ? r.key : inKey;
+    const bareBrass = ins.noKey && st.brassKey === 'none';
+    // staves
+    const cc = fewestLedgers(concert, ['treble', 'bass']);
+    let wps = written, wc;
+    if (ins.horn) {
+      const lowest = Math.min(...written.map(p => p.midi));
+      wc = lowest < pitch('C3').midi ? 'bass' : 'treble';
+      if (wc === 'bass' && st.hornBass === 'older') wps = written.map(p => shiftOct(p, -1));
+    } else wc = chooseClef(written, ins.clefs);
+    const wkey = bareBrass ? 0 : sigOf(writtenKey);
+    draw(svg, { w: 32, staves: [
+      { clef: cc, label: 'concert', key: sigOf(concertKey), ev: tokens(concert, sigOf(concertKey), cc, true).map(n => ({ n, d: 'q' })) },
+      { clef: wc, label: 'written', key: wkey, ev: tokens(wps, wkey, wc, !!ins.ott).map(n => ({ n, d: 'q' })) }
+    ] });
+    // text
+    const lines = [];
+    const dirText = ins.tr[1] < 0 ? ins.sounds.replace('lower', 'higher') : ins.sounds.replace('higher', 'lower');
+    lines.push(`The ${ins.name} sounds ${ins.sounds} than written: its part is written ${dirText} than concert pitch.`);
+    if (st.key !== 'none') {
+      lines.push(`Concert pitch: ${keyText(concertKey)}. Written: ${keyText(writtenKey)}.${r.note ? ' ' + r.note : ''}`);
+      if (bareBrass) lines.push(`The written part has no key signature, with accidentals before the notes, as orchestral ${ins.horn ? 'horn' : 'trumpet'} parts usually are.`);
+    } else lines.push('Neither part has a key signature. Double sharps and double flats are respelled.');
+    if (ins.horn && wc === 'bass') lines.push(st.hornBass === 'modern'
+      ? 'Notes below written C3 are in the bass clef, still a fifth above sounding. State it at the first bass-clef entry: “Notes in the bass clef sound a fifth lower than written.”'
+      : 'In the older convention, bass-clef notes are written a fourth below sounding, an octave below the modern notation.');
+    const lo = pitch(ins.range[0]), hi = pitch(ins.range[1]);
+    const out = written.filter(p => p.midi < lo.midi || p.midi > hi.midi);
+    if (out.length) lines.push(`Outside the professional written range (${pname(lo)} to ${pname(hi)}): ${[...new Set(out.map(pname))].join(', ')}.`);
+    if (bad.length) lines.push(`Not read: ${bad.join(', ')}. Write a letter, an optional ♯ or ♭ (# or b), and an octave number.`);
+    info.innerHTML = lines.map(l => `<p>${l}</p>`).join('');
+  }
+  run();
+}
+
+// ---------------------------------------------------------------
+// key signatures for one concert key
+// ---------------------------------------------------------------
+function keyTable(root, half) {
+  const ids = HALVES[half];
+  root.innerHTML = `<label class="group-label">concert key <select aria-label="concert key">${KEYS.map(k => `<option value="${k}"${k === 'Eb' ? ' selected' : ''}>${keyText(tonic(k)).replace(/ \(.*/, '')}</option>`).join('')}</select></label><div class="cards keys"></div>`;
+  const sel = $('select', root), box = $('.cards', root);
+  function run() {
+    box.innerHTML = '';
+    ids.forEach(id => {
+      const ins = INSTR[id];
+      const r = transposeLine(ins, [], sel.value, 'written');
+      const fig = document.createElement('figure');
+      fig.className = 'card';
+      const clef = ins.clefs[0];
+      fig.innerHTML = `<figcaption><strong>${ins.name}</strong><br>${keyText(r.key)}${ins.noKey ? '<br><em>usually written without a key signature</em>' : ''}</figcaption><svg role="img" aria-label="${ins.name}: ${keyText(r.key)}"></svg>`;
+      draw($('svg', fig), { w: 10, staves: [{ clef, key: sigOf(r.key), ev: [null] }] });
+      box.appendChild(fig);
+    });
+  }
+  sel.addEventListener('change', run);
+  run();
+}
+
+// mark the index entry for the section being read
+function trackIndex() {
+  const links = [...document.querySelectorAll('nav.index a')];
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const run = () => {
+    let cur = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 40) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = targets.length - 1;
+    links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  };
+  let queued = false;
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; run(); }); } }, { passive: true });
+  run();
+}
+
+function init() {
+  document.querySelectorAll('.cards[data-half]').forEach(box => HALVES[box.dataset.half].forEach(id => box.appendChild(card(id))));
+  document.querySelectorAll('svg[data-fig]').forEach(svg => draw(svg, FIGS[svg.dataset.fig]()));
+  document.querySelectorAll('.tool.converter').forEach(el => converter(el, el.dataset.half));
+  document.querySelectorAll('.tool.keytable').forEach(el => keyTable(el, el.dataset.half));
+  trackIndex();
+}
+
+// static figures
+const FIGS = {
+  hornBass: () => ({ w: 40, bars: [2, 5], staves: [{ clef: 'bass', ev: [
+    { n: 'G3', d: 'q' }, { n: 'D3', d: 'q' }, { n: 'B2', d: 'q' },
+    { n: 'G2', d: 'q' }, { n: 'D2', d: 'q' }, { n: 'B1', d: 'q' },
+    { n: 'C3', d: 'q' }, { n: 'G2', d: 'q' }, { n: 'E2', d: 'q' }
+  ] }], caps: ['', 'written', '', '', 'written, older', '', '', 'sounds', ''] }),
+  hornTreble: () => ({ w: 40, staves: [{ clef: 'treble', ev: [{ n: 'C3', d: 'w' }] }], caps: ['written C3'] }),
+  bassClar: () => ({ w: 40, seps: true, staves: [
+    { clef: 'treble', label: 'written', ev: [{ n: 'C5', d: 'w' }, { n: 'D4', d: 'w' }] },
+    { clef: 'bass', label: 'sounds', ev: [{ n: 'Bb3', d: 'w' }, { n: 'C3', d: 'w' }] }
+  ] })
+};
+init();
+
+</script>
+
+</body>
+</html>
