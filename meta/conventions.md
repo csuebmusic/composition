@@ -64,7 +64,7 @@ A reorganization, a mass rename, or a deletion is described first and waits for 
 
 Repo files aren't presented or attached in chat. Inés pulls locally.
 
-Student-facing pages go in `tools/`, one HTML file each. Other folders are added as materials need them.
+Student-facing pages go in `tools/`, one HTML file each. Other folders are added as materials need them. A course folder, such as `mus414/`, keeps its own `meta/` folder, read before work on that course.
 
 `meta/` is Markdown and instructor-only by convention. GitHub Pages publishes the whole repository from the root of main: `meta/` and every Markdown file are public at the repo and at the Pages URL.
 
