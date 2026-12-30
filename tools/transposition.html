@@ -628,8 +628,8 @@ function card(id) {
   const wc = ins.clefs[0], sc = fewestLedgers([sd], ['treble', 'bass']);
   const fig = document.createElement('figure');
   fig.className = 'card';
-  fig.innerHTML = `<figcaption><strong>${ins.name}</strong><br>written ${pname(w)}, concert ${pname(sd)}: ${ins.sounds}</figcaption>` +
-    `<div class="pair"><div><svg role="img" aria-label="written ${pname(w)}"></svg><span>written</span></div>` +
+  fig.innerHTML = `<figcaption><strong>${ins.name}</strong><br>they read ${pname(w)}, concert ${pname(sd)}: ${ins.sounds}</figcaption>` +
+    `<div class="pair"><div><svg role="img" aria-label="they read ${pname(w)}"></svg><span>they read</span></div>` +
     `<div><svg role="img" aria-label="concert ${pname(sd)}"></svg><span>concert</span></div></div>`;
   const [a, b] = fig.querySelectorAll('svg');
   draw(a, { w: 40, staves: [{ clef: wc, ev: [{ n: tokens([w], 0, wc)[0], d: 'w' }] }] });
