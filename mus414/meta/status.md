@@ -3,6 +3,7 @@
 ## built
 
 - `mus414/outline.md`, course information and the meeting chart.
+- `mus414/strings.html`, topics and terms for the strings in meetings 1 and 2, with readings.
 
 ## open
 

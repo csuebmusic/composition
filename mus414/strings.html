@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>strings · MUS 414</title>
+  <meta name="description" content="MUS 414 topics and terms for the string section, with readings in Adler, Piston, Sevsay, and Gould.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <style>
+    body { max-width: none; padding-left: 1.5rem; padding-right: 2rem; }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+    .layout > .title-block { grid-column: 2; grid-row: 1; }
+    .layout > nav.index { grid-column: 1; grid-row: 1 / span 2; }
+    .layout > main { grid-column: 2; grid-row: 2; }
+    .layout > .title-block, .layout > main { width: 100%; max-width: 70rem; justify-self: center; }
+    .handout-footer { max-width: 70rem; margin-left: auto; margin-right: auto; }
+    nav.index { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.8rem; line-height: 1.45; padding: 0.2rem 0.8rem 1rem 0; border-right: 1px solid var(--rule-soft); }
+    nav.index .index-title { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 0.6rem; }
+    nav.index a { text-decoration: none; color: var(--ink-soft); display: block; padding: 0.12rem 0 0.12rem 0.6rem; border-left: 2px solid transparent; }
+    nav.index a:hover { color: var(--accent); }
+    nav.index a.group { color: var(--accent); font-weight: 700; margin-top: 0.9rem; }
+    nav.index ul { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+    nav.index a.sub { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-faint); margin-top: 0.45rem; }
+    h3.part { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--ink-soft); border-bottom: 1px solid var(--rule-soft); padding-bottom: 0.3rem; margin: 2.6rem 0 0; }
+    nav.index li { margin: 0; }
+    nav.index a[aria-current="true"] { color: var(--accent-soft); border-left-color: var(--accent); font-weight: 700; }
+    @media (max-width: 900px) {
+      .layout { display: block; }
+      nav.index { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--rule-soft); margin-bottom: 1.5rem; padding-bottom: 0.8rem; }
+      nav.index a { display: inline; padding: 0; border-left: none; }
+      nav.index a.group, nav.index a.sub { display: block; margin-top: 0.7rem; }
+      nav.index ul { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
+      nav.index a[aria-current="true"] { font-weight: 400; color: var(--ink-soft); }
+      nav.index a.group[aria-current="true"] { font-weight: 700; color: var(--accent); }
+    }
+    article.mark { margin: 2.4rem 0 0; }
+    main h2[id], main h3[id], main h4[id], article.mark { scroll-margin-top: 1rem; }
+    article.mark h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    article.mark h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.2rem 0 0.2rem; }
+    article.mark h4 + p { margin-top: 0.2rem; }
+    article.mark table { font-size: 0.9rem; }
+    article.mark td:first-child { white-space: nowrap; }
+
+    main table { font-size: 0.9rem; }
+    main h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.4rem 0 0; }
+    main dl.vocab { margin: 1rem 0 1.6rem; }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+<div class="title-block">
+  <h1>strings</h1>
+  <div class="subtitle">MUS 414, meetings 1 and 2: topics and terms for the string section, with readings.</div>
+</div>
+
+<nav class="index" aria-label="on this page">
+  <p class="index-title">on this page</p>
+  <a class="group" href="#meeting-1">meeting 1, January 21</a>
+  <ul>
+    <li><a href="#family">the family and the section</a></li>
+    <li><a href="#left-hand">the left hand</a></li>
+    <li><a href="#bow">the bow</a></li>
+    <li><a href="#strokes">bow strokes</a></li>
+    <li><a href="#contact-point">where the bow plays</a></li>
+    <li><a href="#pizzicato">pizzicato</a></li>
+    <li><a href="#mutes">mutes</a></li>
+    <li><a href="#stops-divisi">multiple stops and divisi</a></li>
+  </ul>
+  <a class="group" href="#meeting-2">meeting 2, January 28</a>
+  <ul>
+    <li><a href="#harmonics">harmonics and scordatura</a></li>
+    <li><a href="#registers">strings and registers</a></li>
+    <li><a href="#ensemble">the section as an ensemble</a></li>
+    <li><a href="#condensed">orchestrating a condensed score</a></li>
+    <li><a href="#score-study">score study: <i>Verklärte Nacht</i></a></li>
+  </ul>
+  <a class="group" href="#reference">reference</a>
+  <ul>
+    <li><a href="#languages">terms in four languages</a></li>
+    <li><a href="#readings">readings</a></li>
+    <li><a href="#sources">sources</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<p class="lede">Each term has a short definition and, where one exists, a link to the page that covers it in detail. The <a href="../tools/instruments.html">instrument ranges</a>, <a href="../tools/markings.html">markings</a>, and <a href="../tools/harmonics.html">harmonics</a> pages are references for the whole semester. Page numbers for each topic are in <a href="#readings">readings</a>.</p>
+
+<h2 id="meeting-1">meeting 1, January 21</h2>
+
+<h3 id="family">the family and the section</h3>
+<p>The orchestral string section has five parts: first violins, second violins, violas, cellos, and double basses. Adler gives 16 to 18 first violins, 14 to 16 seconds, 10 to 12 violas, 10 to 12 cellos, and 8 to 10 basses for a full symphony orchestra, two players to a stand. A chamber orchestra or a student orchestra has fewer.</p>
+<dl class="vocab">
+  <dt>open strings</dt>
+  <dd>The pitches of the strings when no finger stops them. Violin G3, D4, A4, E5. Viola C3, G3, D4, A4. Cello C2, G2, D3, A3. Double bass E1, A1, D2, G2. The violin, viola, and cello are tuned in fifths and the double bass in fourths. A five-string bass adds a low string, usually C1.</dd>
+  <dt>string numbers</dt>
+  <dd>Roman numerals name the strings from the highest down: on the violin, I is the E string and IV the G string. <i>sul G</i> (or IV) means play the passage on the G string.</dd>
+  <dt>clefs</dt>
+  <dd>Violin in treble. Viola in alto, with treble for high passages. Cello in bass, with tenor and treble above. Double bass in bass, with tenor and treble above; it sounds an octave lower than written. Ranges and register colors are on the <a href="../tools/instruments.html">instrument ranges</a> page.</dd>
+  <dt>stand, or desk</dt>
+  <dd>Two players share a stand and a part. The outside player sits nearer the audience; the inside player turns the pages.</dd>
+  <dt>tutti, solo</dt>
+  <dd><i>tutti</i> is the whole section. <i>solo</i> is one player, the concertmaster or the principal of the section, and <i>tutti</i> cancels it.</dd>
+</dl>
+
+<h3 id="left-hand">the left hand</h3>
+<dl class="vocab">
+  <dt>stopped and open notes</dt>
+  <dd>A finger pressing the string to the fingerboard shortens it and raises the pitch: a stopped note. An open string is played with no finger down, and it rings longer and can't be played with vibrato.</dd>
+  <dt>fingering</dt>
+  <dd>Above the note, 0 is the open string and 1 to 4 the fingers from index to little finger. Composers rarely write fingerings; players and their section leaders choose them.</dd>
+  <dt>positions and shifts</dt>
+  <dd>First position is the hand nearest the nut. Moving the hand toward the bridge is a shift into a higher position.</dd>
+  <dt>thumb position</dt>
+  <dd>On the cello and the bass, the thumb rests across the strings as a stopping finger, for high passages.</dd>
+  <dt>vibrato</dt>
+  <dd>A regular oscillation of pitch made by the stopping finger. Players use it by default; <i>senza vib.</i> asks for none. See <a href="../tools/markings.html#vibrato">vibrato</a>.</dd>
+  <dt>glissando and portamento</dt>
+  <dd>A slide of the stopping finger between two notes: a glissando sounds the whole slide, a portamento is a quick expressive slide into the second note. See <a href="../tools/markings.html#glissandos">glissandos</a>.</dd>
+  <dt>trill and fingered tremolo</dt>
+  <dd>A trill alternates a note with its upper neighbor. A fingered tremolo alternates two notes a second or more apart, slurred in one bow, with each note written at the full length of the tremolo. See <a href="../tools/markings.html#trills-tremolos">trills and tremolos</a>.</dd>
+</dl>
+
+<h3 id="bow">the bow</h3>
+<dl class="vocab">
+  <dt>frog, tip, stick, hair</dt>
+  <dd>The frog is the end the player holds and the tip is the far end. The hair is horsehair, tightened by a screw at the frog; the stick is the wood. <i>al tallone</i> (at the frog) and <i>alla punta</i> (at the tip) ask for one end of the bow, and <i>pos. ord.</i> cancels either.</dd>
+  <dt>down-bow, up-bow</dt>
+  <dd>⊓ is a down-bow, from frog to tip. V is an up-bow, from tip to frog. A down-bow has the weight of the arm at its start.</dd>
+  <dt>slur</dt>
+  <dd>In a string part, a slur is a bowing: the notes under it are played in one bow. A long slur at a loud dynamic runs out of bow.</dd>
+  <dt>bow change</dt>
+  <dd>The turn from down-bow to up-bow or back. Notes without slurs each get a bow change.</dd>
+  <dt>bow speed, pressure, and contact point</dt>
+  <dd>The player controls dynamic and tone with how fast the bow moves, how hard it presses, and where it meets the string between the bridge and the fingerboard.</dd>
+  <dt>arco</dt>
+  <dd>Played with the bow. It cancels <i>pizz.</i> and <i>col legno</i>.</dd>
+</dl>
+
+<h3 id="strokes">bow strokes</h3>
+<p>Articulation marks on string parts name bow strokes, and the player chooses the stroke for each mark from tempo and dynamic. The marks themselves are on the <a href="../tools/markings.html#articulation">markings</a> page.</p>
+<h4>on the string</h4>
+<dl class="vocab">
+  <dt>détaché</dt>
+  <dd>A bow change for each note, with each note separate and unaccented. Unslurred notes with no marks are played détaché.</dd>
+  <dt>legato</dt>
+  <dd>Several notes in one bow, under a slur.</dd>
+  <dt>louré, or portato</dt>
+  <dd>Notes slightly separated within one bow, written with tenuto lines under a slur.</dd>
+  <dt>martelé</dt>
+  <dd>A heavy, separate stroke with a stop between notes. The bow stays on the string.</dd>
+  <dt>slurred staccato</dt>
+  <dd>Several short notes in one bow, written with staccato dots under a slur.</dd>
+</dl>
+<h4>off the string</h4>
+<dl class="vocab">
+  <dt>spiccato</dt>
+  <dd>The bow bounces off the string, one note to a bounce. In a slow or moderate tempo the player makes it bounce.</dd>
+  <dt>sautillé</dt>
+  <dd>A fast spiccato in the middle of the bow, where the bow bounces by itself.</dd>
+  <dt>jeté, or ricochet</dt>
+  <dd>The upper part of the bow is thrown on the string and bounces two to six or more notes in one stroke.</dd>
+</dl>
+<h4>repeated notes</h4>
+<dl class="vocab">
+  <dt>bowed tremolo</dt>
+  <dd>A note repeated as fast as possible with short back-and-forth bows, written with three slashes through the stem. Fewer slashes write out measured repetitions: on a quarter note, two slashes are sixteenths. See <a href="../tools/markings.html#tremolos">tremolos</a>.</dd>
+</dl>
+
+<h3 id="contact-point">where the bow plays</h3>
+<dl class="vocab">
+  <dt>sul ponticello</dt>
+  <dd>Bow near the bridge, for a glassy sound with more upper partials.</dd>
+  <dt>sul tasto</dt>
+  <dd>Bow over the fingerboard, for a soft, flute-like sound.</dd>
+  <dt>flautando</dt>
+  <dd>Bow near the fingerboard but not over it. Many composers use it and <i>sul tasto</i> for the same sound.</dd>
+  <dt>col legno battuto</dt>
+  <dd>The string struck with the wood of the bow.</dd>
+  <dt>col legno tratto</dt>
+  <dd>The wood of the bow drawn across the string.</dd>
+  <dt>ord., nat., norm.</dt>
+  <dd><i>ordinario</i>, <i>naturale</i>, <i>normale</i>: return to ordinary playing after <i>sul pont.</i>, <i>sul tasto</i>, and similar instructions. <i>col legno</i> is cancelled by <i>arco ord.</i></dd>
+</dl>
+
+<h3 id="pizzicato">pizzicato</h3>
+<dl class="vocab">
+  <dt>pizz., arco</dt>
+  <dd>The string plucked with a finger of the right hand, cancelled by <i>arco</i>. The player needs a moment to change between them.</dd>
+  <dt>snap pizzicato, or Bartók pizzicato</dt>
+  <dd>The string pulled up and released so that it snaps against the fingerboard, written with a circle crossed by a vertical stroke above the note.</dd>
+  <dt>left-hand pizzicato</dt>
+  <dd>The string plucked by a finger of the left hand, written with a + above the note.</dd>
+</dl>
+
+<h3 id="mutes">mutes</h3>
+<dl class="vocab">
+  <dt>con sordino, senza sordino</dt>
+  <dd>With mute and without mute. The mute is placed on the bridge, and it softens the sound and changes its color at every dynamic, loud passages included.</dd>
+  <dt>time for the mute</dt>
+  <dd>Players need rests to put a mute on or take it off quietly. Write <i>con sord.</i> first among the technical instructions for a passage, and <i>senza sord.</i> before the first unmuted note.</dd>
+</dl>
+
+<h3 id="stops-divisi">multiple stops and divisi</h3>
+<dl class="vocab">
+  <dt>double stop</dt>
+  <dd>Two notes on adjacent strings played at once. Either note can be open or stopped; on the double bass, only double stops with an open string are practical.</dd>
+  <dt>triple and quadruple stops</dt>
+  <dd>Three or four notes on adjacent strings. Three notes sound together only at <i>mf</i> or louder; quieter triple stops are slightly arpeggiated, and quadruple stops are always arpeggiated. Stops with open strings ring longest.</dd>
+  <dt>divisi, div.</dt>
+  <dd>The section divided into two or more groups, each on its own line. In a section, the outside player of each stand plays the upper note and the inside player the lower.</dd>
+  <dt>non div.</dt>
+  <dd>Every player plays the double stop. Use it only where the part could be divided but shouldn't be.</dd>
+  <dt>unis.</dt>
+  <dd><i>unisono</i>: the section plays one line again, ending a divisi.</dd>
+  <dt>div. a 3, div. a 4</dt>
+  <dd>A triple or quadruple stop, or a three- or four-voice passage, divided among three or four groups.</dd>
+  <dt>div. by desk, la metà</dt>
+  <dd>Division by stand, with each stand on its own line; <i>la metà</i> (half) is half the players, cancelled by <i>tutti</i>.</dd>
+  <dt>notating a divisi</dt>
+  <dd>On one staff with shared stems when the rhythms match; on one staff with stems up for the upper line and down for the lower when the rhythms differ; on two staves when the lines cross often or are rhythmically independent. Write <i>div.</i> where the division starts.</dd>
+</dl>
+
+<h2 id="meeting-2">meeting 2, January 28</h2>
+
+<h3 id="harmonics">harmonics and scordatura</h3>
+<dl class="vocab">
+  <dt>natural harmonic</dt>
+  <dd>A partial of an open string, sounded by touching the string lightly at a node. See <a href="../tools/harmonics.html#natural">natural harmonics</a>.</dd>
+  <dt>artificial harmonic</dt>
+  <dd>A partial of a stopped note: one finger stops the string and another touches it at a node. See <a href="../tools/harmonics.html#artificial">artificial harmonics</a>.</dd>
+  <dt>scordatura</dt>
+  <dd>One or more open strings retuned to other pitches for a piece or a passage.</dd>
+</dl>
+
+<h3 id="registers">strings and registers</h3>
+<p>Each string of an instrument has its own color, and the same pitch on two strings sounds different. A string name over a passage (<i>sul G</i>, <i>sul C</i>) keeps it on that string where the player would otherwise move to a higher one. The <a href="../tools/instruments.html">instrument ranges</a> page has the registers of each instrument and the color of each.</p>
+
+<h3 id="ensemble">the section as an ensemble</h3>
+<dl class="vocab">
+  <dt>foreground, middleground, background</dt>
+  <dd>The layers of a texture by prominence: the line the listener follows, the lines that answer or support it, and the accompaniment.</dd>
+  <dt>melody, countermelody, accompaniment, bass</dt>
+  <dd>The roles a part can have. Any section of the strings can have any of them.</dd>
+  <dt>unison and octave doubling</dt>
+  <dd>Two parts on the same line at the same pitch, or an octave apart.</dd>
+  <dt>cellos and basses</dt>
+  <dd>The basses often read the cello line and sound an octave below it. The cellos can also play the bass line without the basses.</dd>
+  <dt>divided cellos</dt>
+  <dd>Cellos in two groups, one on the bass line and one on another voice.</dd>
+  <dt>voice crossing</dt>
+  <dd>A part moving above or below its neighbor, as when the violas play above the second violins.</dd>
+  <dt>voice splitting</dt>
+  <dd>One line passed between two or more parts.</dd>
+  <dt>homophonic, or chorale-like, texture</dt>
+  <dd>The parts move together in the same rhythm, as chords.</dd>
+</dl>
+
+<h3 id="condensed">orchestrating a condensed score</h3>
+<p>The Sevsay exercises, starting with exercise 6 (Tchaikovsky, <i>Serenade for Strings</i>, first movement), are condensed scores: every line of the original, with its octave doublings, dynamics, articulations, and rhythms, on a few staves in C. The instructions list the instruments. Sevsay's rules for the exercises (pp. 257–259):</p>
+<ul>
+  <li>Use every instrument listed and every line, octave doubling, dynamic, articulation, and rhythm in the condensed score.</li>
+  <li>Change nothing and leave nothing out.</li>
+  <li>Add no lines, notes, or octave doublings.</li>
+  <li>Add no unison doublings unless the instructions allow them.</li>
+  <li>Keep every voice in its register.</li>
+  <li>Choose the techniques yourself: pizzicato, mutes, col legno, and the like aren't in the condensed score.</li>
+  <li>Write the score in Sevsay's order: Violins I, Violins II, Violas, Violoncelli, Double Basses.</li>
+</ul>
+<p>Read the hints before each exercise. For exercise 6 they ask for contrasts between the sections, détaché middle notes in m. 3, triple or quadruple stops in the <i>fff</i> chord of m. 15 (except in the basses), and no doublings beyond those in the condensed score.</p>
+
+<h3 id="score-study">score study: <i>Verklärte Nacht</i></h3>
+<p>Schoenberg's <i>Verklärte Nacht</i>, op. 4 (1899), is a sextet for two violins, two violas, and two cellos, and its performance directions are in German. The terms below are in the score.</p>
+<table>
+  <thead><tr><th>in the score</th><th>meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Geige, Bratsche</td><td>violin, viola</td></tr>
+    <tr><td>mit Dämpfer, ohne Dämpfer</td><td><i>con sord.</i>, <i>senza sord.</i> A footnote has three players muted and three unmuted in the same passage.</td></tr>
+    <tr><td>am Griffbrett</td><td><i>sul tasto</i></td></tr>
+    <tr><td>wieder gewöhnlich</td><td>ordinary playing again, cancelling <i>am Griffbrett</i></td></tr>
+    <tr><td>G-Saite, D-Saite</td><td><i>sul G</i>, <i>sul D</i></td></tr>
+    <tr><td>Flag.</td><td><i>Flageolett</i>: harmonic</td></tr>
+    <tr><td>pizz., arco</td><td>as in Italian</td></tr>
+    <tr><td>Luftpause</td><td>a short breath; a footnote defines Schoenberg's sign for it</td></tr>
+    <tr><td>Sehr langsam</td><td>very slow</td></tr>
+    <tr><td>Etwas bewegter</td><td>somewhat more moving</td></tr>
+    <tr><td>Sehr breit und langsam</td><td>very broad and slow</td></tr>
+    <tr><td>steigernd</td><td>intensifying, often with <i>cresc.</i> and <i>accel.</i></td></tr>
+    <tr><td>beschleunigend</td><td>speeding up</td></tr>
+    <tr><td>zurückhaltend</td><td>holding back, <i>rit.</i></td></tr>
+    <tr><td>zurücktreten</td><td>step back: less prominent than the other parts</td></tr>
+    <tr><td>wieder, immer</td><td>again; always, or more and more</td></tr>
+    <tr><td>zart, sehr zart</td><td>tender, very tender</td></tr>
+    <tr><td>ausdrucksvoll</td><td>expressive, <i>espressivo</i></td></tr>
+    <tr><td>weich und lang</td><td>soft and long</td></tr>
+    <tr><td>leidenschaftlich</td><td>passionate</td></tr>
+    <tr><td>wild</td><td>wild</td></tr>
+  </tbody>
+</table>
+
+<h2 id="reference">reference</h2>
+
+<h3 id="languages">terms in four languages</h3>
+<p>From Sevsay's tables (pp. 639–642) and Adler.</p>
+<table>
+  <thead><tr><th>English</th><th>Italian</th><th>German</th><th>French</th></tr></thead>
+  <tbody>
+    <tr><td>violin</td><td>violino</td><td>Violine, Geige</td><td>violon</td></tr>
+    <tr><td>viola</td><td>viola</td><td>Viola, Bratsche</td><td>alto</td></tr>
+    <tr><td>cello</td><td>violoncello</td><td>Violoncello</td><td>violoncelle</td></tr>
+    <tr><td>double bass</td><td>contrabbasso</td><td>Kontrabass</td><td>contrebasse</td></tr>
+    <tr><td>string</td><td>corda</td><td>Saite</td><td>corde</td></tr>
+    <tr><td>desk, stand</td><td>leggio</td><td>Pult</td><td>pupitre</td></tr>
+    <tr><td>down-bow</td><td>arcata in giù</td><td>Abstrich</td><td>tiré</td></tr>
+    <tr><td>up-bow</td><td>arcata in su</td><td>Aufstrich</td><td>poussé</td></tr>
+    <tr><td>at the frog</td><td>al tallone</td><td>am Frosch</td><td>au talon</td></tr>
+    <tr><td>at the tip</td><td>alla punta d'arco</td><td>an der Spitze</td><td>à la pointe</td></tr>
+    <tr><td>near the bridge</td><td>sul ponticello</td><td>am Steg</td><td>sur le chevalet</td></tr>
+    <tr><td>over the fingerboard</td><td>sul tasto</td><td>am Griffbrett</td><td>sur la touche</td></tr>
+    <tr><td>with the wood</td><td>col legno</td><td>mit Holz</td><td>avec le bois</td></tr>
+    <tr><td>with mute</td><td>con sordino</td><td>mit Dämpfer</td><td>avec sourdine</td></tr>
+    <tr><td>without mute</td><td>senza sordino</td><td>ohne Dämpfer</td><td>sans sourdine</td></tr>
+    <tr><td>take off mutes</td><td>togliere la sordina</td><td>Dämpfer weg</td><td>ôtez les sourdines</td></tr>
+    <tr><td>divided</td><td>divisi</td><td>geteilt</td><td>divisé(e)s</td></tr>
+    <tr><td>not divided</td><td>non divisi</td><td>nicht geteilt</td><td>non divisé(e)s</td></tr>
+    <tr><td>unison</td><td>unisono</td><td>zusammen</td><td>à l'unisson</td></tr>
+    <tr><td>half</td><td>la metà</td><td>die Hälfte</td><td>la moitié</td></tr>
+    <tr><td>solo</td><td>solo</td><td>allein</td><td>seul</td></tr>
+    <tr><td>all</td><td>tutti</td><td>alle</td><td>tous</td></tr>
+    <tr><td>in the ordinary way</td><td>modo ordinario</td><td>gewöhnlich</td><td>mode ordinaire</td></tr>
+  </tbody>
+</table>
+
+<h3 id="readings">readings</h3>
+<p>Page numbers for each topic. Adler and Sevsay are on Canvas.</p>
+<table>
+  <thead><tr><th>topic</th><th>Adler</th><th>Piston</th><th>Sevsay</th><th>Gould</th></tr></thead>
+  <tbody>
+    <tr><td>the family and the section</td><td>7–9</td><td>3–4, 60</td><td>3–6, 32</td><td>393–395</td></tr>
+    <tr><td>the left hand</td><td>10, 14–15</td><td>4–6, 42–47</td><td>7–8, 32–33, 38–40</td><td>396</td></tr>
+    <tr><td>the bow</td><td>16–18</td><td>6–8</td><td>9–14</td><td>401, 405–406</td></tr>
+    <tr><td>bow strokes</td><td>17–30</td><td>8–19, 30–33</td><td>12–19, 33–35</td><td>401–405</td></tr>
+    <tr><td>where the bow plays</td><td>31–33</td><td>20–21</td><td>36–37, 40</td><td>406–408</td></tr>
+    <tr><td>pizzicato</td><td>33–39</td><td>22–27</td><td>41–47</td><td>409–412</td></tr>
+    <tr><td>mutes</td><td>39–40</td><td>34–35</td><td>47</td><td>426</td></tr>
+    <tr><td>multiple stops and divisi</td><td>11–13</td><td>6–7</td><td>19–32</td><td>396–399, 428–430</td></tr>
+    <tr><td>harmonics and scordatura</td><td>40–48</td><td>28–30, 34–36</td><td>48–60</td><td>413–424</td></tr>
+    <tr><td>the instruments one by one</td><td>51–88</td><td>37–110</td><td>3–6</td><td></td></tr>
+    <tr><td>the section as an ensemble</td><td>111–158</td><td>60–63, 70–73, 92, 108</td><td></td><td></td></tr>
+    <tr><td>condensed scores and score order</td><td>159–163</td><td></td><td>257–259</td><td>535–537</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sources">sources</h2>
+<ul>
+  <li>Samuel Adler, <em>The Study of Orchestration</em>, 3rd ed. (W. W. Norton, 2002): chapter 2 on bowed string technique, chapter 3 on each instrument, and chapter 5 on scoring for strings.</li>
+  <li>Elaine Gould, <em>Behind Bars: The Definitive Guide to Music Notation</em> (Faber Music, 2011): string notation, the order and cancelling of technical instructions, and divided strings.</li>
+  <li>Walter Piston, <em>Orchestration</em> (W. W. Norton, 1955): chapters 1 to 5 on the strings.</li>
+  <li>Arnold Schoenberg, <em>Verklärte Nacht</em>, op. 4, for string sextet (1899).</li>
+  <li>Ertuğrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (Cambridge University Press, 2013): chapter 1 on the strings, the guidelines for the exercises, exercise 6, and the multilingual tables.</li>
+</ul>
+
+</main>
+
+</div>
+
+<footer class="handout-footer">
+  <span>composition studio | inés thiebaut</span>
+  <span><a href="https://www.csueastbay.edu/music/index.html" target="_blank" rel="noopener">CSU East Bay</a></span>
+</footer>
+
+<script>
+function trackIndex() {
+  const links = [...document.querySelectorAll('nav.index a')];
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const run = () => {
+    let cur = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 40) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = targets.length - 1;
+    links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  };
+  let queued = false;
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; run(); }); } }, { passive: true });
+  run();
+}
+trackIndex();
+</script>
+</body>
+</html>
