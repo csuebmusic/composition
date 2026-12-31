@@ -9,7 +9,7 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 - Spring break March 29 to April 2: no class April 1.
 - Final exam Thursday, May 13.
 - Fifteen class meetings plus the final.
-- No required textbook. Readings are in Adler, Piston, Sevsay, and Gould, all on Canvas.
+- No required textbook. Readings are in Adler, Piston, Sevsay, Gould, and, for percussion, Solomon, all on Canvas.
 
 ## meetings
 

@@ -20,7 +20,7 @@ A family page has the topics and terms for one instrument family, divided by mee
 - score study: the terms in the module's score, in a table
 - the module's exercises and their hints
 - terms in four languages
-- readings: the Adler, Piston, Sevsay, and Gould pages for each topic
+- readings: the Adler, Piston, Sevsay, and Gould pages for each topic, and Solomon for percussion
 - sources
 
 A family page defines only what the tool pages don't. Registers and register colors are on `tools/instruments.html`; marks, techniques, players, and divisions on `tools/markings.html`; transpositions and wind clefs on `tools/transposition.html`; string harmonics on `tools/harmonics.html`. Where a topic is on one of these pages, the family page points to it in a sentence.
