@@ -37,19 +37,19 @@ Headings are written lowercase in the source, apart from acronyms and proper nou
 
 A page opens with `.title-block`, holding `h1` and `.subtitle`, then an optional `p.lede`. It closes with `footer.handout-footer`: "composition studio | inés thiebaut" on the left, and "CSU East Bay" on the right, linked to the [music department page](https://www.csueastbay.edu/music/index.html).
 
-In the body: `.callout` with a `.callout-label`, `.warn` for a caution, `dl.vocab` for definitions, `ol.steps` for a numbered procedure, and plain tables. All of them live in `assets/style.css`.
+In the body: `.callout` with a `.callout-label`, `.warn` for a caution, `dl.vocab` for definitions, `ol.steps` for a numbered procedure, and plain tables. All of them are in `assets/style.css`.
 
-A long reference page takes `nav.index`: a sticky index in a left column, with `a.group` for each section and `a.sub` for a subsection, that marks the section being read and becomes an inline list at 900px and narrower. Its CSS sits in the page.
+A long reference page has `nav.index`: a sticky index in a left column, with `a.group` for each section and `a.sub` for a subsection, that marks the section being read and becomes an inline list at 900px and narrower. Its CSS is in the page.
 
 ## figures
 
-Analytical and teaching diagrams (form, texture, register and orchestration maps, process) are hand-authored SVG written inline in the page, so the variables resolve. A diagram sits in a `figure` with a `figcaption`. A form diagram takes `figure.form-diagram`.
+Analytical and teaching diagrams (form, texture, register and orchestration maps, process) are hand-authored SVG written inline in the page. A diagram is in a `figure` with a `figcaption`. A form diagram uses `figure.form-diagram`.
 
-A supplied score image sits in `figure.score`, on `--bg` rather than the panel ground.
+A supplied score image is in `figure.score`, on `--bg` rather than the panel ground.
 
 ## structure
 
-Student-facing pages are hand-authored HTML, one file each, linking `assets/style.css` with a `?v=N` query and `assets/favicon.svg`. Bump N whenever the stylesheet changes. Pages are self-contained: no build step, no runtime dependency, no external request. Page-specific CSS sits in a `<style>` block in the page and uses the variables above.
+Student-facing pages are hand-authored HTML, one file each, linking `assets/style.css` with a `?v=N` query and `assets/favicon.svg`. Bump N whenever the stylesheet changes. Pages are self-contained: no build step, no runtime dependency, no external request. Page-specific CSS is in a `<style>` block in the page and uses the variables above.
 
 ## interaction
 
