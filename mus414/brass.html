@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>brass · MUS 414</title>
+  <meta name="description" content="MUS 414 topics and terms for the brass, with readings in Adler, Piston, Sevsay, and Gould.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <style>
+    body { max-width: none; padding-left: 1.5rem; padding-right: 2rem; }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+    .layout > .title-block { grid-column: 2; grid-row: 1; }
+    .layout > nav.index { grid-column: 1; grid-row: 1 / span 2; }
+    .layout > main { grid-column: 2; grid-row: 2; }
+    .layout > .title-block, .layout > main { width: 100%; max-width: 70rem; justify-self: center; }
+    .handout-footer { max-width: 70rem; margin-left: auto; margin-right: auto; }
+    nav.index { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.8rem; line-height: 1.45; padding: 0.2rem 0.8rem 1rem 0; border-right: 1px solid var(--rule-soft); }
+    nav.index .index-title { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 0.6rem; }
+    nav.index a { text-decoration: none; color: var(--ink-soft); display: block; padding: 0.12rem 0 0.12rem 0.6rem; border-left: 2px solid transparent; }
+    nav.index a:hover { color: var(--accent); }
+    nav.index a.group { color: var(--accent); font-weight: 700; margin-top: 0.9rem; }
+    nav.index ul { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+    nav.index a.sub { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-faint); margin-top: 0.45rem; }
+    h3.part { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--ink-soft); border-bottom: 1px solid var(--rule-soft); padding-bottom: 0.3rem; margin: 2.6rem 0 0; }
+    nav.index li { margin: 0; }
+    nav.index a[aria-current="true"] { color: var(--accent-soft); border-left-color: var(--accent); font-weight: 700; }
+    @media (max-width: 900px) {
+      .layout { display: block; }
+      nav.index { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--rule-soft); margin-bottom: 1.5rem; padding-bottom: 0.8rem; }
+      nav.index a { display: inline; padding: 0; border-left: none; }
+      nav.index a.group, nav.index a.sub { display: block; margin-top: 0.7rem; }
+      nav.index ul { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
+      nav.index a[aria-current="true"] { font-weight: 400; color: var(--ink-soft); }
+      nav.index a.group[aria-current="true"] { font-weight: 700; color: var(--accent); }
+    }
+    article.mark { margin: 2.4rem 0 0; }
+    main h2[id], main h3[id], main h4[id], article.mark { scroll-margin-top: 1rem; }
+    article.mark h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    article.mark h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.2rem 0 0.2rem; }
+    article.mark h4 + p { margin-top: 0.2rem; }
+    article.mark table { font-size: 0.9rem; }
+    article.mark td:first-child { white-space: nowrap; }
+
+    main table { font-size: 0.9rem; }
+    main h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.4rem 0 0; }
+    main dl.vocab { margin: 1rem 0 1.6rem; }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+<div class="title-block">
+  <h1>brass</h1>
+  <div class="subtitle">MUS 414, meetings 5 and 6: topics and terms for the brass, with readings.</div>
+</div>
+
+<nav class="index" aria-label="on this page">
+  <p class="index-title">on this page</p>
+  <a class="group" href="#meeting-5">meeting 5, February 18</a>
+  <ul>
+    <li><a href="#parts">the instrument and its parts</a></li>
+    <li><a href="#instruments">the instruments</a></li>
+    <li><a href="#breath">tonguing and breathing</a></li>
+    <li><a href="#techniques">techniques</a></li>
+    <li><a href="#score-study-hindemith">score study: Hindemith</a></li>
+  </ul>
+  <a class="group" href="#meeting-6">meeting 6, February 25</a>
+  <ul>
+    <li><a href="#section">the brass section</a></li>
+    <li><a href="#chords">chords for brass</a></li>
+    <li><a href="#with-winds">brass with winds and strings</a></li>
+    <li><a href="#exercises">exercises 33 and 32</a></li>
+    <li><a href="#score-study-varese">score study: Varèse</a></li>
+  </ul>
+  <a class="group" href="#reference">reference</a>
+  <ul>
+    <li><a href="#languages">terms in four languages</a></li>
+    <li><a href="#readings">readings</a></li>
+    <li><a href="#sources">sources</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<p class="lede">Each term has a short definition and, where one exists, a link to the page that covers it in detail. Ranges and registers are on the <a href="../tools/instruments.html">instrument ranges</a> page, transpositions, clefs, and key signatures on the <a href="../tools/transposition.html#brass">transposition</a> page, and the marks, mutes, and techniques on the <a href="../tools/markings.html#winds-techniques">markings</a> page. Page numbers for each topic are in <a href="#readings">readings</a>.</p>
+
+<h2 id="meeting-5">meeting 5, February 18</h2>
+
+<h3 id="parts">the instrument and its parts</h3>
+<p>A brass instrument is a long tube, coiled, with a mouthpiece at one end and a bell at the other. The player's lips vibrate against the mouthpiece and set the air in the tube vibrating.</p>
+<dl class="vocab">
+  <dt>mouthpiece</dt>
+  <dd>The metal cup the lips buzz against. The trumpet and trombone have a shallow cup, the tuba a deep one, and the horn a funnel. The shallower the cup, the brighter the tone.</dd>
+  <dt>tubing</dt>
+  <dd>Every brass instrument combines cylindrical and conical tubing: the trumpet and trombone are mostly cylindrical, the horn and tuba mostly conical.</dd>
+  <dt>bell</dt>
+  <dd>The flared end of the tube. The trumpet's is long and narrow, the horn's short and wide.</dd>
+  <dt>harmonic series</dt>
+  <dd>The partials of the tube, the pitches it can sound without valves or slide. Tighter lips and faster air sound higher partials, which lie closer together the higher they go.</dd>
+  <dt>pedal tones</dt>
+  <dd>The fundamental of the tube and the notes below it. The trombones and the tuba can play them; the horns and trumpets can't play their fundamental, apart from the B♭ side of the double horn.</dd>
+  <dt>valves</dt>
+  <dd>Each valve adds a length of tubing and lowers the whole harmonic series: the 2nd valve by a half step, the 1st by a whole step, the 3rd (or 1 and 2) by a minor third, 2 and 3 by a major third, 1 and 3 by a fourth, and all three by a tritone. Trumpets usually have piston valves, horns and most tubas rotary valves, and tubas four valves or more.</dd>
+  <dt>slide and positions</dt>
+  <dd>The trombone's U-shaped outer tube slides over the inner one. First position is the slide closed; each of the seven positions is a half step lower than the one before, down to a tritone below first position, the same intervals as the valves.</dd>
+  <dt>F attachment, or trigger</dt>
+  <dd>A valve on the tenor-bass and bass trombones that adds tubing and turns the B♭ trombone into one in F, for the low notes and for passages that would need long slide movements.</dd>
+  <dt>double horn</dt>
+  <dd>A horn in F and a horn in B♭ in one instrument, switched with a thumb valve.</dd>
+  <dt>tuning slide</dt>
+  <dd>A movable loop of tubing for fine tuning: pulled out, it lowers the pitch slightly.</dd>
+  <dt>embouchure</dt>
+  <dd>The position and tension of the lips against the mouthpiece: loose for low notes, firmer for high ones.</dd>
+</dl>
+<p>The natural horns and trumpets, their crooks, and the introduction of valves are under <a href="../tools/transposition.html#history">why instruments transpose</a> on the transposition page.</p>
+
+<h3 id="instruments">the instruments</h3>
+<dl class="vocab">
+  <dt>horn</dt>
+  <dd>The horn in F, usually a double horn. Its funnel mouthpiece and conical tube make the darkest sound of the brass. The orchestral section of four is under <a href="../tools/transposition.html#horns">the four horns</a>.</dd>
+  <dt>trumpet</dt>
+  <dd>The trumpet in B♭ or C, with the smaller trumpets in D and E♭ and the piccolo trumpet in B♭ or A for high parts.</dd>
+  <dt>trumpet in F</dt>
+  <dd>The older, larger valve trumpet of the nineteenth-century orchestra, in <a href="#exercises">exercises 33 and 32</a>.</dd>
+  <dt>cornet, flugelhorn</dt>
+  <dd>Trumpet-sized instruments in B♭ with more conical tubing and a deeper mouthpiece, for a rounder sound. Both are common in bands and jazz.</dd>
+  <dt>trombones</dt>
+  <dd>The alto trombone in E♭, the tenor trombone in B♭, and the bass trombone, usually a B♭ trombone with F and further attachments. The usual orchestral section is two tenors and a bass.</dd>
+  <dt>tuba</dt>
+  <dd>The bass of the brass, in F, E♭, C, or B♭, non-transposing. Orchestras use one tuba.</dd>
+  <dt>euphonium, Wagner tuba, bass trumpet</dt>
+  <dd>The euphonium is a tenor tuba, common in bands. The Wagner tubas are horns in tuba shape, played by the horn section with horn mouthpieces. The bass trumpet is a trumpet an octave or so lower, in Wagner's <i>Ring</i> and some later scores.</dd>
+</dl>
+
+<h3 id="breath">tonguing and breathing</h3>
+<p>Tonguing, slurs, and double and triple tonguing work as on the woodwinds and are under <a href="../tools/markings.html#articulation">articulation</a> on the markings page.</p>
+<dl class="vocab">
+  <dt>rests</dt>
+  <dd>Brass players use more air than woodwind players, and their lips tire. Give them frequent rests, and fewer notes to a breath in a loud, slow passage.</dd>
+  <dt>attacks at the extremes</dt>
+  <dd>Very low notes need a loose embouchure and speak slowly; very high notes are hard to attack softly or articulate lightly.</dd>
+</dl>
+
+<h3 id="techniques">techniques</h3>
+<p>Mutes, hand-stopping and <i>cuivré</i>, flutter-tonguing, valve tremolos, half-valve glissandos, bells up, and rips, falls, and doits are under <a href="../tools/markings.html#winds-techniques">woodwinds and brass</a> on the markings page.</p>
+<dl class="vocab">
+  <dt>trills</dt>
+  <dd>Valve trills on the horn, trumpet, and tuba, and lip trills between neighboring partials, which are the only trills on the trombone. Trills that need more than one valve are harder, and tremolos a third or wider are risky.</dd>
+  <dt>lip glissando</dt>
+  <dd>A slur across the harmonic series, sounding the partials in between. It's easier upward and in the high register, where the partials are close together.</dd>
+  <dt>slide glissando</dt>
+  <dd>A continuous slide on the trombone, possible only between notes on the same partial, within the tritone of the slide. Over a wider interval the player combines the slide with a lip glissando.</dd>
+  <dt>stopped notes</dt>
+  <dd>On the horn, the hand pushed fully into the bell: a quiet, nasal, slightly cutting sound. A stopped note sounds a half step high, and the player fingers it a half step lower. Write the pitch you want.</dd>
+  <dt>echo horn</dt>
+  <dd>A very quiet horn sound, as if from a distance. It sounds flat, and the player corrects it.</dd>
+</dl>
+
+<h3 id="score-study-hindemith">score study: Hindemith</h3>
+<p>Hindemith wrote <i>Morgenmusik</i>, the first part of <i>Plöner Musiktag</i>, in 1932 for a music festival at a school in Plön, "to be played by brass players on a tower." The score is in four parts for any brass the group has: trumpets or flugelhorns on the two upper staves, horns and trombones on the two lower, and a tuba ad lib. doubling the lowest part an octave below. The parts are written at concert pitch, and the players choose the instrumentation and transpose their own parts. The terms below are in the score.</p>
+<table>
+  <thead><tr><th>in the score</th><th>meaning</th></tr></thead>
+  <tbody>
+    <tr><td>von Blechbläsern auf einem Turm aufzuführen</td><td>to be played by brass players on a tower</td></tr>
+    <tr><td>Trompeten, Flügelhörner usw.</td><td>trumpets, flugelhorns, and so on</td></tr>
+    <tr><td>Hörner und Posaunen</td><td>horns and trombones</td></tr>
+    <tr><td>können in der unteren Oktave durch Tuba verstärkt werden</td><td>can be doubled an octave below by tuba</td></tr>
+    <tr><td>Mäßig bewegt</td><td>moderately moving</td></tr>
+    <tr><td>Lied. Langsame Viertel</td><td>song: slow quarter notes</td></tr>
+    <tr><td>Bewegt</td><td>moving, lively</td></tr>
+    <tr><td>Wird zweimal gespielt</td><td>played twice</td></tr>
+    <tr><td>etwa</td><td>about, before a metronome mark</td></tr>
+  </tbody>
+</table>
+
+<h2 id="meeting-6">meeting 6, February 25</h2>
+
+<h3 id="section">the brass section</h3>
+<dl class="vocab">
+  <dt>the Classical section</dt>
+  <dd>Two horns, often with two trumpets and timpani, and in some works only in the outer movements. Trombones became regular members of the symphony orchestra with Beethoven.</dd>
+  <dt>the Romantic section</dt>
+  <dd>Four horns, two or three trumpets, three trombones, and a tuba, the usual brass section today. Late-Romantic scores use more: eight horns in Wagner's <i>Ring</i> and Mahler's Sixth Symphony.</dd>
+  <dt>score order</dt>
+  <dd>Horns, trumpets, trombones, tuba, below the woodwinds. The horns are above the trumpets, though the trumpets sound higher.</dd>
+  <dt>key signatures and clefs</dt>
+  <dd>Each instrument's clefs, and which parts have key signatures, are under <a href="../tools/transposition.html#brass">brass</a> on the transposition page.</dd>
+</dl>
+
+<h3 id="chords">chords for brass</h3>
+<dl class="vocab">
+  <dt>voicing</dt>
+  <dd>The four ways of voicing chords for woodwind pairs, juxtaposed, interlocked, enclosed, and overlapped, are on the <a href="woodwinds.html#chords">woodwinds page</a> and apply to the brass too.</dd>
+  <dt>doubling</dt>
+  <dd>Four horns, three trumpets, three trombones, and a tuba make eleven notes, so a four-note chord for full brass doubles most of its notes.</dd>
+  <dt>dynamics and spacing</dt>
+  <dd>A chord that balances at one dynamic may not at another: the spacing and doubling of a loud brass chord differ from those of a soft one.</dd>
+  <dt>the brass choir</dt>
+  <dd>The brass alone in chords, as in tower music and chorales, or doubling the strings and woodwinds in a homophonic tutti.</dd>
+</dl>
+
+<h3 id="with-winds">brass with winds and strings</h3>
+<dl class="vocab">
+  <dt>balance</dt>
+  <dd>At full strength the brass cover the rest of the orchestra, and they can't play as softly as the strings and woodwinds. Sevsay's rough guide to balance is under <a href="../tools/markings.html#dynamic-marks">dynamic marks</a> on the markings page.</dd>
+  <dt>horns with woodwinds</dt>
+  <dd>The horns blend with the woodwinds and often join them, as in the wind quintet (see the <a href="woodwinds.html#section">woodwind section</a>).</dd>
+  <dt>brass as melody</dt>
+  <dd>A solo brass instrument, or the brass in unison or octaves, presenting a melody over the rest of the orchestra.</dd>
+</dl>
+
+<h3 id="exercises">exercises 33 and 32</h3>
+<p>Sevsay's rules for condensed scores, on the <a href="strings.html#condensed">strings page</a>, apply to both exercises, including the full score order and transposing while scoring. Both have trumpets in F, written in treble clef a fourth lower than they sound.</p>
+<ul>
+  <li>Exercise 33, due February 25: Tchaikovsky, Symphony No. 4, third movement, for horns I–IV in F, trumpets I–II in F, trombones I–III (alto, tenor, and bass), and timpani in D and A. The hints ask for every wind instrument throughout and a moderate color contrast between the functions. The condensed score doesn't show the unison doublings: add them where they're needed.</li>
+  <li>Exercise 32, due March 4: Tchaikovsky, Symphony No. 4, first movement, for flutes, oboes, clarinets in B♭, bassoons, horns I–IV in F, trumpets I–II in F, trombones I–III, and tuba, with a timpano and strings. The hints ask for every wind instrument throughout and a color contrast between the melody and the harmony. The unison doublings aren't shown, except in the last tutti chord.</li>
+</ul>
+
+<h3 id="score-study-varese">score study: Varèse</h3>
+<p>Varèse's <i>Octandre</i> (1923), in Chou Wen-chung's revision (1980), is for flute (doubling piccolo), oboe, clarinet in B♭ and E♭, bassoon, horn in F, trumpet in C, trombone, and double bass. Its directions are in French. The terms below are in the score.</p>
+<table>
+  <thead><tr><th>in the score</th><th>meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Pte Fl., Hb., Cl. Mib, Cor, Tpt., Trbn., C.bsse</td><td>piccolo, oboe, E♭ clarinet, horn, trumpet, trombone, double bass</td></tr>
+    <tr><td>prenez petite flûte, clarinette en mib, grande flûte</td><td>change to piccolo, E♭ clarinet, flute</td></tr>
+    <tr><td>bouché, ouvert</td><td>horn stopped, open</td></tr>
+    <tr><td>cuivrez chaque note</td><td>make each note brassy</td></tr>
+    <tr><td>sans sourd., ôtez vivement sourd.</td><td>without mute; take the mute off quickly (with a footnote for the trombonist)</td></tr>
+    <tr><td>pavillon en l'air</td><td>bell up</td></tr>
+    <tr><td>flatterzunge</td><td>flutter-tonguing</td></tr>
+    <tr><td>sur le chevalet, pos. nat.</td><td>double bass on the bridge; ordinary position</td></tr>
+    <tr><td>harmonique sonne à l'8ve écrite</td><td>the harmonic sounds at the written octave</td></tr>
+    <tr><td>Assez lent; Lourd et sauvage</td><td>fairly slow; heavy and wild</td></tr>
+    <tr><td>Très vif et nerveux; Animé et jubilatoire</td><td>very fast and nervous; lively and jubilant</td></tr>
+    <tr><td>très scandé, très déclamé</td><td>strongly accented in rhythm; very declaimed</td></tr>
+    <tr><td>chaud et lourd, en dehors</td><td>warm and heavy, brought out</td></tr>
+    <tr><td>au même plan que</td><td>at the same level as</td></tr>
+    <tr><td>soutenu, mordant, très sec</td><td>sustained; biting; very dry</td></tr>
+    <tr><td>morendo; enchaînez</td><td>dying away; go straight on</td></tr>
+  </tbody>
+</table>
+
+<h2 id="reference">reference</h2>
+
+<h3 id="languages">terms in four languages</h3>
+<p>From Sevsay's tables (pp. 639–642), Adler, and Piston.</p>
+<table>
+  <thead><tr><th>English</th><th>Italian</th><th>German</th><th>French</th></tr></thead>
+  <tbody>
+    <tr><td>horn</td><td>corno</td><td>Horn</td><td>cor</td></tr>
+    <tr><td>trumpet</td><td>tromba</td><td>Trompete</td><td>trompette</td></tr>
+    <tr><td>trombone</td><td>trombone</td><td>Posaune</td><td>trombone</td></tr>
+    <tr><td>tuba</td><td>tuba</td><td>Tuba</td><td>tuba</td></tr>
+    <tr><td>flugelhorn</td><td>flicorno</td><td>Flügelhorn</td><td>bugle</td></tr>
+    <tr><td>stopped</td><td>chiuso</td><td>gestopft</td><td>bouché</td></tr>
+    <tr><td>open</td><td>aperto</td><td>offen</td><td>ouvert</td></tr>
+    <tr><td>brassy</td><td>suono metallico</td><td>schmetternd</td><td>cuivré</td></tr>
+    <tr><td>with mute</td><td>con sordino</td><td>mit Dämpfer</td><td>avec sourdine</td></tr>
+    <tr><td>bells up</td><td>campana in aria, campana alta</td><td>Schalltrichter auf</td><td>pavillon en l'air</td></tr>
+  </tbody>
+</table>
+
+<h3 id="readings">readings</h3>
+<p>Page numbers for each topic. All four books are on Canvas.</p>
+<table>
+  <thead><tr><th>topic</th><th>Adler</th><th>Piston</th><th>Sevsay</th><th>Gould</th></tr></thead>
+  <tbody>
+    <tr><td>the instrument and its parts</td><td>297–303, 315, 341–344</td><td>206–215, 232–235, 268–271</td><td>88–89, 94–97, 103–106</td><td></td></tr>
+    <tr><td>the instruments</td><td>312–356</td><td>224–295</td><td>96–116</td><td>260–262</td></tr>
+    <tr><td>tonguing and breathing</td><td>304–305</td><td>216–221</td><td>118–121</td><td></td></tr>
+    <tr><td>techniques</td><td>306–310, 322–325</td><td>222, 234–240, 256–259, 274–277</td><td>97, 107, 122–127</td><td>263–267</td></tr>
+    <tr><td>the brass section</td><td>296–297, 363</td><td>206–208</td><td>89–91</td><td>263</td></tr>
+    <tr><td>chords for brass</td><td>363–374</td><td>244</td><td></td><td></td></tr>
+    <tr><td>brass with winds and strings</td><td>296, 366–391</td><td>240, 276–279</td><td></td><td></td></tr>
+    <tr><td>exercises 33 and 32</td><td></td><td></td><td>257–259, 326–327</td><td></td></tr>
+  </tbody>
+</table>
+
+<h2 id="sources">sources</h2>
+<ul>
+  <li>Samuel Adler, <em>The Study of Orchestration</em>, 3rd ed. (W. W. Norton, 2002): chapter 9 on the brass section, chapter 10 on each brass instrument, and chapter 11 on scoring for brass and for brass with strings and winds.</li>
+  <li>Elaine Gould, <em>Behind Bars: The Definitive Guide to Music Notation</em> (Faber Music, 2011): brass clefs, transpositions, key signatures, mutes, and techniques.</li>
+  <li>Paul Hindemith, <em>Morgenmusik</em>, from <em>Plöner Musiktag</em> (1932).</li>
+  <li>Walter Piston, <em>Orchestration</em> (W. W. Norton, 1955): chapters 11 to 15 on the brass.</li>
+  <li>Ertuğrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (Cambridge University Press, 2013): chapter 2 on the brass and their techniques; exercises 32 and 33; the multilingual tables.</li>
+  <li>Edgard Varèse, <em>Octandre</em> (1923), revised by Chou Wen-chung (Ricordi, 1980).</li>
+</ul>
+
+</main>
+
+</div>
+
+<footer class="handout-footer">
+  <span>composition studio | inés thiebaut</span>
+  <span><a href="https://www.csueastbay.edu/music/index.html" target="_blank" rel="noopener">CSU East Bay</a></span>
+</footer>
+
+<script>
+function trackIndex() {
+  const links = [...document.querySelectorAll('nav.index a')];
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const run = () => {
+    let cur = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 40) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = targets.length - 1;
+    links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  };
+  let queued = false;
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; run(); }); } }, { passive: true });
+  run();
+}
+trackIndex();
+</script>
+</body>
+</html>
