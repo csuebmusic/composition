@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>piano, harp, and percussion · MUS 414</title>
+  <meta name="description" content="MUS 414 topics and terms for the piano, harp, and percussion, with readings in Adler, Piston, Sevsay, and Gould.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <style>
+    body { max-width: none; padding-left: 1.5rem; padding-right: 2rem; }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+    .layout > .title-block { grid-column: 2; grid-row: 1; }
+    .layout > nav.index { grid-column: 1; grid-row: 1 / span 2; }
+    .layout > main { grid-column: 2; grid-row: 2; }
+    .layout > .title-block, .layout > main { width: 100%; max-width: 70rem; justify-self: center; }
+    .handout-footer { max-width: 70rem; margin-left: auto; margin-right: auto; }
+    nav.index { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.8rem; line-height: 1.45; padding: 0.2rem 0.8rem 1rem 0; border-right: 1px solid var(--rule-soft); }
+    nav.index .index-title { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 0.6rem; }
+    nav.index a { text-decoration: none; color: var(--ink-soft); display: block; padding: 0.12rem 0 0.12rem 0.6rem; border-left: 2px solid transparent; }
+    nav.index a:hover { color: var(--accent); }
+    nav.index a.group { color: var(--accent); font-weight: 700; margin-top: 0.9rem; }
+    nav.index ul { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+    nav.index a.sub { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-faint); margin-top: 0.45rem; }
+    h3.part { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--ink-soft); border-bottom: 1px solid var(--rule-soft); padding-bottom: 0.3rem; margin: 2.6rem 0 0; }
+    nav.index li { margin: 0; }
+    nav.index a[aria-current="true"] { color: var(--accent-soft); border-left-color: var(--accent); font-weight: 700; }
+    @media (max-width: 900px) {
+      .layout { display: block; }
+      nav.index { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--rule-soft); margin-bottom: 1.5rem; padding-bottom: 0.8rem; }
+      nav.index a { display: inline; padding: 0; border-left: none; }
+      nav.index a.group, nav.index a.sub { display: block; margin-top: 0.7rem; }
+      nav.index ul { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
+      nav.index a[aria-current="true"] { font-weight: 400; color: var(--ink-soft); }
+      nav.index a.group[aria-current="true"] { font-weight: 700; color: var(--accent); }
+    }
+    article.mark { margin: 2.4rem 0 0; }
+    main h2[id], main h3[id], main h4[id], article.mark { scroll-margin-top: 1rem; }
+    article.mark h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    article.mark h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.2rem 0 0.2rem; }
+    article.mark h4 + p { margin-top: 0.2rem; }
+    article.mark table { font-size: 0.9rem; }
+    article.mark td:first-child { white-space: nowrap; }
+
+    main table { font-size: 0.9rem; }
+    main h4 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: 1.4rem 0 0; }
+    main dl.vocab { margin: 1rem 0 1.6rem; }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+<div class="title-block">
+  <h1>piano, harp, and percussion</h1>
+  <div class="subtitle">MUS 414, meetings 9 and 10: topics and terms for the piano, harp, and percussion, with readings.</div>
+</div>
+
+<nav class="index" aria-label="on this page">
+  <p class="index-title">on this page</p>
+  <a class="group" href="#meeting-9">meeting 9, March 18</a>
+  <ul>
+    <li><a href="#piano-parts">the piano and its parts</a></li>
+    <li><a href="#piano-writing">writing for the piano</a></li>
+    <li><a href="#keyboards">the celesta and other keyboards</a></li>
+    <li><a href="#harp-parts">the harp and its parts</a></li>
+    <li><a href="#harp-writing">writing for the harp</a></li>
+    <li><a href="#ensemble">piano and harp in the ensemble</a></li>
+    <li><a href="#score-study-harvey">score study: Harvey</a></li>
+  </ul>
+  <a class="group" href="#meeting-10">meeting 10, March 25</a>
+  <ul>
+    <li><a href="#percussion-parts">percussion and its parts</a></li>
+    <li><a href="#instruments">the instruments</a></li>
+    <li><a href="#timpani">the timpani</a></li>
+    <li><a href="#players">the players</a></li>
+    <li><a href="#notation">notating percussion</a></li>
+    <li><a href="#score-study-saariaho">score study: Saariaho</a></li>
+  </ul>
+  <a class="group" href="#reference">reference</a>
+  <ul>
+    <li><a href="#languages">terms in four languages</a></li>
+    <li><a href="#readings">readings</a></li>
+    <li><a href="#sources">sources</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<p class="lede">Each term has a short definition and, where one exists, a link to the page that covers it in detail. Ranges, registers, the sizes of the pitched percussion, and which instruments sound an octave or two above the written note are on the <a href="../tools/instruments.html">instrument ranges</a> page. Piano pedaling, clusters, and playing inside the piano, the harp pedals and techniques, and the percussion marks are on the <a href="../tools/markings.html#percussion-techniques">markings</a> page. Page numbers for each topic are in <a href="#readings">readings</a>.</p>
+
+<h2 id="meeting-9">meeting 9, March 18</h2>
+
+<h3 id="piano-parts">the instrument and its parts: the piano</h3>
+<p>A key moves a felt hammer, which strikes the strings and falls back. The string goes on sounding until a damper comes down on it, when the key is released.</p>
+<dl class="vocab">
+  <dt>grand and upright</dt>
+  <dd>The grand has horizontal strings under a lid; the upright has vertical strings in a tall case. The orchestral piano is a concert grand, about nine feet long.</dd>
+  <dt>strings</dt>
+  <dd>The lowest notes, up to about F1, have one string each and the notes from there to G2 two, all wound with metal; from G2 up each note has three.</dd>
+  <dt>hammers</dt>
+  <dd>Felt-covered heads that strike the strings when a key goes down.</dd>
+  <dt>dampers</dt>
+  <dd>Felt pads that lie on the strings and stop them when the key comes up. The highest strings have none and ring until they die away.</dd>
+  <dt>damper pedal</dt>
+  <dd>The right pedal, also called the sustain pedal: it lifts every damper, and the strings ring after the keys are released.</dd>
+  <dt>sostenuto pedal</dt>
+  <dd>The middle pedal: it holds up only the dampers of the keys down when it's pressed, and the notes played after it are unaffected. Older pianos, many European pianos, and most uprights don't have one.</dd>
+  <dt>una corda pedal</dt>
+  <dd>The left pedal, the soft pedal. On a grand it shifts the hammers to strike one or two of the strings for each note in place of two or three; on an upright it moves the hammers closer to the strings.</dd>
+</dl>
+<p>How to notate each pedal is under <a href="../tools/markings.html#piano-techniques">piano</a> on the markings page.</p>
+
+<h3 id="piano-writing">writing for the piano</h3>
+<dl class="vocab">
+  <dt>two staves</dt>
+  <dd>A piano part is a braced pair of staves, usually treble above and bass below, and either can change clef. The staves show which hand plays which notes: the right hand on the upper staff, the left on the lower, with <i>r.h.</i> or <i>l.h.</i> where a hand plays notes on the other staff.</dd>
+  <dt>part-writing</dt>
+  <dd>Notes in rhythmic unison share a stem. A line with its own rhythm, articulation, or dynamics gets its own stem direction.</dd>
+  <dt>clusters</dt>
+  <dd>A group of adjacent keys pressed together, with fingers, palm, fist, or forearm. The notation is under <a href="../tools/markings.html#piano-techniques">clusters</a> on the markings page.</dd>
+  <dt>inside the piano</dt>
+  <dd>Plucking, striking, scraping, or muting the strings by hand or with a beater. Most of these need a grand piano, and the pianist marks the strings in advance to find them. The instructions are under <a href="../tools/markings.html#piano-techniques">inside the piano</a> on the markings page.</dd>
+  <dt>prepared piano</dt>
+  <dd>Nails, bolts, or other objects placed between or on the strings before the piece. The preparations are listed at the start of the score.</dd>
+  <dt>silently depressed keys</dt>
+  <dd>Keys pressed without sounding, written with diamond noteheads. Their strings are free to ring in sympathy with notes played over them.</dd>
+</dl>
+
+<h3 id="keyboards">the celesta and other keyboards</h3>
+<p>The orchestra's pianist also plays the celesta and the harpsichord. Percussionists know the keyboard but usually aren't asked to play these instruments.</p>
+<dl class="vocab">
+  <dt>celesta</dt>
+  <dd>A small keyboard instrument in which felt hammers strike steel bars over wooden resonators. It sounds like a soft glockenspiel, is covered easily by other instruments, and can't play a true short staccato. It has a damper pedal and sounds an octave higher than written.</dd>
+  <dt>harpsichord</dt>
+  <dd>A keyboard instrument whose strings are plucked by quills or leather plectra. Stops, worked by pedals or hand levers, change its registration. It's easily covered: write for it alone or with soft instruments.</dd>
+  <dt>organ</dt>
+  <dd>A keyboard instrument of pipes, with one or more keyboards for the hands, called manuals, a pedal keyboard for the feet, and stops that select the ranks of pipes. The choice of stops is the registration.</dd>
+</dl>
+
+<h3 id="harp-parts">the instrument and its parts: the harp</h3>
+<p>The modern orchestral harp is the double-action pedal harp. Its strings run from the soundboard up to the neck, and seven pedals at the base change their pitch.</p>
+<dl class="vocab">
+  <dt>strings</dt>
+  <dd>Forty-seven strings, tuned to the scale of C♭ major with all the pedals up. The lowest are wound with wire; the rest are gut or nylon. The C strings are red and the F strings dark blue or black, and the harpist finds the strings by these colors.</dd>
+  <dt>soundboard</dt>
+  <dd>The board at the bottom of the strings, on the body of the harp, that amplifies their sound. Plucking near it is <i>près de la table</i>.</dd>
+  <dt>neck and column</dt>
+  <dd>The neck is the curved top, which holds the tuning pins and the pedal mechanism; the column, or pillar, is the upright between the neck and the base, with the wires from the pedals inside it.</dd>
+  <dt>tuning pins and key</dt>
+  <dd>Each string is wound on a pin in the neck and tuned with a key.</dd>
+  <dt>pedals</dt>
+  <dd>Seven pedals, one for each note name, each with three positions: up for flat, the middle notch for natural, the lowest for sharp. A pedal changes that note in every octave. Which foot works each pedal, and the notation, are under <a href="../tools/markings.html#harp-techniques">harp</a> on the markings page.</dd>
+  <dt>discs</dt>
+  <dd>The two discs at the top of each string, turned by its pedal: each one stops the string and raises it a half step.</dd>
+  <dt>playing position</dt>
+  <dd>The harpist sits with the harp tilted back against the right shoulder, between the knees, and plucks with the thumb and first three fingers of each hand. The little finger isn't used. The left hand reaches the lowest strings more easily than the right.</dd>
+</dl>
+
+<h3 id="harp-writing">writing for the harp</h3>
+<dl class="vocab">
+  <dt>two staves</dt>
+  <dd>Harp music is on two staves, like piano music, usually the right hand on the upper and the left on the lower.</dd>
+  <dt>one pitch per note name</dt>
+  <dd>Every string with the same note name has the same accidental at any moment: the harp can't play C♮ in one octave and C♯ in another.</dd>
+  <dt>enharmonic spelling</dt>
+  <dd>Two neighboring strings tuned to the same pitch, such as B♯ and C♮. It solves a passage that needs both F and F♯ (spell one of them E♯ or G♭), makes a repeated note clearer on two strings than on one, and fills a glissando with the notes of one chord. D♮, G♮, and A♮ have no enharmonic string.</dd>
+  <dt>pedal changes</dt>
+  <dd>A pedal changes where its strings aren't sounding, and one foot can't move two pedals at once. Very chromatic music is better divided between two harps or rewritten with fewer changes.</dd>
+  <dt>chords</dt>
+  <dd>Up to four notes in each hand, with three-note chords the most effective, and a hand can reach about a tenth. Chords are rolled slightly from the bottom up unless marked; the signs are under <a href="../tools/markings.html#arpeggios">arpeggiated chords</a> on the markings page.</dd>
+  <dt>arpeggios</dt>
+  <dd>Arpeggios usually alternate the hands. They sound best in the middle register and with fewer notes.</dd>
+  <dt>glissando</dt>
+  <dd>A sweep across the strings, sounding every string in the range. The pedal setting decides which pitches are heard. An average glissando crosses the whole harp in about a second.</dd>
+  <dt>harmonics</dt>
+  <dd>The octave harmonic, played by touching the middle of the string and plucking it. It's soft and best in the middle of the range. The left hand can play two or three at once, the right only one.</dd>
+  <dt>damping</dt>
+  <dd>Harp notes ring until they're stopped. In the low and middle registers they ring a long time; the top register dies away quickly.</dd>
+  <dt>trills and tremolos</dt>
+  <dd>Slow on the harp, and weak in a full orchestra. A trill or a single-pitch tremolo is clearest on two strings tuned to the same pitch, played by alternating hands. <i>Bisbigliando</i>, the harp's soft tremolo, is under <a href="../tools/markings.html#harp-techniques">harp</a> on the markings page.</dd>
+  <dt>register</dt>
+  <dd>The top register has short strings, little sustain, and a narrow dynamic range: a fortissimo there is about a mezzo forte in the middle.</dd>
+</dl>
+
+<h3 id="ensemble">piano and harp in the ensemble</h3>
+<dl class="vocab">
+  <dt>the piano doubling</dt>
+  <dd>In the orchestra the piano is most often a doubling instrument, giving an edge to the attack of strings, winds, or percussion, usually in its outer registers. Moving lines and short notes suit it better than sustained ones.</dd>
+  <dt>the piano as percussion</dt>
+  <dd>The piano with or in place of xylophone, marimba, or vibraphone, and its lowest notes with timpani or bass drum.</dd>
+  <dt>the piano in place of the harp</dt>
+  <dd>Arpeggios in a loud passage that would cover a harp, or harp-like figuration without the harp's sound.</dd>
+  <dt>two harps</dt>
+  <dd>Most orchestras have two harpists. A second harp adds volume and divides the pedal changes of chromatic music.</dd>
+  <dt>the celesta doubling</dt>
+  <dd>The celesta in soft passages, doubling flutes, harp, piano, or strings.</dd>
+  <dt>score order</dt>
+  <dd>The harp, celesta, and piano are below the percussion and above the strings. Gould and Adler put the harp above the keyboards; Sevsay puts the celesta, the piano, and then the harp (see <a href="strings.html#condensed">condensed scores</a> on the strings page). Gould gives no standard order, and an instrument's staff can be put next to the instruments it plays with most.</dd>
+</dl>
+
+<h3 id="score-study-harvey">score study: Harvey</h3>
+<p>Jonathan Harvey's <i>Valley of Aosta</i> for thirteen players, first performed in 1989, after Turner's painting <i>Valley of Aosta: Snowstorm, Avalanche and Thunderstorm</i>, has flute, oboe, soprano saxophone, trumpet, one percussionist, two Yamaha DX7 II synthesizers, two harps, piano, and string quartet. The second harp and one synthesizer are tuned a quarter tone sharp. The percussionist has three suspended cymbals, small gong, two bongos, two congas, tom-tom, two wood blocks, whip, marimba, vibraphone, and glockenspiel. The score order is percussion, synthesizers, harps, and piano, between the trumpet and the strings. The terms below are in the score.</p>
+<table>
+  <thead><tr><th>in the score</th><th>meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Hp. 2 ¼ tone sharp</td><td>second harp, tuned a quarter tone sharp</td></tr>
+    <tr><td>↑, ↓</td><td>raise or lower the pitch by a quarter tone</td></tr>
+    <tr><td>▲</td><td>the highest possible note</td></tr>
+    <tr><td>white note, black note, chromatic clusters</td><td>clusters of white keys, black keys, or all the keys, each with its own sign in the performance notes</td></tr>
+    <tr><td>arpeggiandos are always to be played before the beat</td><td>chords are spread before the beat</td></tr>
+    <tr><td>table</td><td>harp: <i>près de la table</i>, plucked near the soundboard</td></tr>
+    <tr><td>norm., nat.</td><td>back to the ordinary way of playing</td></tr>
+    <tr><td>arraché</td><td>harp: "torn off," a strong, snapped pluck</td></tr>
+    <tr><td>move A and F pedals at random</td><td>harp: change those pedals during a glissando, so the pitches shift as the hand sweeps</td></tr>
+    <tr><td>very fast bisbigliando quasi gliss.</td><td>piano: a very fast, quiet tremolo between the hands, nearly a glissando</td></tr>
+    <tr><td>stopped near end of wires (gong-like sound)</td><td>piano: a finger stops the string near its end while the key is played</td></tr>
+    <tr><td>gliss. white, gliss. black</td><td>vibraphone: a glissando on the natural bars, then on the accidentals</td></tr>
+    <tr><td>Mar. (hard sticks), wood sticks</td><td>marimba with hard mallets; wooden sticks</td></tr>
+    <tr><td>Siz. cym., Med. cym., Lge. cym.</td><td>sizzle, medium, and large suspended cymbals</td></tr>
+    <tr><td>scrape</td><td>draw a beater across the cymbal</td></tr>
+    <tr><td>l.v.</td><td><i>laissez vibrer</i>: let it ring</td></tr>
+    <tr><td>depress silently and hold with pedal (volume at zero)</td><td>synthesizer: hold the keys with the sustain pedal, silent</td></tr>
+    <tr><td>(approx. pitches)</td><td>approximate pitches</td></tr>
+  </tbody>
+</table>
+
+<h2 id="meeting-10">meeting 10, March 25</h2>
+
+<h3 id="percussion-parts">the instrument and its parts: percussion</h3>
+<p>Percussion is a collection of very different instruments. The books group them in two ways: by whether they have a definite pitch, and by what vibrates. Solomon groups them by material: keyboard percussion, drums, metal, wood, and the rest.</p>
+<dl class="vocab">
+  <dt>definite and indefinite pitch</dt>
+  <dd>Timpani and the keyboard percussion have a pitch that can be written on a staff; drums, cymbals, and most other percussion don't, and are written on a percussion staff. The line between them isn't sharp: the pitched percussion have strong inharmonic partials, and the unpitched ones blend with the harmony around them.</dd>
+  <dt>idiophone</dt>
+  <dd>An instrument whose own body vibrates, such as a cymbal, triangle, wood block, or the bars of a xylophone.</dd>
+  <dt>membranophone</dt>
+  <dd>An instrument with a skin, or head, stretched over a shell: every drum.</dd>
+  <dt>head</dt>
+  <dd>The skin or plastic membrane of a drum. The top head is the batter head, the one struck; on a two-headed drum the bottom head vibrates with it.</dd>
+  <dt>shell and rim</dt>
+  <dd>The body of the drum and the hoop that holds the head. Both can be struck for a different sound.</dd>
+  <dt>bar and resonator</dt>
+  <dd>The keyboard percussion have a bar for each note, laid out like a piano keyboard. Under each bar of the marimba, vibraphone, xylophone, and some glockenspiels hangs a tube closed at one end and tuned to the bar, which makes the note louder and fuller.</dd>
+  <dt>stick, mallet, beater</dt>
+  <dd>All three mean what the player holds. A stick is a drumstick, with a wooden tip; a mallet has a head of yarn, cord, rubber, plastic, wood, or felt on a thin shaft; beater is the usual word for tam-tam, gong, bass drum, and triangle. Larger instruments need larger, softer beaters. When to name one, and how, is under <a href="../tools/markings.html#percussion-techniques">sticks and mallets</a> on the markings page.</dd>
+  <dt>two mallets and four</dt>
+  <dd>A percussionist holds up to four mallets, two in each hand, and plays four notes at once at most. Two mallets are faster than four.</dd>
+</dl>
+
+<h3 id="instruments">the instruments</h3>
+<p>The ranges and sizes of the timpani and the keyboard percussion are on the <a href="../tools/instruments.html">instrument ranges</a> page.</p>
+<dl class="vocab">
+  <dt>marimba</dt>
+  <dd>Wooden bars with resonators, usually played with yarn mallets, and covered easily in an orchestra. Sizes run from four octaves to five; give the range in the instrument list.</dd>
+  <dt>xylophone</dt>
+  <dd>Wooden bars, played with hard mallets, and heard through an ensemble.</dd>
+  <dt>vibraphone</dt>
+  <dd>Metal bars with resonators and a damper pedal. A motor turns discs in the resonators and pulses the sound; write <i>motor on</i>, at a speed, or <i>motor off</i>. Without an instruction the motor is off.</dd>
+  <dt>glockenspiel</dt>
+  <dd>Small steel bars, played with hard mallets, and heard through an ensemble. Americans also call it orchestra bells, and the British use bells for tubular bells; write glockenspiel.</dd>
+  <dt>crotales</dt>
+  <dd>Tuned discs, like large finger cymbals, laid out like a keyboard. Also called antique cymbals.</dd>
+  <dt>tubular bells</dt>
+  <dd>Metal tubes hung in a frame and struck with a hammer, with a damper pedal. Also called chimes. They're best in slow passages with one or two hammers.</dd>
+  <dt>snare drum</dt>
+  <dd>A two-headed drum with snares, wires across the bottom head that buzz when the top is struck. A field drum is a deeper snare drum; a tenor drum is a field drum without snares.</dd>
+  <dt>bass drum</dt>
+  <dd>The large concert drum, played upright or on its side with a large beater. The pedal bass drum, or kick drum, of the drum set is smaller and drier.</dd>
+  <dt>tom-toms</dt>
+  <dd>Drums of one or two heads with no snares, from high to low, often in sets.</dd>
+  <dt>bongos and congas</dt>
+  <dd>Hand drums. Bongos are a pair of small drums; congas are tall, deeper drums, usually in pairs.</dd>
+  <dt>frame drum, tambourine</dt>
+  <dd>A frame drum is a very shallow drum with one head, played with the hands. A tambourine is a frame drum with jingles, small cymbals set in the frame.</dd>
+  <dt>suspended cymbal</dt>
+  <dd>One cymbal hung on a stand and struck with sticks or mallets, or played with a brush or a bow. A sizzle cymbal has rivets that rattle when it's struck.</dd>
+  <dt>crash cymbals</dt>
+  <dd>A pair of cymbals struck together. Write cymbals (pair), or <i>a 2</i>, to tell them from the suspended cymbal.</dd>
+  <dt>tam-tam and gong</dt>
+  <dd>A tam-tam is a large metal disc with no definite pitch; it rings for a long time. Gong is a general word: call a tam-tam a tam-tam, and name a pitched gong, such as a nipple gong, by its kind.</dd>
+  <dt>triangle</dt>
+  <dd>A steel bar bent into a triangle, played with a thin metal beater.</dd>
+  <dt>wood block, temple blocks</dt>
+  <dd>A wood block is a hollow block of wood; temple blocks are rounder and darker and usually come in sets of five.</dd>
+  <dt>whip, or slapstick</dt>
+  <dd>Two pieces of wood slapped together, for the sound of a whip crack.</dd>
+  <dt>guiro</dt>
+  <dd>A gourd or tube with grooves, scraped with a stick.</dd>
+  <dt>sandpaper blocks</dt>
+  <dd>Two blocks covered with sandpaper, scraped together: quiet, and sustained by scraping in circles.</dd>
+  <dt>maracas</dt>
+  <dd>A pair of gourds or similar containers filled with beads, shaken.</dd>
+</dl>
+
+<h3 id="timpani">the timpani</h3>
+<dl class="vocab">
+  <dt>drums</dt>
+  <dd>Copper bowls covered with a head. The usual set is four drums, of about 32, 28, 25, and 23 inches, with a fifth, smaller piccolo timpano for high notes. Write for the standard four unless you need more.</dd>
+  <dt>pedal</dt>
+  <dd>Each drum has a pedal that changes the tension of its head, and its pitch, while it's played. A drum's lowest notes are tubby and unclear and its top half step strained; the middle of each drum is best. A glissando stays within the range of one drum.</dd>
+  <dt>tuning</dt>
+  <dd>Write the opening tunings at the start of the part. Gould and Solomon leave the later retunings to the player; Adler marks the ones that have to be made quickly. Timpani parts have no key signature.</dd>
+  <dt>roll</dt>
+  <dd>The timpani's sustained note, written as a trill or a tremolo, with its exact length shown. A roll between two drums is written as a chord with tremolo strokes.</dd>
+  <dt>the timpanist</dt>
+  <dd>In the orchestra the timpanist plays only timpani; give the other instruments to the other percussionists.</dd>
+</dl>
+
+<h3 id="players">the players</h3>
+<dl class="vocab">
+  <dt>the orchestra's section</dt>
+  <dd>A professional orchestra usually has a timpanist and three or four percussionists; a wind ensemble often has six or seven, with the timpani among them.</dd>
+  <dt>assigning instruments</dt>
+  <dd>Decide how many players there are and give each one their instruments before writing the parts. Keep the assignment for the whole piece. An instrument shared by two players goes to two players next to each other.</dd>
+  <dt>changes</dt>
+  <dd>Moving to another instrument, picking up or putting down mallets, and turning the vibraphone motor on or off all take time. Leave a rest long enough for each change.</dd>
+  <dt>speed</dt>
+  <dd>Fastest on one surface, with two sticks, hands alternating. Distance between instruments, heavy beaters, four mallets, very soft or very loud dynamics, and long passages without a rest all slow a player down. Solomon gives about sixteenth notes at ♩ = 144 with two mallets, ♩ = 120 with four, as comfortable on one surface.</dd>
+  <dt>keyboard percussion</dt>
+  <dd>Four mallets play four notes, not ten, and the player has to see the bars to find them: wide leaps in both hands at once are risky. A five-octave marimba is over eight feet long.</dd>
+  <dt>one player, many instruments</dt>
+  <dd>A part for one player that sounds like an ensemble is hard to play and to hear. Solomon asks whether it would still be a good piece played by three or four percussionists.</dd>
+</dl>
+
+<h3 id="notation">notating percussion</h3>
+<dl class="vocab">
+  <dt>instrument list</dt>
+  <dd>A complete list at the start of the score and the part, divided by player, with each instrument's pitches or range where they matter, the beaters you specify, and the vibraphone motor.</dd>
+  <dt>names</dt>
+  <dd>Write instrument names and instructions in one language, preferably English, and label each instrument at its entries. Abbreviations need the full name first, and none that could mean two instruments: T.-t. could be tam-tam or tom-toms. In French, <i>timbales</i> means timpani.</dd>
+  <dt>percussion clef</dt>
+  <dd>Two short vertical lines on the staff, for instruments of indefinite pitch. The treble and bass clefs are for pitched instruments only.</dd>
+  <dt>staff or lines</dt>
+  <dd>One or two instruments can be on a single line. A player with more instruments reads one five-line staff best, each instrument on its own line or space, the lower-pitched instruments lower on the staff, with ledger lines or a second staff if needed.</dd>
+  <dt>instrument key</dt>
+  <dd>A diagram of where each instrument is on the staff, at the start of a part with a complicated setup. Label the entries in the music too.</dd>
+  <dt>setup diagram</dt>
+  <dd>A drawing of how the instruments are placed around the player, for a complicated solo or chamber part.</dd>
+  <dt>noteheads</dt>
+  <dd>Ordinary noteheads for drums and pitched instruments; crossed noteheads for cymbals and other metal or wood, or for one instrument that has to be picked out. Give each kind of notehead one meaning.</dd>
+  <dt>pitched and unpitched together</dt>
+  <dd>A player who has both gets a pitched staff for the keyboard percussion and a percussion staff for the rest.</dd>
+  <dt>dynamics</dt>
+  <dd>Give a new dynamic at every change of instrument: the same marking is louder on a brake drum than on a maraca.</dd>
+  <dt>the score</dt>
+  <dd>The timpani are first, then the percussion staves in player order, below the brass and above the harp, keyboards, and strings. Label the player and the instrument on every page.</dd>
+</dl>
+<p>Let ring, damping, dead strokes, rolls, and the other marks are under <a href="../tools/markings.html#percussion-techniques">percussion</a> on the markings page.</p>
+
+<h3 id="score-study-saariaho">score study: Saariaho</h3>
+<p>Kaija Saariaho's <i>Terrestre</i> (2002), for solo flute, percussion, harp, violin, and cello, is based on the second movement of her flute concerto <i>Aile du songe</i>. It has two movements, "L'oiseau dansant" and "Oiseau, un satellite infime." One percussionist plays guiro, tambourine, xylophone, crotales, glockenspiel, frame drum, sandpaper blocks, bass drum, tubular bells, suspended cymbal, tam-tam, and vibraphone, on a treble staff for the pitched instruments and a single line for the rest. The notation page leaves the choice of sticks to the players. The terms below are in the score.</p>
+<table>
+  <thead><tr><th>in the score</th><th>meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Energico, giocoso</td><td>energetic, playful</td></tr>
+    <tr><td>subito energico, poco furioso</td><td>suddenly energetic, a little furious</td></tr>
+    <tr><td>Misterioso, dolente</td><td>mysterious, sorrowful</td></tr>
+    <tr><td>Libero</td><td>free</td></tr>
+    <tr><td>l.v.</td><td>always let it sound as long as possible</td></tr>
+    <tr><td>C♮, D♯, E♮, F♯ / G♮, A♯, B♮</td><td>harp: a pedal setting by note name, for the glissando that follows</td></tr>
+    <tr><td>G♯, E♭, A♭</td><td>harp: a single pedal change, by note name</td></tr>
+    <tr><td>près de la table</td><td>harp: plucked near the soundboard</td></tr>
+    <tr><td>circular glissando</td><td>harp: several overlapping, circular glissandos, rising or falling to the written pitches</td></tr>
+    <tr><td>bisbigliando</td><td>harp: a soft, rustling tremolo</td></tr>
+    <tr><td>slow circles with wire brush</td><td>suspended cymbal: a wire brush moved in circles on the cymbal</td></tr>
+    <tr><td>poco ped.</td><td>a little damper pedal</td></tr>
+    <tr><td>col legno battuto</td><td>strings: struck with the wood of the bow</td></tr>
+    <tr><td>S.P., S.T., N.</td><td>strings: <i>sul ponticello</i>, <i>sul tasto</i>, and normal</td></tr>
+    <tr><td>senza vibr., vibr. ord.</td><td>without vibrato; ordinary vibrato</td></tr>
+    <tr><td>whistle tone</td><td>flute: a soft whistling sound, blown across the hole with the flute turned slightly away</td></tr>
+  </tbody>
+</table>
+
+<h2 id="reference">reference</h2>
+
+<h3 id="languages">terms in four languages</h3>
+<p>From Sevsay's tables (pp. 639–642).</p>
+<table>
+  <thead><tr><th>English</th><th>Italian</th><th>German</th><th>French</th></tr></thead>
+  <tbody>
+    <tr><td>piano</td><td>pianoforte</td><td>Klavier</td><td>piano</td></tr>
+    <tr><td>celesta</td><td>celesta</td><td>Celesta</td><td>célesta</td></tr>
+    <tr><td>harp</td><td>arpa</td><td>Harfe</td><td>harpe</td></tr>
+    <tr><td>timpani</td><td>timpani</td><td>Pauken</td><td>timbales</td></tr>
+    <tr><td>glockenspiel</td><td>campanelli</td><td>Glockenspiel</td><td>jeu de timbres</td></tr>
+    <tr><td>xylophone</td><td>xilofono</td><td>Xylophon</td><td>xylophone</td></tr>
+    <tr><td>vibraphone</td><td>vibrafono</td><td>Vibraphon</td><td>vibraphone</td></tr>
+    <tr><td>tubular bells</td><td>campane tubolari</td><td>Röhrenglocken</td><td>cloches tubulaires</td></tr>
+    <tr><td>snare drum</td><td>tamburo piccolo</td><td>kleine Trommel</td><td>caisse claire</td></tr>
+    <tr><td>bass drum</td><td>grancassa</td><td>große Trommel</td><td>grosse caisse</td></tr>
+    <tr><td>tambourine</td><td>tamburo basco</td><td>Schellentrommel</td><td>tambour de basque</td></tr>
+    <tr><td>suspended cymbal</td><td>piatto sospeso</td><td>hängendes Becken</td><td>cymbale suspendue</td></tr>
+    <tr><td>triangle</td><td>triangolo</td><td>Triangel</td><td>triangle</td></tr>
+    <tr><td>whip</td><td>frusta</td><td>Peitsche</td><td>fouet</td></tr>
+    <tr><td>soft sticks</td><td>bacchette molli</td><td>mit weichen Schlägeln</td><td>baguettes molles</td></tr>
+    <tr><td>hard sticks</td><td>bacchette dure</td><td>mit harten Schlägeln</td><td>baguettes dures</td></tr>
+    <tr><td>let vibrate</td><td>lasciar vibrare</td><td>klingen lassen</td><td>laissez vibrer</td></tr>
+  </tbody>
+</table>
+
+<h3 id="readings">readings</h3>
+<p>Page numbers for each topic. All five books are on Canvas.</p>
+<table>
+  <thead><tr><th>topic</th><th>Adler</th><th>Piston</th><th>Sevsay</th><th>Gould</th><th>Solomon</th></tr></thead>
+  <tbody>
+    <tr><td>the piano and its parts</td><td>468–470</td><td>340</td><td>230–231</td><td>332–337</td><td></td></tr>
+    <tr><td>writing for the piano</td><td>470–474</td><td>340–347</td><td>231–244</td><td>303–331, 338–341</td><td></td></tr>
+    <tr><td>the celesta and other keyboards</td><td>475–485</td><td>348–353</td><td>245–252</td><td>342–348</td><td>43</td></tr>
+    <tr><td>the harp and its parts</td><td>89–92</td><td>322–327</td><td>195–197</td><td>349–356</td><td></td></tr>
+    <tr><td>writing for the harp</td><td>92–101</td><td>326–339</td><td>197–223</td><td>351–370</td><td></td></tr>
+    <tr><td>piano and harp in the ensemble</td><td>469–474, 487–488</td><td>337–347</td><td>198–199, 231</td><td>512</td><td></td></tr>
+    <tr><td>percussion and its parts</td><td>431–437</td><td>296–299</td><td>139–141</td><td>292</td><td>5–11, 85–97, 103</td></tr>
+    <tr><td>the instruments</td><td>437–467</td><td>301–321</td><td>141–181</td><td>276–278, 297–300</td><td>99–193</td></tr>
+    <tr><td>the timpani</td><td>445–448</td><td>297–301</td><td>167–170</td><td>296</td><td>125–131</td></tr>
+    <tr><td>the players</td><td>433, 487–489</td><td></td><td>188</td><td>272–273</td><td>29–53, 105–110</td></tr>
+    <tr><td>notating percussion</td><td>433–435, 486–493</td><td></td><td>181–194</td><td>272–295</td><td>55–83</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sources">sources</h2>
+<ul>
+  <li>Samuel Adler, <em>The Study of Orchestration</em>, 3rd ed. (W. W. Norton, 2002): chapter 4 on the harp, chapter 12 on the percussion, chapter 13 on the keyboard instruments, and chapter 14 on scoring for percussion and keyboards.</li>
+  <li>Elaine Gould, <em>Behind Bars: The Definitive Guide to Music Notation</em> (Faber Music, 2011): the percussion, keyboard, and harp chapters, and the score order.</li>
+  <li>Jonathan Harvey, <em>Valley of Aosta</em> (Faber Music, 1993).</li>
+  <li>Walter Piston, <em>Orchestration</em> (W. W. Norton, 1955): chapters 16 to 18 on the percussion, the harp, and the keyboard instruments.</li>
+  <li>Kaija Saariaho, <em>Terrestre</em> (Chester Music, 2002).</li>
+  <li>Ertuğrul Sevsay, <em>The Cambridge Guide to Orchestration</em> (Cambridge University Press, 2013): chapters 3 to 5 on the percussion, the harp, and the keyboard instruments; the multilingual tables.</li>
+  <li>Samuel Z. Solomon, <em>How to Write for Percussion: A Comprehensive Guide to Percussion Composition</em>, 2nd ed. (Oxford University Press, 2016): the logistics, notation, beaters, and instruments of percussion.</li>
+</ul>
+
+</main>
+
+</div>
+
+<footer class="handout-footer">
+  <span>composition studio | inés thiebaut</span>
+  <span><a href="https://www.csueastbay.edu/music/index.html" target="_blank" rel="noopener">CSU East Bay</a></span>
+</footer>
+
+<script>
+function trackIndex() {
+  const links = [...document.querySelectorAll('nav.index a')];
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const run = () => {
+    let cur = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 40) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = targets.length - 1;
+    links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  };
+  let queued = false;
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; run(); }); } }, { passive: true });
+  run();
+}
+trackIndex();
+</script>
+</body>
+</html>

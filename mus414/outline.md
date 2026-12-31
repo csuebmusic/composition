@@ -23,8 +23,8 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 | 6 | Thu Feb 25 | module 5, winds and brass: [topics and terms](https://csuebmusic.github.io/composition/mus414/brass.html#meeting-6)<br>score study: Varèse, *Octandre* | Sevsay exercise 33 (brass) |
 | 7 | Thu Mar 4 | review | Sevsay exercise 32 (winds and brass) |
 | 8 | Thu Mar 11 | midterm exam | |
-| 9 | Thu Mar 18 | module 6, piano, harp, and percussion<br>score study: Harvey, *Valley of Aosta* | |
-| 10 | Thu Mar 25 | module 6, piano, harp, and percussion<br>score study: Saariaho, *Terrestre* | |
+| 9 | Thu Mar 18 | module 6, piano, harp, and percussion: [topics and terms](https://csuebmusic.github.io/composition/mus414/piano-harp-percussion.html#meeting-9)<br>score study: Harvey, *Valley of Aosta* | |
+| 10 | Thu Mar 25 | module 6, piano, harp, and percussion: [topics and terms](https://csuebmusic.github.io/composition/mus414/piano-harp-percussion.html#meeting-10)<br>score study: Saariaho, *Terrestre* | |
 | | Thu Apr 1 | spring break, no class | |
 | 11 | Thu Apr 8 | | |
 | 12 | Thu Apr 15 | jazz arranging techniques 1 | |
