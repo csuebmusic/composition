@@ -32,3 +32,5 @@ MUS 414, Contemporary Orchestration and Arranging, CSU East Bay, spring 2027. In
 | 14 | Thu Apr 29 | jazz arranging techniques 3 | |
 | 15 | Thu May 6 | jazz arranging techniques 4 | |
 | final | Thu May 13 | final exam | |
+
+Score studies without a set meeting: Schoenberg, *Pierrot lunaire* ([worksheet](https://csuebmusic.github.io/composition/mus414/worksheets/score-study-pierrot.pdf)); Stravinsky, *The Rite of Spring* ([worksheet](https://csuebmusic.github.io/composition/mus414/worksheets/score-study-stravinsky.pdf)).
