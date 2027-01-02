@@ -11,6 +11,7 @@ Everything for MUS 414 lives in `mus414/`, and its meta files are in `mus414/met
 | `outline.md` | course information and the meeting chart | rules, status |
 | `<family>.html` | topics and terms for one instrument family, linked from its meetings | course information, status |
 | `templates/` | printable score templates for the Sevsay exercises, linked from the outline and the family pages that assign them | answers, clefs, key signatures |
+| `worksheets/` | printable history worksheets for the score studies, answered in order on the students' own paper, and the semester timeline, linked from the family pages | answers |
 
 ## family pages
 
