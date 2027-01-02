@@ -17,8 +17,8 @@ A family page has the topics and terms for one instrument family, divided by mee
 
 - the instrument and its parts, first in the family's first meeting
 - the topics, each term with a short definition in `dl.vocab`
+- the module's exercises and their hints, where it has them
 - score study: the terms in the module's score, in a table
-- the module's exercises and their hints
 - terms in four languages
 - readings: the Adler, Piston, Sevsay, and Gould pages for each topic, and Solomon for percussion
 - sources
